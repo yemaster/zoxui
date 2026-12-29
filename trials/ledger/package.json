@@ -1,0 +1,21 @@
+{
+  "name": "zoxui-trial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "zoxui": "file:../../public/zoxui-0.1.0.tgz",
+    "lucide-react": "^1.91.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "vite": "8.4.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.5"
+  }
+}
