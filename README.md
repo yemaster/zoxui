@@ -1,6 +1,9 @@
 # Zox UI
 
-[在线文档](https://yemaster.github.io/zoxui/) · [组件目录](https://yemaster.github.io/zoxui/components/) · [安装](https://yemaster.github.io/zoxui/docs/installation/) · [Pages 部署记录](https://github.com/yemaster/zoxui/actions/workflows/pages.yml)
+[![main 浏览器回归测试](https://github.com/yemaster/zoxui/actions/workflows/ui.yml/badge.svg?branch=main)](https://github.com/yemaster/zoxui/actions/workflows/ui.yml?query=branch%3Amain)
+[![master 文档部署](https://github.com/yemaster/zoxui/actions/workflows/pages.yml/badge.svg?branch=master)](https://github.com/yemaster/zoxui/actions/workflows/pages.yml?query=branch%3Amaster)
+
+[在线文档](https://yemaster.github.io/zoxui/) · [组件目录](https://yemaster.github.io/zoxui/components/) · [安装](https://yemaster.github.io/zoxui/docs/installation/)
 
 基于 shadcn/ui 和 Radix 的 React 19 组件库。提供 50 组组件、6 种页面布局、中文交互文档、可复制的 TypeScript 示例和 Agent 使用约定。基础样式和整页模板样式分开加载。
 
@@ -19,7 +22,7 @@ npm run dev
 
 ## 发布文档
 
-`main` 运行[浏览器回归测试](https://github.com/yemaster/zoxui/actions/workflows/ui.yml)。GitHub Pages 的发布环境只接受 `master`。发布时将已验证的提交快进到 `master`，例如在最新的 `main` 上执行 `git push origin main:master`。Actions 会重新安装依赖、测试、构建，并检查直达链接和下载文件。
+`main` 运行[浏览器回归测试](https://github.com/yemaster/zoxui/actions/workflows/ui.yml?query=branch%3Amain)。[GitHub Pages 发布环境](https://github.com/yemaster/zoxui/actions/workflows/pages.yml?query=branch%3Amaster)只接受 `master`。发布时将已验证的提交快进到 `master`，例如在最新的 `main` 上执行 `git push origin main:master`。Actions 会重新安装依赖、测试、构建，并检查直达链接和下载文件。
 
 ## 查组件配置
 

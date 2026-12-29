@@ -29,7 +29,9 @@ const fixtures = {
 }
 
 const host = document.getElementById('fixtures')
-if (new URLSearchParams(location.search).has('liquid')) document.documentElement.dataset.liquid = ''
+const mode = new URLSearchParams(location.search)
+if (mode.has('liquid')) document.documentElement.dataset.liquid = ''
+if (mode.get('theme') === 'dark') document.documentElement.classList.add('dark')
 const report = document.getElementById('report')
 const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
