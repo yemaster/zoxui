@@ -12,6 +12,11 @@ const mode = liquid ? 'theme=dark&liquid' : 'theme=light'
 const server = await createServer({ server: { watch: null, port: 0, host: '127.0.0.1' } })
 await server.listen()
 
+function annotate(level, title, message) {
+  const text = String(message).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')
+  console.log('::' + level + ' title=' + title + '::' + text)
+}
+
 async function check(page) {
   const profile = await mkdtemp(join(tmpdir(), 'zox-check-'))
   const url = new URL('tests/' + page + '.html?isolated&' + mode, server.resolvedUrls.local[0])
@@ -25,23 +30,23 @@ async function check(page) {
   const timer = setTimeout(() => resolve({ text: page + ' timed out' }), 180000)
   try {
     const { result, text } = await Promise.race([promise, exit.then(() => ({ text: page + ' exited early' }))])
-    console.log(text)
-    if (result !== 'passed') {
-      process.exitCode = 1
-      console.error('::error title=' + page + '::' + text.replaceAll('%', '%25').replaceAll('\n', '%0A'))
-    }
+    annotate(result === 'passed' ? 'notice' : 'error', page, text)
+    if (result !== 'passed') process.exitCode = 1
   } finally {
     clearTimeout(timer)
     server.ws.off('zox:checks', resolve)
     chrome.kill()
     await exit
-    await rm(profile, { recursive: true, force: true })
+    await rm(profile, { recursive: true, force: true, maxRetries: 4 })
   }
 }
 
 try {
   await check('render-audit')
   await check('browser')
+} catch (error) {
+  annotate('error', 'Browser runner', error.stack)
+  process.exitCode = 1
 } finally {
   await server.close()
 }
