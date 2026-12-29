@@ -29,8 +29,8 @@ export function FilterGroup({
   const slide = draggable && !disabled
   useImperativeHandle(ref, () => list.current!, [])
   useLayoutEffect(() => {
-    if (slide && list.current) {
-      return trackSelection(list.current, '[role="radio"]', '[aria-checked="true"]', { gesture: enableIndicatorDrag })
+    if (list.current) {
+      return trackSelection(list.current, '[role="radio"]', '[aria-checked="true"]', { gesture: slide ? enableIndicatorDrag : undefined })
     }
   }, [slide])
   const itemClass = buttonVariants({ variant: 'ghost', size })

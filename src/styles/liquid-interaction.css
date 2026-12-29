@@ -1,0 +1,36 @@
+@supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+  @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more)) {
+    [data-liquid] {
+      /* Only the outer few pixels catch light. Keep the control's fill and shadow. */
+      --zx-edge: light-dark(rgb(255 255 255 / calc(.5 * var(--zx-light))), rgb(255 255 255 / calc(.18 * var(--zx-light)))),
+        transparent 4px, transparent calc(100% - 5px), rgb(17 34 51 / calc(.13 * var(--zx-light)));
+    }
+
+    [data-liquid] :is(
+      .zx-button, .zx-tabs-trigger[aria-selected="false"], .zx-field, .zx-switch, .zx-checkbox, .zx-radio, .zx-accordion-trigger,
+      .zx-record, .zx-menu-item, .zx-tree-row[data-index], .zx-calendar .rdp-day_button,
+      .zx-search-results > [role="option"]
+    ):not(:where(
+      :disabled, [aria-disabled="true"], [data-disabled], [readonly], .zx-tree[aria-disabled] *,
+      .zx-button-link, [aria-current], [aria-pressed="true"], .zx-button[aria-checked="true"],
+      .zx-strip[data-held] > *, .zx-bottom-nav:is([data-variant="solid"], [data-variant="glass"]) *
+    )) {
+      @media (hover: hover) {
+        &:hover { background-image: linear-gradient(var(--zx-edge)); }
+      }
+      &:where(:focus-visible, [data-highlighted], .zx-field[data-state="open"], .zx-tree:focus-visible [data-cursor]) {
+        background-image: linear-gradient(var(--zx-edge));
+      }
+      &:active { background-image: linear-gradient(0deg, var(--zx-edge)); }
+    }
+
+    /* SearchList highlights keyboard and pointer results through one inline fill. */
+    [data-liquid] .zx-search-results {
+      --zx-result-fill: var(--zx-fill, transparent);
+      &:where(:hover, .zx-search-list:focus-within *) > [aria-selected="true"] {
+        --zx-fill: linear-gradient(var(--zx-edge)) var(--zx-result-fill);
+      }
+      & > [aria-selected="true"]:active { --zx-fill: linear-gradient(0deg, var(--zx-edge)) var(--zx-result-fill); }
+    }
+  }
+}

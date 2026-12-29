@@ -512,6 +512,11 @@ async function verifySelectionDrag(root, host, check, until, key) {
         start.x + start.width / 2 + fraction * (end.x - start.x),
         start.y + start.height / 2 + fraction * (end.y - start.y))
 
+      const glass = !!getComputedStyle(list).getPropertyValue('--zx-light')
+      if (glass) {
+        check(lens().display !== 'none' && lens().boxShadow.includes('inset') && lens().backdropFilter === 'none',
+          label + ' 静止只绘制玻璃边缘')
+      }
       send('pointerdown')
       check(list.hasAttribute('data-held') && !list.hasAttribute('data-sliding'), label + ' 原地按住立即浮起')
       await until(() => {
@@ -563,6 +568,12 @@ async function verifySelectionDrag(root, host, check, until, key) {
         last.dispatchEvent(new MouseEvent(type, { detail: 1, bubbles: true, cancelable: true }))
       }
       await until(() => selected(last) && changes.join() === 'last,first,last', label + ' 禁用拖动后仍可单击')
+      if (glass) {
+        await until(() => {
+          const position = new DOMMatrix(lens().transform)
+          return Math.abs(position.m41 - last.offsetLeft) < 1 && Math.abs(position.m42 - last.offsetTop) < 1
+        }, label + ' 禁用拖动后指示器仍跟随点击')
+      }
       render(true)
       await ready()
       point('pointerdown', last, end.x + end.width / 2, end.y + end.height / 2)
@@ -635,6 +646,16 @@ async function verifyLocalNavigation(root, host, check, until, key) {
   point('pointercancel', first, center(first))
   check(!row.hasAttribute('data-held'), '纵向滚动中断按住')
 
+  const scope = row.closest('[data-liquid]')
+  if (transparent) {
+    scope.dataset.liquid = 'soft'
+    point('pointerdown', first, center(first))
+    await until(() => raised(row), '柔和档仍提供按压反馈')
+    check(!lens().backdropFilter.includes('url(') && lens().boxShadow.includes('inset'), '柔和档保留亮边，跳过按压折射')
+    point('pointerup', first, center(first))
+    scope.dataset.liquid = ''
+  }
+
   const dx = (center(last) - center(first)) * .65
   first.focus()
   drag(first, center(first) + dx)
@@ -644,7 +665,7 @@ async function verifyLocalNavigation(root, host, check, until, key) {
   check(dragging.boxShadow.includes('inset') === transparent, '只在启用液态玻璃时保留玻璃边缘')
   const [rx, ry] = dragging.borderTopLeftRadius.split(' ').map(parseFloat)
   check(Math.abs(rx * marker().m11 - (ry || rx)) < 1, '移动中补偿横向缩放，圆角保持正圆')
-  check((dragging.backgroundColor === 'rgba(0, 0, 0, 0)') === transparent &&
+  check(dragging.backgroundColor === 'rgba(0, 0, 0, 0)' &&
     getComputedStyle(last).backgroundColor === 'rgba(0, 0, 0, 0)', '拖动时底板跟随玻璃设置，选项保持透明')
   check(Math.abs(marker().m41 + width() / 2 - start - dx) < 1 && width() * marker().m11 > before.width &&
     !changes.length && first.ariaCurrent && !last.ariaCurrent, '玻璃板连续跟手、宽度自适应，松手前保持选中和内容')
@@ -828,7 +849,9 @@ async function verifyLocalNavigation(root, host, check, until, key) {
   await until(() => nav.hasAttribute('data-indicator'), '站点导航玻璃板就绪')
   const [a, b] = nav.children
   point('pointerdown', a, center(a))
-  await until(() => raised(nav), 'TopNav 按住当前项放大')
+  const underline = getComputedStyle(nav, '::before')
+  check(underline.backgroundImage.includes('linear-gradient') && underline.borderRadius === '0px' &&
+    underline.boxShadow === 'none' && underline.backdropFilter === 'none', 'TopNav 普通模式按住只移动细线')
   point('pointermove', a, center(b))
   point('pointerup', a, center(b))
   check(visits.join() === '2', '站点导航复用滑动切换')

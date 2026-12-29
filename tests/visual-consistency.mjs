@@ -5,7 +5,7 @@ export function checkPageStyles(doc, path, width, check) {
   const radius = win.getComputedStyle(doc.documentElement).getPropertyValue('--radius').trim()
   for (const demo of doc.querySelectorAll('.example-demo, .play-stage, .play-stage .preview-area, .config-range')) {
     const label = demo.closest('.example')?.id || demo.className
-    check(demo.scrollWidth <= demo.clientWidth + 1, context + ' 示例或配置项超宽 ' + label)
+    check(demo.scrollWidth <= demo.clientWidth + 1, context + ' 示例或配置项超宽 ' + (demo.dataset.demo || label) + ' ' + demo.scrollWidth + '/' + demo.clientWidth)
   }
   const presets = doc.querySelector('.play-presets')
   if (presets) check(presets.scrollWidth <= presets.clientWidth + 1,
@@ -31,7 +31,10 @@ export function checkPageStyles(doc, path, width, check) {
   ].join(','))) {
     if (!current.offsetHeight) continue
     const style = win.getComputedStyle(current)
-    const filled = current.matches('.zx-button-icon, .zx-filter-group *, .zx-toolbar .zx-button-ghost, .zx-pagination *')
+    const filter = current.closest('.zx-filter-group[data-indicator]')
+    const glass = filter && win.getComputedStyle(filter).getPropertyValue('--zx-light')
+    const filled = !glass && current.matches('.zx-nav-list .zx-button-icon, .zx-filter-group *, .zx-toolbar .zx-button-ghost, .zx-pagination *')
+    if (glass) check(win.getComputedStyle(filter, '::before').boxShadow.includes('inset'), context + ' 筛选组共用一块玻璃')
     const transparent = style.backgroundColor === 'rgba(0, 0, 0, 0)'
     check(filled ? !transparent && style.backgroundImage === 'none' : transparent,
       context + (filled ? ' 紧凑选项使用浅色底 ' : ' 列表选中项保持透明 ') + current.className)
@@ -88,17 +91,22 @@ export async function checkMenuGeometry(doc, context, check) {
     }
     if (!row.ariaCurrent || !list.hasAttribute('data-indicator')) continue
     const item = doc.defaultView.getComputedStyle(row)
-    if (row.matches('.zx-button-icon')) check(item.backgroundImage === 'none' && item.backgroundColor !== 'rgba(0, 0, 0, 0)', label + ' 图标菜单使用浅色底')
+    if (row.matches('.zx-nav-list .zx-button-icon')) check(item.backgroundImage === 'none' && item.backgroundColor !== 'rgba(0, 0, 0, 0)', label + ' 图标菜单使用浅色底')
     else check(item.backgroundColor === 'rgba(0, 0, 0, 0)',
       label + ' 移动指示器下不重复绘制背景')
     const style = doc.defaultView.getComputedStyle(list, '::before')
-    if (bottom && bottom.dataset.variant !== 'glass' && bottom.querySelector(':scope > span')?.offsetWidth) {
+    if (list.matches('.zx-nav-list')) {
+      check(style.backgroundImage === 'none' && style.boxShadow === 'none', label + ' 侧栏不绘制横向指示器')
+    } else if (bottom && bottom.dataset.variant !== 'glass' && bottom.querySelector(':scope > span')?.offsetWidth) {
       const alpha = parseFloat(style.backgroundColor.split(',')[3])
       check(alpha > 0 && alpha <= .15 && style.boxShadow === 'none' && style.backdropFilter === 'none',
         label + ' 玻璃底栏选中项只保留浅色底')
+    } else if (!bottom && doc.defaultView.getComputedStyle(list).getPropertyValue('--zx-light')) {
+      check(style.boxShadow.includes('inset') && style.backdropFilter === 'none', label + ' 静止的选中板只画玻璃边缘')
     } else {
-      check(style.backgroundColor === 'rgba(0, 0, 0, 0)' && !style.boxShadow.includes('inset'),
-        label + ' 选中指示器不填色或叠加高光')
+      check(style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.boxShadow === 'none' &&
+        (bottom || (style.borderRadius === '0px' && style.backgroundImage.includes('linear-gradient'))),
+        label + ' 普通导航没有选中胶囊')
     }
     const dy = bounds.top - list.scrollTop + new DOMMatrix(style.transform).m42 + parseFloat(style.height) / 2 - center
     check(Math.abs(dy) <= .5 && Math.abs(parseFloat(style.height) - box.height) <= .5, label + ' 选中底板纵向偏移 ' + dy + 'px')

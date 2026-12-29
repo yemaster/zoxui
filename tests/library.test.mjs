@@ -166,7 +166,10 @@ test('global appearance presets are opt-in and preserve the component CSS budget
   for (const name of ['soft', 'strong']) assert.ok(liquid.includes('[data-liquid=' + name + ']'))
   assert.doesNotMatch(liquid, /@keyframes|will-change|filter:.*url\(/)
   for (const name of ['none', 'soft', 'strong']) assert.ok(shadows.includes('[data-shadow=' + name + ']'))
-  assert.ok(gzipSync(liquid).length < 1400)
+  // Shared interaction, surface and selection rules stay in the opt-in file.
+  assert.doesNotMatch(base, /--zx-edge|--zx-filter|--zx-rim/)
+  assert.match(liquid, /--zx-edge/)
+  assert.ok(gzipSync(liquid).length < 2 * 1024)
   assert.ok(gzipSync(shadows).length < 200)
 })
 
@@ -302,6 +305,8 @@ test('Button shakes out unrelated controls and keeps JS and CSS within budget', 
   // Keep the 256 B shared motion and mobile layout allowance. The former
   // extra 64 B for positioning now belongs to the standalone bar budget.
   const bottom = await readFile('dist/css/bottom-nav.css', 'utf8')
+  const rule = await readFile('dist/css/navigation-line.css', 'utf8')
+  assert.ok(gzipSync(rule).length < 192 && css.includes(rule))
   const barBytes = gzipSync(bottom).length
   assert.ok(barBytes < 512, barBytes + ' bytes of BottomNav rules')
   assert.ok(css.includes(bottom), 'Full entry includes BottomNav styles')
@@ -312,9 +317,10 @@ test('Button shakes out unrelated controls and keeps JS and CSS within budget', 
   const core = outputFiles.find(file => file.path.endsWith('.css'))
   const base = transform({ filename: core.path, code: core.contents, minify: true }).code.toString()
   for (const [bundle, budget] of [[base, 10 * 1024], [css, 11 * 1024]]) {
-    const common = gzipSync(bundle.replace(bottom, '')).length
-    const added = gzipSync(bundle).length - common
-    assert.ok(common < budget + 256, common + ' bytes excluding BottomNav')
+    const common = gzipSync(bundle.replace(bottom, '').replace(rule, '')).length
+    const added = gzipSync(bundle).length - gzipSync(bundle.replace(bottom, '')).length
+    assert.ok(gzipSync(bundle).length - gzipSync(bundle.replace(rule, '')).length < 96, 'Sliding navigation underline')
+    assert.ok(common < budget + 256, common + ' bytes excluding BottomNav and the navigation underline')
     assert.ok(added < 256, added + ' additional BottomNav bytes')
   }
   assert.doesNotMatch(css, /https?:\/\//)

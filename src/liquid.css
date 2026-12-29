@@ -1,20 +1,34 @@
+@import './styles/liquid-interaction.css';
+
 /* Updating a surface's tint should not recalculate styles inside it. */
 @property --zx-tint { syntax: "*"; inherits: false; }
 
 /* Opt in on html. A menu has one backdrop, regardless of its item count. */
 @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
   @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more)) {
-    [data-liquid] {
-      --zx-rim: inset 0 1px 1px rgb(255 255 255 / calc(.38 * var(--zx-light))), inset 0 -1px 2px rgb(17 34 51 / calc(.14 * var(--zx-light)));
-    }
     :where([data-liquid]:not([data-liquid] *)) {
       --zx-light: .7;
       --zx-depth: .25px;
-      --zx-plate: var(--glass);
-      --zx-panel: color-mix(in srgb, var(--popover) 84%, transparent);
     }
     [data-liquid="soft"] { --zx-light: .35; --zx-depth: 1px; }
     [data-liquid="strong"] { --zx-light: 1; --zx-depth: 0px; }
+    [data-liquid] {
+      --zx-rim: inset 0 1px 1px rgb(255 255 255 / calc(.72 * var(--zx-light))), inset 0 -1px 2px rgb(17 34 51 / calc(.16 * var(--zx-light)));
+      --zx-plate: color-mix(in srgb, var(--card) calc(90% - 25% * var(--zx-light)), transparent);
+      --zx-panel: color-mix(in srgb, var(--popover) 84%, transparent);
+      --zx-filter: blur(calc(2px + 4 * var(--zx-depth))) saturate(1.12);
+    }
+    [data-liquid="soft"] { --zx-filter: none; }
+
+    /* Inline cards need only the tint and rim, even in a large grid. */
+    [data-liquid] .zx-card:is(:not([data-variant]), [data-variant="default"]) {
+      background: linear-gradient(var(--zx-edge)) color-mix(in srgb, var(--card) 84%, transparent);
+      box-shadow: var(--zx-shadow), var(--zx-rim);
+    }
+    [data-liquid] :is(.zx-card, .zx-floating, .zx-dialog, .zx-sheet, .zx-top-nav-inner) :is(.zx-toolbar, .zx-strip) {
+      --zx-filter: none;
+      --zx-plate: var(--zx-fill, var(--glass));
+    }
 
     /* The inner box owns both the content width and the glass geometry. */
     [data-liquid] .zx-top-nav-sticky {
@@ -24,14 +38,16 @@
     }
     [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner { position: relative; }
 
+    [data-liquid] :is(.zx-top-nav-sticky .zx-nav-row, .zx-nav-row[data-floating]) { --secondary-foreground: inherit; }
+
     /* One filter per surface, with more tint behind longer text. */
     [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner::before,
     [data-liquid] .zx-strip[data-floating]:not([data-fit]),
     [data-liquid] .zx-strip[data-floating][data-fit]::after,
     [data-liquid] .zx-toolbar[data-variant="default"],
     [data-liquid] :is(.zx-floating:not(.zx-tooltip), .zx-dialog, .zx-sheet, .zx-toaster [data-sonner-toast]) {
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: var(--zx-filter);
+      backdrop-filter: var(--zx-filter);
       box-shadow: var(--zx-shadow, var(--shadow-sm)), var(--zx-rim);
     }
     [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner::before,
@@ -46,15 +62,12 @@
       background: color-mix(in srgb, var(--zx-panel), var(--popover));
       --zx-shadow: var(--shadow-lg);
     }
-    [data-liquid] :is(.zx-menu, .zx-select) {
-      border-radius: var(--radius-lg);
-      --radius-sm: var(--radius);
-    }
+    [data-liquid] :is(.zx-menu, .zx-select) { --radius-sm: var(--radius); }
     @container zx-docs (width < 64rem) {
       [data-liquid] .zx-docs-toc-content {
         background: var(--zx-panel);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: var(--zx-filter);
+        backdrop-filter: var(--zx-filter);
         box-shadow: var(--shadow-md), var(--zx-rim);
       }
     }
@@ -81,7 +94,42 @@
       z-index: -2;
       pointer-events: none;
       border-radius: inherit;
-      background: color-mix(in srgb, var(--card) 65%, transparent);
+      background: var(--zx-plate);
+    }
+
+    /* Reuse one moving indicator. None of the resting options need a filter. */
+    [data-liquid] .zx-tabs-list[data-variant="default"]:not([data-floating]) {
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+      box-shadow: var(--zx-rim);
+    }
+    [data-liquid] .zx-filter-group[data-indicator] {
+      &::before { display: block; }
+      & > [aria-checked="true"] { background: transparent; transition-property: color, transform; }
+    }
+    [data-liquid] .zx-strip[data-indicator]:not(.zx-nav-list):not(:where(.zx-bottom-nav:is([data-variant="solid"], [data-variant="glass"]) > *)) {
+      --zx-lens: ;
+      &::before {
+        border-radius: var(--zx-round, 999px);
+        background: linear-gradient(155deg, rgb(255 255 255 / calc(.36 * var(--zx-light))), transparent 58%),
+          light-dark(#ffffff66, #ffffff12);
+        box-shadow: var(--shadow-xs), var(--zx-rim);
+      }
+      &[data-held]::before {
+        background-color: transparent;
+        box-shadow: var(--shadow-sm), var(--zx-rim), inset 0 0 0 .6px #fff8;
+        transition-timing-function: var(--ease-spring);
+      }
+      &[data-held]:not([data-sliding])::before {
+        -webkit-backdrop-filter: saturate(1.16);
+        backdrop-filter: var(--zx-lens) saturate(1.16);
+      }
+    }
+    /* Restore the measured tab area in either orientation without another layout read. */
+    [data-liquid] .zx-tabs-list[data-variant="line"][data-indicator]:not([data-held])::before {
+      inset: 0 auto auto 0;
+      width: var(--zx-indicator-width);
+      height: var(--zx-indicator-height);
+      transform: var(--zx-indicator-move);
     }
 
     /* Only the clear rim displaces the moving backdrop. */
@@ -103,22 +151,6 @@
         background: light-dark(#0001, #fff2);
         box-shadow: none;
       }
-    }
-
-    [data-liquid] .zx-strip[data-slide] { --zx-lens: ; }
-    [data-liquid] .zx-strip[data-slide][data-held]:not(:where(.zx-bottom-nav:is([data-variant="solid"], [data-variant="glass"]) > *))::before {
-      box-shadow: var(--shadow-sm), inset 0 1px 1.5px light-dark(#1015304d, #ffffff4a),
-        inset 0 -1.5px 2px #ffffffbe, inset 0 0 0 .5px #fff9;
-      transition-timing-function: var(--ease-spring);
-      background: linear-gradient(165deg, #ffffff1a, transparent 55%, #ffffff11);
-      -webkit-backdrop-filter: saturate(1.16);
-      backdrop-filter: var(--zx-lens) saturate(1.16);
-    }
-
-    /* Keep the rim, skip resampling the background while the lens is moving. */
-    [data-liquid] .zx-strip[data-slide][data-sliding]::before {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
 
     /* Reveal the track only while held. The moving thumb never filters the backdrop. */
