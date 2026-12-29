@@ -1,3 +1,4 @@
+import { restingSelection } from './visual-consistency.mjs'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import {
@@ -469,6 +470,15 @@ async function verifyBottomNav(root, host, check, until, key) {
     const end = target.getBoundingClientRect()
     const drop = left ? end.right - 4 : end.left + 4
     point('pointerdown', source, edge)
+    if (glass) {
+      const grip = parseFloat(nav.dataset.held)
+      const marker = getComputedStyle(nav, '::before')
+      check((left ? grip < 10 : grip > 90) && marker.backgroundImage.includes('radial-gradient'),
+        '反光从按住的一侧开始')
+      if (CSS.supports('width: attr(data-held type(<percentage>))')) {
+        check(Math.abs(parseFloat(marker.getPropertyValue('--zx-grip')) - grip) < .01, '反光位置跟随实际触点')
+      }
+    }
     point('pointermove', source, drop)
     await until(() => target.hasAttribute('data-preview'), '从边缘按住时预览指针所在项')
     document.body.dispatchEvent(new Event('scroll'))
@@ -538,8 +548,7 @@ async function verifySelectionDrag(root, host, check, until, key) {
 
       const glass = !!getComputedStyle(list).getPropertyValue('--zx-light')
       if (glass) {
-        check(lens().display !== 'none' && lens().boxShadow.includes('inset') && lens().backdropFilter === 'none',
-          label + ' 静止只绘制玻璃边缘')
+        check(restingSelection(lens()), label + ' 静止时只绘制选中底色')
       }
       send('pointerdown')
       check(list.hasAttribute('data-held') && !list.hasAttribute('data-sliding'), label + ' 原地按住立即浮起')

@@ -2,7 +2,7 @@
 // uses the opposite order, as it would with the full library stylesheet.
 import 'zoxui/liquid.css'
 import { durationMs } from '../src/lib/duration.ts'
-import { checkMenuGeometry, checkPageStyles } from './visual-consistency.mjs'
+import { checkMenuGeometry, checkPageStyles, restingSelection } from './visual-consistency.mjs'
 import { verifyExample } from './examples.mjs'
 import { verifyFields } from './fields.jsx'
 import { verifyMotion } from './motion.jsx'
@@ -200,6 +200,10 @@ async function checkAppearance() {
     const frost = frosted.boxShadow
     const active = card.backdropFilter !== 'none'
     check(root.hasAttribute('data-liquid') && header.backdropFilter.includes('blur') === active, '导航材质遵循降低透明度设置')
+    if (active) {
+      check(header.boxShadow === 'none' && header.borderRadius === '0px' && header.maskImage.includes('linear-gradient'),
+        '顶栏内容在下沿淡出，没有通栏圆框和阴影')
+    }
     const thumb = win.getComputedStyle(find('#material [role=slider]'))
     check(thumb.boxShadow.includes('inset') === active, '滑块高光与导航材质一致')
     check(thumb.backgroundColor.startsWith('rgb('), '滑块底色遮住进度条')
@@ -207,7 +211,7 @@ async function checkAppearance() {
       '吸顶导航底板固定，不渲染跟手光层')
     const plain = () => mark.backgroundImage.includes('linear-gradient') &&
       mark.backgroundColor === 'rgba(0, 0, 0, 0)' && mark.boxShadow === 'none' && mark.borderRadius === '0px'
-    check(active ? mark.boxShadow.includes('inset') && mark.borderRadius === '999px' : plain(),
+    check(active ? restingSelection(mark) && mark.borderRadius === '999px' : plain(),
       '导航根据透明度偏好显示玻璃板或细线')
     check(win.getComputedStyle(sample, '::after').content === 'none' && !card.backdropFilter.includes('saturate'),
       '玻璃保留原色，不覆盖动态高光')

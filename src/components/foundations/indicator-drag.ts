@@ -88,7 +88,9 @@ function createTrack(list: HTMLElement, source: HTMLElement, selector: string, v
     }
     style.removeProperty('--zx-drag')
   }
-  return { resolve, settle, restore: () => pan(0) }
+  // The CSS reflection moves with the grip. No extra writes during the drag.
+  const grip = 50 + (start - origin.center) / origin.length * 100
+  return { grip, resolve, settle, restore: () => pan(0) }
 }
 
 function activateItem(item: HTMLElement, source: HTMLElement) {
@@ -122,24 +124,23 @@ export function enableIndicatorDrag(list: HTMLElement, items: string, selected: 
     const axis = vertical ? 'clientY' : 'clientX'
     const start = event[axis]
     let frame = 0
-    const track = createTrack(list, source, selectable, vertical, start)
     let preview: HTMLElement | undefined
     let point: number
 
     // Lift immediately, even if the finger stays still. The drag threshold
     // only decides whether to capture the pointer and suppress its click.
-    const glass = list.closest('[data-liquid]')
-    const light = glass && +view.getComputedStyle(list).getPropertyValue('--zx-light')
-    if (light && light > .5) {
+    const light = +view.getComputedStyle(list).getPropertyValue('--zx-light')
+    const track = createTrack(list, source, selectable, vertical, start)
+    if (light > .5) {
       import('./lens.js').then(({ attachLens }) => {
-        if (!signal.aborted && !suppressClick && glass.hasAttribute('data-liquid')) {
+        if (!signal.aborted && !suppressClick) {
           signal.addEventListener('abort', attachLens(list, light * 4))
         }
       }, () => {}) // The translucent rim also works without displacement.
     }
 
     list.dataset.indicator = 'move'
-    list.dataset.held = ''
+    list.dataset.held = track ? track.grip + '%' : ''
 
     function draw() {
       frame = 0

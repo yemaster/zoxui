@@ -1,4 +1,9 @@
 // Run inside the real pages so page-level overrides cannot hide behind isolated demos.
+export function restingSelection(style) {
+  return style.display !== 'none' && style.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+    style.backgroundImage === 'none' && style.boxShadow === 'none' && style.backdropFilter === 'none'
+}
+
 export function checkPageStyles(doc, path, width, check) {
   const win = doc.defaultView
   const context = path + ' ' + width
@@ -34,7 +39,7 @@ export function checkPageStyles(doc, path, width, check) {
     const filter = current.closest('.zx-filter-group[data-indicator]')
     const glass = filter && win.getComputedStyle(filter).getPropertyValue('--zx-light')
     const filled = !glass && current.matches('.zx-nav-list .zx-button-icon, .zx-filter-group *, .zx-toolbar .zx-button-ghost, .zx-pagination *')
-    if (glass) check(win.getComputedStyle(filter, '::before').boxShadow.includes('inset'), context + ' 筛选组共用一块玻璃')
+    if (glass) check(restingSelection(win.getComputedStyle(filter, '::before')), context + ' 筛选组只有一层选中底色')
     const transparent = style.backgroundColor === 'rgba(0, 0, 0, 0)'
     check(filled ? !transparent && style.backgroundImage === 'none' : transparent,
       context + (filled ? ' 紧凑选项使用浅色底 ' : ' 列表选中项保持透明 ') + current.className)
@@ -129,7 +134,7 @@ export async function checkMenuGeometry(doc, context, check) {
       check(alpha > 0 && alpha <= .15 && style.boxShadow === 'none' && style.backdropFilter === 'none',
         label + ' 玻璃底栏选中项只保留浅色底')
     } else if (!bottom && doc.defaultView.getComputedStyle(list).getPropertyValue('--zx-light')) {
-      check(style.boxShadow.includes('inset') && style.backdropFilter === 'none', label + ' 静止的选中板只画玻璃边缘')
+      check(restingSelection(style), label + ' 静止选中项没有第二层玻璃')
     } else {
       check(style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.boxShadow === 'none' &&
         (bottom || (style.borderRadius === '0px' && style.backgroundImage.includes('linear-gradient'))),
