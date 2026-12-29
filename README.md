@@ -17,6 +17,10 @@ npm run dev
 
 开发服务器默认使用 [127.0.0.1:4174](http://127.0.0.1:4174/)，启动前先生成安装包。构建后运行 `npm run preview` 可在 [127.0.0.1:4173](http://127.0.0.1:4173/layouts) 预览生产站。打开终端打印的地址，访问 /docs、/components、/layouts、/design 或 /agent。修改公共 API 后执行 `npm run package` 更新下载内容。
 
+## 发布文档
+
+`main` 运行[浏览器回归测试](https://github.com/yemaster/zoxui/actions/workflows/ui.yml)。GitHub Pages 的发布环境只接受 `master`。发布时将已验证的提交快进到 `master`，例如在最新的 `main` 上执行 `git push origin main:master`。Actions 会重新安装依赖、测试、构建，并检查直达链接和下载文件。
+
 ## 查组件配置
 
 打开[按钮示例](https://yemaster.github.io/zoxui/components/button/)，选择预设或调整配置，点击「查看代码」或「复制代码」即可得到当前配置的 TSX。「重置」会同时清除配置和预览里的交互状态。
