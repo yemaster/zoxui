@@ -1,0 +1,8 @@
+.zx-pagination { width: 100%; container-type: inline-size; text-align: center; font-variant-numeric: tabular-nums; }
+.zx-pagination [data-summary] span { animation: zx-fade var(--duration-fast); }
+@container (width < 20rem) {
+  .zx-pagination [data-page] { display: none; }
+}
+@container (width >= 20rem) {
+  .zx-pagination [data-summary="auto"] { display: none; }
+}

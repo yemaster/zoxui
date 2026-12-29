@@ -1,0 +1,12 @@
+/* Larger hit targets without changing the alignment of compact rows. */
+:is(.zx-checkbox, .zx-switch, .zx-radio, .zx-slider-thumb) { position: relative; }
+:is(.zx-checkbox, .zx-switch, .zx-radio, .zx-slider-thumb)::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, 50% - 12px);
+}
+
+@media (pointer: coarse) {
+  .zx-label:has(.zx-checkbox, .zx-radio, .zx-switch) { min-height: var(--space-10); }
+  :is(.zx-checkbox, .zx-switch, .zx-radio, .zx-slider-thumb)::before { inset: min(0px, 50% - 16px); }
+}

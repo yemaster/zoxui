@@ -1,0 +1,39 @@
+/* Common page geometry */
+:where(.zx-auth-layout, .zx-admin-layout, .zx-drawer-layout, .zx-landing-layout, .zx-docs-layout) {
+  min-height: 100svh;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.zx-page-container, .zx-top-nav-inner, .zx-drawer-content {
+  width: 100%;
+  max-width: var(--zx-page-width, 68rem);
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-4), 4cqi, var(--space-12));
+}
+
+.zx-layout-brand {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zx-layout-title {
+  margin: 0;
+  font-size: var(--text-page);
+  font-weight: 600;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+
+.zx-layout-heading, .zx-layout-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.zx-layout-heading .zx-layout-actions, .zx-top-nav .zx-layout-actions { margin-inline-start: auto; }

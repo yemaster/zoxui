@@ -1,0 +1,10 @@
+.zx-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.zx-label:has(:disabled) { color: var(--muted-foreground); cursor: not-allowed; }

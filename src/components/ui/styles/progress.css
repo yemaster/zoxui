@@ -1,0 +1,8 @@
+.zx-progress-indicator { height: 100%; transform-origin: left; transition: transform var(--duration-slow) var(--ease-out); }
+.zx-progress-indicator:dir(rtl) { transform-origin: right; }
+.zx-progress-indicator[data-state="indeterminate"] { width: 40%; margin-inline: auto; animation: zx-progress 1.25s ease-in-out infinite; }
+
+@keyframes zx-progress {
+  from { transform: translateX(-175%); }
+  to { transform: translateX(175%); }
+}

@@ -1,0 +1,6 @@
+/* Use the foreground selected for this surface, including over photos. */
+.zx-filter-group:not([data-held]) > [aria-checked="true"],
+.zx-pagination [aria-current],
+.zx-toolbar .zx-button-ghost[aria-pressed="true"] {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}

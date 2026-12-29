@@ -1,0 +1,13 @@
+/* Dashboard */
+.zx-admin-layout > main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-5), 3vw, var(--space-8));
+  padding-block: clamp(var(--space-6), 4vw, var(--space-10));
+}
+
+.zx-admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--space-4);
+}

@@ -1,0 +1,22 @@
+/* The card samples the backdrop once. Its children use translucent fills only. */
+@supports (backdrop-filter: none) or (-webkit-backdrop-filter: none) {
+  @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more)) {
+    .zx-card:is([data-variant="glass"], [data-variant="liquid"]) {
+      --secondary-foreground: var(--foreground);
+      --secondary: color-mix(in srgb, var(--foreground) 10%, transparent);
+      --zx-fill: var(--secondary);
+    }
+
+    /* Limit the local scheme to descendants. The card's own tint must stay independent. */
+    [data-zx-ink="light"] > * { color-scheme: dark; }
+    [data-zx-ink="dark"] > * { color-scheme: light; }
+    .zx-card[data-zx-ink] > * {
+      --muted-foreground: color-mix(in srgb, var(--foreground) 78%, transparent);
+      --ring: color-mix(in srgb, var(--foreground) 44%, transparent);
+      --card: light-dark(white, #1c1c1e);
+      --card-foreground: var(--foreground);
+      --muted: var(--secondary);
+      --accent: var(--secondary);
+    }
+  }
+}

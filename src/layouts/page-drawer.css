@@ -1,0 +1,53 @@
+/* Drawer */
+.zx-drawer-layout { display: flex; overflow: clip; background: var(--card); }
+.zx-drawer-sidebar {
+  --drawer-width: var(--zx-drawer-width, 14rem);
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: auto;
+  width: var(--drawer-width);
+  padding: 0 var(--space-3) var(--space-4);
+  background: var(--background);
+  transition: margin-inline-start var(--duration-normal) var(--ease-out), opacity var(--duration-fast);
+}
+
+.zx-drawer-sidebar[inert] { margin-inline-start: calc(-1 * var(--drawer-width)); opacity: 0; }
+.zx-drawer-sidebar .zx-layout-brand {
+  padding-inline: var(--space-3);
+  min-height: var(--space-16);
+  align-content: center;
+}
+.zx-drawer-sidebar .zx-nav-list { flex: 1; }
+.zx-drawer-main { flex: 1; min-width: 0; }
+.zx-drawer-main > .zx-layout-heading {
+  min-height: var(--space-16);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+}
+.zx-drawer-content {
+  max-width: var(--zx-page-width, 52rem);
+  padding-block: var(--space-6) var(--tabs-space, var(--space-6));
+}
+
+@media (width >= 48rem) {
+  .zx-drawer-layout > .zx-bottom-nav { display: none; }
+}
+
+@media (width < 48rem) {
+  .zx-drawer-layout {
+    --tabs-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    position: relative;
+    height: 100dvh;
+  }
+  .zx-drawer-main { overflow: auto; }
+  /* Only the end of the scrollable content needs room for the floating bar. */
+  .zx-drawer-main:not(:last-child) {
+    --tabs-space: calc(var(--tabs-bottom) + var(--space-16));
+    scroll-padding-bottom: var(--tabs-space);
+  }
+  .zx-button.zx-drawer-toggle, .zx-drawer-sidebar { display: none; }
+}

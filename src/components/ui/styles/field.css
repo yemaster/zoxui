@@ -1,0 +1,49 @@
+.zx-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--space-10);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  background: var(--zx-fill, color-mix(in srgb, var(--foreground) 6%, transparent));
+  font: var(--text-sm)/var(--line-control) var(--font-sans);
+  outline: none;
+  transition: box-shadow var(--duration-fast);
+}
+
+.zx-field[data-variant="plain"] { background: transparent; }
+.zx-field[data-size="sm"] { height: var(--space-8); font-size: var(--text-compact); }
+.zx-field[data-size="lg"] { height: var(--space-12); font-size: var(--text-md); padding-inline: var(--space-4); }
+.zx-field::placeholder, .zx-field[data-placeholder] { color: var(--muted-foreground); }
+.zx-field::placeholder { opacity: 1; }
+
+@media (hover: hover) {
+  .zx-field:where(:hover, .zx-field-actions:hover > *):not(:disabled, [aria-disabled="true"], [data-disabled], [readonly]) {
+    box-shadow: var(--shadow-xs);
+  }
+}
+
+.zx-field[aria-invalid="true"] {
+  --ring: var(--destructive);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.zx-field:is(:focus, [data-state="open"]) {
+  caret-color: var(--ring);
+  box-shadow: 0 0 6px -2px var(--ring), var(--shadow-xs);
+}
+
+@media (prefers-contrast: more) {
+  .zx-field:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@media (pointer: coarse) {
+  .zx-field:not(.zx-select-trigger) { font-size: max(16px, var(--text-md)); }
+}
+
+@media (forced-colors: active) {
+  .zx-field { outline: 1px solid ButtonText; }
+  .zx-field:focus { outline: 2px solid Highlight; }
+}

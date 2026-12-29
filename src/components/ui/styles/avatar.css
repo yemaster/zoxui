@@ -1,0 +1,28 @@
+.zx-avatar {
+  width: 36px;
+  aspect-ratio: 1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 50%;
+  overflow: hidden;
+  user-select: none;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.zx-avatar[data-size="sm"] { width: 28px; }
+.zx-avatar[data-size="lg"] { width: 48px; }
+.zx-avatar-image, .zx-avatar-fallback { width: 100%; height: 100%; }
+.zx-avatar-image { object-fit: cover; }
+.zx-avatar-fallback { display: grid; place-items: center; }
+.zx-avatar-fallback > svg[width="24"] { width: 52%; height: 52%; }
+.zx-avatar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  padding-inline-start: var(--space-2);
+}
+.zx-avatar-group > .zx-avatar { margin-inline-start: calc(-1 * var(--space-2)); box-shadow: 0 0 0 2px var(--card); }

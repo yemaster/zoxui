@@ -1,0 +1,26 @@
+/* The thumb fills the track height inside the 3px padding. Its travel is width minus height. */
+.zx-switch {
+  --zx-shift: 16px;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 22%, var(--card));
+}
+
+.zx-switch[data-size="sm"] { --zx-shift: 13px; width: 33px; height: 20px; }
+.zx-switch[data-size="lg"] { --zx-shift: 20px; width: 48px; height: 28px; }
+
+.zx-switch-thumb {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--zx-thumb, white);
+  box-shadow: var(--shadow-xs);
+  transform: translateX(var(--zx-travel, 0px)) scaleX(var(--zx-press, 1));
+  transition: transform var(--duration-normal) var(--ease-spring), background-color var(--duration-fast);
+}
+
+.zx-switch-thumb[data-state="checked"] { --zx-travel: var(--zx-shift); --zx-thumb: var(--primary-foreground); }
+.zx-switch-thumb[data-state="checked"]:dir(rtl) { --zx-travel: calc(-1 * var(--zx-shift)); }
+.zx-switch:enabled:active { --zx-press: 1.2; }

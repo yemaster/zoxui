@@ -1,0 +1,11 @@
+.zx-filter-group { width: fit-content; }
+.zx-filter-group:not([data-held])::before { display: none; }
+
+.zx-filter-group .zx-button {
+  max-width: 100%;
+  height: auto;
+  padding-block: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zx-filter-group .zx-button-sm { padding-block: 6px; }

@@ -1,0 +1,63 @@
+.zx-menu, .zx-select { min-width: 10rem; }
+.zx-menu, .zx-select-viewport { padding: var(--space-1); }
+.zx-select { overflow: hidden; }
+.zx-select[data-position="popper"] { min-width: min(var(--radix-select-trigger-width), calc(100vw - var(--space-6))); }
+.zx-select-viewport { scroll-padding-block: var(--space-1); }
+
+/* Radix sets the final side and transform origin after collision handling.
+   Use the same path back to the trigger when the menu closes. */
+:is(.zx-menu, .zx-select)[data-side="bottom"] { --zx-panel-start: translateY(-6px) scale(.68); }
+:is(.zx-menu, .zx-select)[data-side="top"] { --zx-panel-start: translateY(6px) scale(.68); }
+:is(.zx-menu, .zx-select)[data-side="right"] { --zx-panel-start: translateX(-8px) scale(.68); }
+:is(.zx-menu, .zx-select)[data-side="left"] { --zx-panel-start: translateX(8px) scale(.68); }
+:is(.zx-menu, .zx-select)[data-side][data-state="open"] {
+  animation: zx-panel-in var(--duration-normal) var(--ease-shift);
+}
+
+.zx-select-scroll { display: grid; place-items: center; height: 28px; color: var(--muted-foreground); }
+
+.zx-menu-item, .zx-menu-label {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: var(--space-2);
+  line-height: var(--line-control);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  user-select: none;
+  text-decoration: none;
+}
+
+.zx-menu-label, .zx-menu-shortcut { color: var(--muted-foreground); font-size: var(--text-xs); }
+.zx-menu-item {
+  min-height: 36px;
+  color: var(--popover-foreground);
+  cursor: pointer;
+  transition: color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+:is(.zx-menu-item, .zx-menu-label)[data-inset="true"] { padding-inline-start: var(--space-8); }
+.zx-menu-item:is([data-highlighted], [data-state="open"]) {
+  color: var(--accent-foreground);
+  box-shadow: var(--shadow-xs);
+  /* Only the highlighted row gets a visible outline in forced-colors mode. */
+  outline: 1px solid transparent;
+}
+.zx-menu-item[data-variant="destructive"] { color: var(--destructive); }
+.zx-menu-item[data-disabled] { opacity: .48; pointer-events: none; }
+.zx-menu-indicator, .zx-select-indicator {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  color: var(--primary);
+  animation: zx-mark var(--duration-normal) var(--ease-out);
+}
+.zx-menu-indicator { inset-inline-start: 10px; }
+.zx-select-indicator { inset-inline-end: 10px; }
+.zx-select-item { padding-inline-end: var(--space-8); }
+.zx-menu-next, .zx-menu-shortcut { margin-inline-start: auto; }
+.zx-menu-next:dir(rtl) { transform: rotate(180deg); }
+.zx-menu-separator { margin: var(--space-1) var(--space-2); height: 1px; background: var(--border); }

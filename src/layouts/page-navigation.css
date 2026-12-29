@@ -1,0 +1,26 @@
+/* Horizontal navigation shares its entries with sidebars and narrow-screen sheets. */
+.zx-top-nav {
+  container: zx-nav / inline-size;
+  width: 100%;
+  color: var(--card-foreground);
+}
+
+.zx-top-nav-inner {
+  min-height: var(--space-16);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.zx-nav-sheet .zx-nav-list { flex: 1; overflow: auto; padding: var(--space-1); }
+
+.zx-top-nav-inner .zx-top-nav-menu { display: var(--zx-nav-menu, none); }
+@container zx-nav (width < 32rem) {
+  [data-zx-collapse="sm"] { gap: var(--space-2); --zx-nav-menu: flex; --zx-nav-row: none; }
+}
+@container zx-nav (width < 48rem) {
+  [data-zx-collapse="md"] { gap: var(--space-2); --zx-nav-menu: flex; --zx-nav-row: none; }
+}
+@container zx-nav (width < 64rem) {
+  [data-zx-collapse="lg"] { gap: var(--space-2); --zx-nav-menu: flex; --zx-nav-row: none; }
+}

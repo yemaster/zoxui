@@ -1,0 +1,37 @@
+.zx-accordion { width: 100%; }
+.zx-accordion-header { margin: 0; font: inherit; }
+.zx-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding-block: var(--space-4);
+  text-align: start;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+}
+
+.zx-accordion-chevron { flex: none; color: var(--muted-foreground); transition: transform var(--duration-normal) var(--ease-spring); }
+.zx-accordion-trigger[data-state="open"] > .zx-accordion-chevron { transform: rotate(180deg); color: inherit; }
+/* Radix waits for the outer animation before unmounting. The nested track
+   can reverse its own transition without a new measurement or fixed height. */
+.zx-accordion-content[data-state="closed"] { animation: zx-hide var(--duration-fast); }
+@keyframes zx-hide { to { visibility: hidden; } }
+.zx-accordion-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-bottom: var(--space-3);
+  color: var(--muted-foreground);
+  transition: var(--duration-normal) var(--ease-expand);
+  transition-property: grid-template-rows, padding-bottom;
+}
+.zx-accordion-body > div { overflow: hidden; }
+[data-state="closed"] > .zx-accordion-body {
+  transition-duration: var(--duration-fast);
+  grid-template-rows: 0fr;
+  padding-bottom: 0;
+}
+@starting-style {
+  .zx-accordion-body { grid-template-rows: 0fr; padding-bottom: 0; }
+}

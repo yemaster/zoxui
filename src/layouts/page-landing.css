@@ -1,0 +1,26 @@
+/* Landing */
+.zx-landing-layout { background: var(--card); }
+.zx-landing-hero {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: clamp(var(--space-12), 9vw, 8rem);
+}
+
+.zx-landing-intro { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+.zx-landing-intro .zx-layout-title { font-size: clamp(2.5rem, 6.5vw, 5.5rem); line-height: 1.1; text-wrap: balance; }
+.zx-landing-intro .zx-layout-actions { justify-content: center; }
+.zx-landing-media { min-width: 0; }
+.zx-landing-media > :is(img, video) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 48rem) {
+  .zx-landing-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); padding-block: clamp(var(--space-8), 6vw, 6rem); }
+  .zx-landing-split .zx-landing-intro { text-align: start; justify-items: start; }
+}

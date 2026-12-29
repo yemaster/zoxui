@@ -1,0 +1,29 @@
+.zx-slider {
+  display: flex;
+  position: relative;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  width: 100%;
+  height: 28px;
+  cursor: pointer;
+}
+
+.zx-slider[data-orientation="vertical"] { flex-direction: column; width: 28px; height: 160px; }
+
+.zx-slider-track { flex: 1; }
+.zx-slider-track[data-orientation="vertical"] { width: 6px; height: 100%; }
+.zx-slider-range { position: absolute; height: 100%; }
+.zx-slider-range[data-orientation="vertical"] { height: auto; width: 100%; }
+
+.zx-slider-thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--zx-thumb, white);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.zx-slider:active .zx-slider-thumb:focus { transform: scale(1.14); }

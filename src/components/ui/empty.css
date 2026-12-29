@@ -1,0 +1,16 @@
+.zx-empty {
+  padding-block: var(--space-5);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.zx-empty-icon {
+  display: flex;
+  color: var(--muted-foreground);
+}
+
+.zx-empty-icon > .lucide[width="24"][fill="none"] {
+  width: var(--space-12);
+  height: var(--space-12);
+  fill: color-mix(in srgb, currentColor 8%, transparent);
+}

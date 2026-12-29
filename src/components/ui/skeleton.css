@@ -1,0 +1,13 @@
+.zx-skeleton span {
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--foreground) 10%, var(--card));
+}
+.zx-skeleton [data-shape] { height: 64px; flex: 0 0 86px; }
+.zx-skeleton [data-shape="avatar"] { height: 48px; flex-basis: 48px; border-radius: 50%; }
+.zx-skeleton span + span:last-child { width: 62%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .zx-skeleton[data-animate] { animation: zx-pulse 1.6s ease-in-out infinite; }
+  @keyframes zx-pulse { 50% { opacity: .5; } }
+}

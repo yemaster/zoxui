@@ -1,0 +1,83 @@
+.zx-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--space-10);
+  padding-inline: var(--space-4);
+  color: var(--foreground);
+  font: 500 var(--text-sm)/var(--line-control) var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color var(--duration-fast), color var(--duration-fast),
+    box-shadow var(--duration-fast), transform var(--duration-normal) var(--ease-spring);
+}
+
+.zx-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.zx-button-destructive {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.zx-button-secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.zx-button-ghost:is([aria-pressed="true"], [aria-checked="true"], [aria-current="location"], [aria-current="page"]) {
+  color: var(--accent-foreground);
+}
+
+.zx-button-outline {
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border);
+}
+
+.zx-button-link {
+  color: var(--primary);
+  text-underline-offset: .24em;
+  padding-inline: 0;
+}
+
+.zx-button-sm {
+  height: var(--space-8);
+  padding-inline: var(--space-3);
+  font-size: var(--text-compact);
+  gap: 6px;
+}
+
+.zx-button-lg {
+  height: var(--space-12);
+  padding-inline: var(--space-5);
+  font-size: var(--text-md);
+}
+
+.zx-button-lg > svg[width="24"] { width: 18px; height: 18px; }
+.zx-button-icon { padding: 0; aspect-ratio: 1; }
+.zx-button[aria-busy="true"] { cursor: progress; opacity: .8; }
+.zx-button[aria-busy="true"] > svg:not(.zx-spinner) { display: none; }
+
+@media (hover: hover) {
+  .zx-button-primary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--primary-hover); }
+  .zx-button-destructive:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--destructive) 90%, var(--foreground)); }
+  .zx-button-secondary:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--secondary) 94%, var(--foreground)); }
+  .zx-button-outline:hover:not(:disabled, [aria-disabled="true"]) { background: var(--secondary); }
+  .zx-button-ghost:hover:not(:disabled, [aria-disabled="true"]) { color: var(--accent-foreground); }
+  .zx-button-link:hover:not(:disabled, [aria-disabled="true"]) { text-decoration: underline; }
+}
+
+.zx-button:active:not(:disabled, [aria-disabled="true"]) { transform: scale(.965); transition-duration: var(--duration-fast); transition-timing-function: var(--ease-out); }
+.zx-button-icon:active:not(:disabled, [aria-disabled="true"]) { transform: scale(.91); }
+.zx-button[aria-pressed="true"] > svg { animation: zx-mark var(--duration-slow) var(--ease-spring); }
+@media (forced-colors: active) {
+  .zx-button:is([aria-pressed="true"], [aria-checked="true"], [aria-current="location"], [aria-current="page"]) { outline: 2px solid Highlight; outline-offset: -2px; }
+}

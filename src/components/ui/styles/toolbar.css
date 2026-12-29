@@ -1,0 +1,20 @@
+.zx-toolbar {
+  --zx-shadow: var(--shadow-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: var(--space-1);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--zx-shadow);
+}
+.zx-toolbar[data-orientation="vertical"] { flex-flow: column; }
+.zx-toolbar[data-variant="plain"] { background: none; --zx-shadow: none; padding: 0; }
+@media (pointer: coarse) {
+  .zx-toolbar .zx-button-sm { min-height: 38px; }
+  .zx-toolbar .zx-button-icon { min-width: 38px; }
+}

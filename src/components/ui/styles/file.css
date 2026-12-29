@@ -1,0 +1,13 @@
+.zx-input[type="file"] { padding: var(--space-1) var(--space-2); }
+.zx-input::file-selector-button {
+  height: 100%;
+  margin-inline-end: var(--space-2);
+  padding-inline: var(--space-3);
+  font: inherit;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: var(--shadow-xs);
+  cursor: inherit;
+}

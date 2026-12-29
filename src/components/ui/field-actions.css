@@ -1,0 +1,22 @@
+.zx-field-actions {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.zx-field-actions > .zx-field:not([type="search"]),
+.zx-field[data-clearable]:not(:placeholder-shown) { padding-inline-end: 36px; }
+.zx-field-actions > [type="search"] { appearance: none; padding-inline-start: 36px; }
+.zx-field-actions ::-webkit-search-cancel-button { display: none; }
+
+.zx-field-actions > .zx-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-1);
+  margin-block: auto;
+  color: var(--muted-foreground);
+}
+
+.zx-field-actions .zx-search-submit { inset-inline: var(--space-1) auto; }
+:placeholder-shown ~ .zx-search-clear { display: none; }

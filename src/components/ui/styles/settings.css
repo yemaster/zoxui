@@ -1,0 +1,17 @@
+.zx-settings {
+  width: 100%;
+  padding: var(--space-1) var(--space-4);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+}
+.zx-settings[data-variant="inset"] { background: var(--muted); box-shadow: none; }
+.zx-setting {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  padding-block: var(--space-2);
+  justify-content: space-between;
+}
+.zx-setting > span:first-child { min-width: 0; overflow-wrap: anywhere; }

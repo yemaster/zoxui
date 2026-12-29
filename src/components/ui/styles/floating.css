@@ -1,0 +1,17 @@
+.zx-floating {
+  --zx-panel-start: scale(.97);
+  z-index: var(--zx-floating-layer, 100);
+  max-width: min(calc(100vw - var(--space-6)), var(--radix-popper-available-width, 100vw));
+  max-height: var(--radix-popper-available-height, 80dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform-origin: var(--radix-popper-transform-origin, center);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  outline: none;
+}
+
+.zx-floating[data-state$="open"] { animation: zx-panel-in var(--duration-fast) var(--ease-out); }
+.zx-floating[data-state="closed"] { animation: zx-panel-out var(--duration-fast) var(--ease-in); }

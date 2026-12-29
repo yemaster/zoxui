@@ -1,0 +1,5 @@
+:is(.zx-button, .zx-checkbox, .zx-switch, .zx-radio, .zx-tabs-trigger,
+    .zx-accordion-trigger, .zx-calendar :where(button), .zx-field, .zx-slider):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  cursor: not-allowed;
+  opacity: .48;
+}

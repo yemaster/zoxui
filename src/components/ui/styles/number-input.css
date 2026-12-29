@@ -1,0 +1,3 @@
+/* Keep keyboard stepping and validation without a second pair of buttons. */
+.zx-input[data-slot="number-input"] { appearance: textfield; }
+.zx-input[data-slot="number-input"]::-webkit-inner-spin-button { display: none; }

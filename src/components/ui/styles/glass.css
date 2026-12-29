@@ -1,0 +1,29 @@
+@supports (backdrop-filter: none) or (-webkit-backdrop-filter: none) {
+  @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more)) {
+    :is(.zx-card, .zx-toolbar):is([data-variant="glass"], [data-variant="liquid"]) {
+      /* Do not inherit a containing card's displacement filter. */
+      --zx-lens: ;
+      --zx-tint: var(--glass);
+      --zx-shine: .25;
+      --zx-shadow: var(--shadow-md);
+      --zx-backdrop: blur(var(--blur));
+      background: var(--zx-tint);
+      box-shadow: var(--zx-shadow), inset 0 1px 1px rgb(255 255 255 / var(--zx-shine));
+      -webkit-backdrop-filter: var(--zx-backdrop);
+      backdrop-filter: var(--zx-lens) var(--zx-backdrop);
+    }
+
+    :is(.zx-card, .zx-toolbar)[data-variant="liquid"] {
+      --zx-shadow: var(--shadow-sm);
+      --zx-tint: light-dark(#ffffff0a, #1c1c1e12);
+      --zx-shine: var(--zx-light, .7);
+      --zx-backdrop: blur(var(--zx-depth, .25px));
+      color: var(--foreground);
+      --muted-foreground: var(--foreground);
+      --accent-foreground: var(--foreground);
+    }
+
+    [data-zx-ink="light"] { --foreground: white; }
+    [data-zx-ink="dark"] { --foreground: black; }
+  }
+}

@@ -1,0 +1,3 @@
+.zx-dialog-header, .zx-popover-header { display: grid; gap: var(--space-2); }
+.zx-dialog-title, .zx-popover-title { margin: 0; font-weight: 600; line-height: 1.45; }
+.zx-dialog-description { margin: 0; color: var(--muted-foreground); }

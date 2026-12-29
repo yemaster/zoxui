@@ -1,0 +1,7 @@
+@keyframes zx-unfade { to { opacity: 0; } }
+/* Cover underlying text early, then finish moving the panel. */
+@keyframes zx-panel-in {
+  from { opacity: 0; transform: var(--zx-panel-start); }
+  40% { opacity: 1; }
+}
+@keyframes zx-panel-out { to { opacity: 0; transform: var(--zx-panel-start); } }

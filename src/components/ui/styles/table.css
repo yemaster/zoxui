@@ -1,0 +1,12 @@
+.zx-table-container { width: 100%; overflow-x: auto; }
+.zx-table { width: 100%; border-spacing: 0; }
+.zx-table-row[data-state="selected"] > :first-child {
+  color: var(--accent-foreground);
+  font-weight: 600;
+}
+.zx-table-footer { font-weight: 600; }
+.zx-table-head, .zx-table-cell { padding: var(--space-3) var(--space-4); text-align: start; vertical-align: middle; }
+.zx-table-head { font-weight: 500; white-space: nowrap; }
+.zx-table-head > .zx-button-ghost { padding-inline: 0; }
+.zx-table-head, .zx-table-caption { color: var(--muted-foreground); font-size: var(--text-compact); }
+.zx-table-caption { caption-side: bottom; padding-block-start: var(--space-3); }

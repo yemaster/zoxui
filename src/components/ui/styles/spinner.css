@@ -1,0 +1,2 @@
+.zx-spinner { animation: zx-spin .8s linear infinite; }
+@keyframes zx-spin { to { transform: rotate(1turn); } }

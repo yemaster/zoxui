@@ -1,0 +1,83 @@
+.zx-overlay, .zx-dialog, .zx-sheet { position: fixed; z-index: var(--zx-modal-layer, 80); }
+.zx-overlay { inset: 0; background: rgb(0 0 0 / 28%); }
+.zx-overlay[data-state="open"] { animation: zx-fade var(--duration-normal) var(--ease-out); }
+.zx-overlay[data-state="closed"] { animation: zx-unfade var(--duration-fast) var(--ease-in); }
+
+.zx-dialog, .zx-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-height: calc(100dvh - var(--space-8));
+  padding: var(--space-6);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  border-radius: var(--radius-xl);
+}
+
+.zx-dialog {
+  --zx-panel-start: translateY(6px) scale(.97);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(28rem, 100% - var(--space-8));
+}
+
+.zx-sheet { --zx-panel-time: var(--duration-slow); }
+.zx-sheet[data-side="left"], .zx-sheet[data-side="right"] {
+  inset-block: 0;
+  width: min(23rem, 100% - var(--space-10));
+  max-height: 100dvh;
+}
+
+.zx-sheet[data-side="top"], .zx-sheet[data-side="bottom"] { inset-inline: 0; }
+
+.zx-sheet[data-side="left"] {
+  --zx-panel-start: translateX(-100%);
+  left: 0;
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+.zx-sheet[data-side="right"] {
+  --zx-panel-start: translateX(100%);
+  right: 0;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+
+.zx-sheet[data-side="top"] {
+  --zx-panel-start: translateY(-100%);
+  top: 0;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.zx-sheet[data-side="bottom"] {
+  --zx-panel-start: translateY(100%);
+  bottom: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+:is(.zx-dialog, .zx-sheet)[data-state="open"] {
+  animation: zx-panel-in var(--zx-panel-time, var(--duration-normal)) var(--ease-out);
+}
+
+:is(.zx-dialog, .zx-sheet)[data-state="closed"] {
+  animation: zx-panel-out var(--duration-fast) var(--ease-in);
+}
+
+.zx-sheet[data-state="closed"] { animation-duration: var(--duration-normal); }
+
+.zx-dialog-close {
+  --accent-foreground: var(--foreground);
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--space-5);
+  color: var(--muted-foreground);
+}
+
+.zx-dialog-header:has(~ .zx-dialog-close) { padding-inline-end: var(--space-8); }
+.zx-dialog-title { font-size: var(--text-lg); }
+.zx-dialog-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-2); }
+.zx-sheet > .zx-dialog-footer { margin-top: auto; }

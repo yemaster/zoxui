@@ -1,0 +1,15 @@
+.zx-checkbox, .zx-switch, .zx-radio {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex: none;
+  color: var(--primary-foreground);
+  transition: background-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+:is(.zx-checkbox, .zx-switch, .zx-radio):is([data-state="checked"], [data-state="indeterminate"]) {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+:is(.zx-checkbox, .zx-switch, .zx-radio)[aria-invalid="true"] { box-shadow: 0 0 0 1.5px var(--destructive); }

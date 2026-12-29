@@ -1,0 +1,5 @@
+@media (forced-colors: active) {
+  .zx-checkbox, .zx-switch, .zx-radio, .zx-slider-thumb, .zx-progress { outline: 1px solid ButtonText; }
+  .zx-switch-thumb, .zx-radio-indicator, .zx-checkbox-indicator:not([data-state="unchecked"]),
+  .zx-progress-indicator, .zx-slider-range { background: Highlight; color: HighlightText; }
+}

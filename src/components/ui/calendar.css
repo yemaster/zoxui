@@ -1,0 +1,119 @@
+/* Keep DayPicker's standard modifier classes and keyboard/focus behavior. */
+.zx-calendar {
+  --zx-day-size: 34px;
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.zx-calendar .rdp-months {
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  gap: var(--space-5);
+}
+
+.zx-calendar .rdp-month { min-width: 0; flex: 1 1 15rem; }
+.zx-calendar .rdp-month_caption {
+  display: flex;
+  align-items: center;
+  height: var(--space-8);
+  margin-bottom: var(--space-2);
+  padding-inline: var(--space-1) 4.5rem;
+  font-size: var(--text-md);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.zx-calendar .rdp-nav {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.zx-calendar[data-nav-layout="around"] .rdp-month { position: relative; }
+.zx-calendar[data-nav-layout="around"] .rdp-month_caption { justify-content: center; padding-inline: var(--space-8); }
+.zx-calendar[data-nav-layout="around"] :is(.rdp-button_previous, .rdp-button_next) { position: absolute; top: 0; }
+.zx-calendar[data-nav-layout="around"] .rdp-button_previous { inset-inline-start: 0; }
+.zx-calendar[data-nav-layout="around"] .rdp-button_next { inset-inline-end: 0; }
+.zx-calendar .rdp-dropdowns, .zx-calendar .rdp-dropdown_root .rdp-caption_label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.zx-calendar .rdp-dropdown_root { position: relative; border-radius: var(--radius-xs); }
+.zx-calendar .rdp-dropdown_root:has(:focus-visible) {
+  outline: 2px solid color-mix(in srgb, var(--ring) 76%, transparent);
+  outline-offset: 2px;
+}
+.zx-calendar .rdp-dropdown { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.zx-calendar .rdp-month_grid { width: 100%; border-spacing: 0 2px; table-layout: fixed; }
+
+.zx-calendar :is(.rdp-weekday, .rdp-week_number) {
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-align: center;
+  height: 28px;
+}
+
+.zx-calendar .rdp-day { text-align: center; padding: 0; height: var(--zx-day-size); }
+
+.zx-calendar .rdp-day_button {
+  display: grid;
+  place-items: center;
+  width: min(100%, var(--zx-day-size));
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  transition: color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.zx-calendar .rdp-day_button:active:not(:disabled) { transform: scale(.92); }
+.zx-calendar .rdp-day_button:focus-visible { outline-offset: -2px; }
+.zx-calendar .rdp-today { color: var(--primary); font-weight: 600; }
+.zx-calendar .rdp-today .rdp-day_button { background: var(--accent); }
+.zx-marked .rdp-day_button { position: relative; }
+.zx-marked .rdp-day_button::after {
+  content: "";
+  position: absolute;
+  bottom: 9%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.zx-calendar .rdp-hidden { visibility: hidden; }
+.zx-calendar :is(.rdp-outside, .rdp-disabled) { color: var(--muted-foreground); }
+.zx-calendar .rdp-range_middle { background: var(--accent); color: var(--accent-foreground); }
+.zx-calendar .rdp-range_start:not(.rdp-range_end) { background: linear-gradient(to right, transparent 50%, var(--accent) 50%); }
+.zx-calendar .rdp-range_end:not(.rdp-range_start) { background: linear-gradient(to left, transparent 50%, var(--accent) 50%); }
+
+@media (hover: hover) {
+  .zx-calendar .rdp-day_button:hover:not(:disabled, [aria-disabled="true"]) { background: var(--muted); }
+}
+
+.zx-calendar .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  outline-color: var(--primary-foreground);
+}
+
+/* DayPicker removes its outgoing month on the caption's animationend event. */
+.zx-calendar :is(.rdp-caption_before_exit, .rdp-caption_after_exit, .rdp-weeks_before_exit, .rdp-weeks_after_exit) {
+  animation: zx-unfade var(--duration-fast) both;
+}
+.zx-calendar :is(.rdp-caption_before_enter, .rdp-caption_after_enter, .rdp-weeks_before_enter, .rdp-weeks_after_enter) {
+  animation: zx-fade var(--duration-normal) var(--ease-out);
+}
+
+.zx-calendar .rdp-footer { margin-top: var(--space-3); }
+
+@media (forced-colors: active) {
+  .zx-calendar .rdp-selected .rdp-day_button { outline: 1px solid Highlight; }
+}

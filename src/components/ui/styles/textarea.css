@@ -1,0 +1,2 @@
+.zx-field.zx-textarea { height: auto; line-height: 1.5; min-height: 4em; padding-block: 10px; resize: vertical; }
+.zx-textarea[data-resize="none"] { resize: none; }

@@ -1,0 +1,7 @@
+/* Low specificity keeps component variants and consumer layouts independent. */
+:where(.zx-badge, .zx-card, .zx-table, .zx-label, .zx-tabs,
+       .zx-accordion, .zx-floating, .zx-dialog, .zx-sheet, .zx-calendar) {
+  font: var(--text-sm)/1.57 var(--font-sans);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
