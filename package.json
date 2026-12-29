@@ -1,0 +1,95 @@
+{
+  "name": "zoxui",
+  "version": "0.1.0",
+  "description": "A compact shadcn/ui based React design system with typed components and responsive layouts",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./dist/ui/*.js",
+    "./dist/pages/*.js"
+  ],
+  "files": [
+    "dist",
+    "AGENTS.md",
+    "DESIGN.md",
+    "llms.txt",
+    "THIRD_PARTY_NOTICES.md",
+    "bin",
+    "examples",
+    "skills/zoxui"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ui/*": {
+      "types": "./dist/ui/*.d.ts",
+      "browser": "./dist/ui/*.js",
+      "node": "./dist/server/*.js",
+      "default": "./dist/ui/*.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./shadows.css": "./dist/shadows.css",
+    "./liquid.css": "./dist/liquid.css",
+    "./blocks.css": "./dist/blocks.css",
+    "./blocks/*.css": "./dist/blocks/*.css",
+    "./blocks/*": {
+      "types": "./dist/pages/*.d.ts",
+      "browser": "./dist/pages/*.js",
+      "node": "./dist/server/page-*.js",
+      "default": "./dist/pages/*.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./AGENTS.md": "./AGENTS.md",
+    "./llms.txt": "./llms.txt"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:lib": "node scripts/build-lib.mjs",
+    "build": "npm run typecheck && npm run package && vite build",
+    "preview": "vite preview",
+    "prepack": "npm run build:lib",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "vite --open /tests/browser.html",
+    "predev": "npm run package",
+    "package": "npm run build:lib && node scripts/package.mjs && node scripts/archive.mjs",
+    "pretest": "npm run build:lib",
+    "bench:render": "npm run build:lib && node scripts/benchmark.mjs",
+    "size": "node scripts/size.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
+    "radix-ui": "^1.8.4",
+    "react-day-picker": "^9.14.0",
+    "sonner": "^2.0.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@types/node": "24.19.1",
+    "@types/prismjs": "1.26.6",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.0",
+    "esbuild": "0.28.1",
+    "fflate": "0.7.5",
+    "lightningcss": "1.33.0",
+    "prismjs": "1.30.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "typescript": "5.7.3",
+    "vite": "8.4.3"
+  },
+  "bin": {
+    "zoxui": "./bin/zoxui.mjs"
+  }
+}
