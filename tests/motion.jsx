@@ -226,6 +226,30 @@ async function verifyScrollbar(root, host, check, until) {
     check(area.style.scrollbarWidth === value && !y.isConnected, '切换到系统设置 ' + value)
     render(<Scrollbar />)
   }
+  render('auto')
+  const media = window.matchMedia
+  const contrast = { matches: false }
+  try {
+    window.matchMedia = query => query.includes('forced-colors') ? contrast
+      : query === '(pointer: coarse)' ? { matches: true } : media.call(window, query)
+    render(<Scrollbar />)
+    const layer = host.querySelector('[data-slot=scrollbar]')
+    await until(() => layer.firstElementChild.offsetHeight, '触屏轨道已测量')
+    check(layer.inert, '隐藏的轨道不拦截边缘触摸')
+    area.scrollTop = 160
+    await until(() => !layer.inert, '滚动时可拖动轨道')
+    await until(() => layer.inert, '滚动停止后轨道让出触控区域')
+    contrast.matches = true
+    contrast.onchange()
+    check(layer.hidden && area.style.scrollbarWidth !== 'none', '切换强制颜色后恢复系统滚动条')
+    contrast.matches = false
+    contrast.onchange()
+    check(!layer.hidden && area.style.scrollbarWidth === 'none', '关闭强制颜色后恢复自定义滚动条')
+    render('auto')
+    check(!contrast.onchange, '卸载时取消媒体监听')
+  } finally {
+    window.matchMedia = media
+  }
 }
 
 async function verifyModalReturn(root, host, check, until, key) {
