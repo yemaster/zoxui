@@ -1,0 +1,6 @@
+.zx-strip[data-floating], .zx-plate {
+  --accent-foreground: color-mix(in srgb, var(--primary-hover) 70%, var(--foreground));
+  background: var(--zx-plate, var(--card));
+  box-shadow: var(--shadow-sm);
+  border-radius: 999px;
+}

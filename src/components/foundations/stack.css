@@ -1,0 +1,15 @@
+.zx-stack { display: flex; min-width: 0; flex-direction: column; }
+.zx-stack[data-direction="row"] { flex-direction: row; }
+.zx-stack[data-wrap] { flex-wrap: wrap; }
+.zx-stack[data-width="full"] { width: 100%; }
+.zx-stack[data-max-width="xs"] { max-width: 240px; }
+.zx-stack[data-max-width="sm"] { max-width: 320px; }
+.zx-stack[data-max-width="md"] { max-width: 448px; }
+.zx-stack[data-max-width="lg"] { max-width: 640px; }
+.zx-stack[data-max-width="xl"] { max-width: 880px; }
+.zx-stack[data-align="start"] { align-items: flex-start; }
+.zx-stack[data-align="center"] { align-items: center; }
+.zx-stack[data-align="end"] { align-items: flex-end; }
+.zx-stack[data-justify="center"] { justify-content: center; }
+.zx-stack[data-justify="end"] { justify-content: flex-end; }
+.zx-stack[data-justify="between"] { justify-content: space-between; }

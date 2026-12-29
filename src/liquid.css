@@ -1,0 +1,147 @@
+/* Updating a surface's tint should not recalculate styles inside it. */
+@property --zx-tint { syntax: "*"; inherits: false; }
+
+/* Opt in on html. A menu has one backdrop, regardless of its item count. */
+@supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
+  @media not ((prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more)) {
+    [data-liquid] {
+      --zx-rim: inset 0 1px 1px rgb(255 255 255 / calc(.38 * var(--zx-light))), inset 0 -1px 2px rgb(17 34 51 / calc(.14 * var(--zx-light)));
+    }
+    :where([data-liquid]:not([data-liquid] *)) {
+      --zx-light: .7;
+      --zx-depth: .25px;
+      --zx-plate: var(--glass);
+      --zx-panel: color-mix(in srgb, var(--popover) 84%, transparent);
+    }
+    [data-liquid="soft"] { --zx-light: .35; --zx-depth: 1px; }
+    [data-liquid="strong"] { --zx-light: 1; --zx-depth: 0px; }
+
+    /* The inner box owns both the content width and the glass geometry. */
+    [data-liquid] .zx-top-nav-sticky {
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner { position: relative; }
+
+    /* One filter per surface, with more tint behind longer text. */
+    [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner::before,
+    [data-liquid] .zx-strip[data-floating]:not([data-fit]),
+    [data-liquid] .zx-strip[data-floating][data-fit]::after,
+    [data-liquid] .zx-toolbar[data-variant="default"],
+    [data-liquid] :is(.zx-floating:not(.zx-tooltip), .zx-dialog, .zx-sheet, .zx-toaster [data-sonner-toast]) {
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--zx-shadow, var(--shadow-sm)), var(--zx-rim);
+    }
+    [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner::before,
+    [data-liquid] .zx-toolbar[data-variant="default"] {
+      background: var(--zx-plate);
+    }
+    [data-liquid] :is(.zx-floating:not(.zx-tooltip), .zx-toaster [data-sonner-toast]) {
+      background: var(--zx-panel);
+      --zx-shadow: var(--shadow-md);
+    }
+    [data-liquid] :is(.zx-dialog, .zx-sheet) {
+      background: color-mix(in srgb, var(--zx-panel), var(--popover));
+      --zx-shadow: var(--shadow-lg);
+    }
+    [data-liquid] :is(.zx-menu, .zx-select) {
+      border-radius: var(--radius-lg);
+      --radius-sm: var(--radius);
+    }
+    @container zx-docs (width < 64rem) {
+      [data-liquid] .zx-docs-toc-content {
+        background: var(--zx-panel);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-md), var(--zx-rim);
+      }
+    }
+
+    [data-liquid] .zx-top-nav-sticky > .zx-top-nav-inner::before {
+      content: "";
+      position: absolute;
+      inset: 5px clamp(6px, 1.5cqi, 20px);
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 999px;
+    }
+
+    /* Keep the permanent backdrop behind the lens. Filtering the parent
+       would sample its translucent paint twice and hide the photograph. */
+    [data-liquid] .zx-strip[data-floating][data-fit] {
+      background: none;
+      box-shadow: none;
+    }
+    [data-liquid] .zx-strip[data-floating][data-fit]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      border-radius: inherit;
+      background: color-mix(in srgb, var(--card) 65%, transparent);
+    }
+
+    /* Only the clear rim displaces the moving backdrop. */
+    :is([data-liquid] .zx-bottom-nav[data-variant="auto"], .zx-bottom-nav[data-liquid]) {
+      background: none;
+      box-shadow: none;
+      & > span {
+        --zx-lens: ;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--bar-tint, color-mix(in srgb, var(--card) 40%, transparent));
+        -webkit-backdrop-filter: blur(var(--bar-blur, 0px)) saturate(1.2);
+        backdrop-filter: var(--zx-lens) blur(var(--bar-blur, 0px)) saturate(1.2);
+        box-shadow: var(--shadow-sm), var(--zx-rim), inset 0 1px 2px #fffa, inset 0 -1px 1px #fff6, inset 0 0 0 .5px light-dark(#18203422, #fff4);
+      }
+      & .zx-nav-row:not([data-held])::before {
+        background: light-dark(#0001, #fff2);
+        box-shadow: none;
+      }
+    }
+
+    [data-liquid] .zx-strip[data-slide] { --zx-lens: ; }
+    [data-liquid] .zx-strip[data-slide][data-held]:not(:where(.zx-bottom-nav:is([data-variant="solid"], [data-variant="glass"]) > *))::before {
+      box-shadow: var(--shadow-sm), inset 0 1px 1.5px light-dark(#1015304d, #ffffff4a),
+        inset 0 -1.5px 2px #ffffffbe, inset 0 0 0 .5px #fff9;
+      transition-timing-function: var(--ease-spring);
+      background: linear-gradient(165deg, #ffffff1a, transparent 55%, #ffffff11);
+      -webkit-backdrop-filter: saturate(1.16);
+      backdrop-filter: var(--zx-lens) saturate(1.16);
+    }
+
+    /* Keep the rim, skip resampling the background while the lens is moving. */
+    [data-liquid] .zx-strip[data-slide][data-sliding]::before {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    /* Reveal the track only while held. The moving thumb never filters the backdrop. */
+    [data-liquid] :is(.zx-switch-thumb, .zx-slider-thumb) {
+      box-shadow: var(--shadow-xs), var(--zx-rim);
+    }
+    [data-liquid] .zx-slider-thumb { width: 24px; height: 17px; }
+    [data-liquid] .zx-slider-thumb[data-orientation="vertical"] { width: 17px; height: 24px; }
+    [data-liquid] .zx-switch:enabled:active .zx-switch-thumb,
+    [data-liquid] .zx-slider:active .zx-slider-thumb:focus {
+      background: linear-gradient(165deg, #fff5, transparent 55%, #fff3)
+        rgb(255 255 255 / calc(.32 - .22 * var(--zx-light)));
+      box-shadow: var(--shadow-xs), var(--zx-rim), inset 0 0 0 .6px light-dark(#1620362b, #fff7);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-liquid] .zx-switch:enabled:active .zx-switch-thumb {
+        transform: translateX(var(--zx-travel, 0px)) scale(1.2, 1.08);
+      }
+      [data-liquid] .zx-slider:active .zx-slider-thumb:focus { transform: scale(1.32, 1.2); }
+      [data-liquid] .zx-slider:active .zx-slider-thumb:focus[data-orientation="vertical"] { transform: scale(1.2, 1.32); }
+      [data-liquid] .zx-floating:not(.zx-tooltip)[data-state$="open"] {
+        animation-timing-function: var(--ease-spring);
+      }
+    }
+  }
+}

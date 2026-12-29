@@ -1,0 +1,6 @@
+/* Optional global intensity. "standard" uses the theme's default. */
+:root[data-shadow="soft"] { --zx-alpha: .025; }
+:root[data-shadow="strong"] { --zx-alpha: .08; }
+:root.dark[data-shadow="soft"] { --zx-alpha: .06; }
+:root.dark[data-shadow="strong"] { --zx-alpha: .18; }
+:root[data-shadow="none"] { --zx-alpha: 0; }

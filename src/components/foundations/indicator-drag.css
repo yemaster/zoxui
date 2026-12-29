@@ -1,0 +1,30 @@
+[data-slide] > :is([aria-current], [data-state="active"], [data-state="checked"]):not(:disabled) {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  transform: none;
+}
+[data-slide][aria-orientation="vertical"] > :is([data-state="active"], [data-state="checked"]) { touch-action: pan-x pinch-zoom; }
+.zx-strip[data-fit] {
+  min-width: 0;
+  overflow: visible;
+}
+.zx-strip[data-slide][data-held]::before {
+  border-radius: var(--zx-round, 999px);
+  padding: 2px 0;
+  margin: -2px 0;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  transition-duration: var(--duration-fast);
+  transition-property: padding, margin;
+}
+[data-slide][data-held][data-fit]::before {
+  padding: 7px;
+  margin: -7px;
+}
+[data-held] > :active { cursor: grabbing; }
+/* Hand the selection to the moving plate without leaving the old fill behind. */
+.zx-strip[data-held] > .zx-button { transition-property: color; }
+.zx-strip[data-held] > :focus { outline: none; }
+.zx-strip[data-sliding] > :not([data-preview]) { color: var(--secondary-foreground); }
+.zx-strip[data-sliding] > [data-preview] { color: var(--accent-foreground); }

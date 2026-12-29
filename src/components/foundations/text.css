@@ -1,0 +1,15 @@
+.zx-text { margin: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: 1.5; color: var(--foreground); }
+.zx-text[data-size="xs"] { font-size: var(--text-xs); }
+.zx-text[data-size="sm"] { font-size: var(--text-sm); line-height: 1.57; }
+.zx-text[data-size="lg"] { font-size: var(--text-lg); line-height: 1.45; }
+.zx-text[data-size="xl"] { font-size: var(--text-xl); line-height: 1.45; }
+.zx-text[data-size="2xl"] { font-size: var(--text-2xl); line-height: 1.33; }
+h1.zx-text[data-size="2xl"] { font-size: var(--text-page); }
+.zx-text[data-tone="muted"] { color: var(--muted-foreground); }
+.zx-text[data-tone="primary"] { color: var(--primary); }
+.zx-text[data-tone="success"] { color: var(--success); }
+.zx-text[data-tone="destructive"] { color: var(--destructive); }
+.zx-text[data-weight="regular"] { font-weight: 400; }
+.zx-text[data-weight="medium"] { font-weight: 500; }
+:where(h1,h2,h3,h4,h5,h6,strong).zx-text, .zx-text[data-weight="semibold"] { font-weight: 600; }
+.zx-text[data-weight="bold"] { font-weight: 700; }

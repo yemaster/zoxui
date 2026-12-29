@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  .zx-motion { --zx-enter: none; animation: zx-appear var(--duration-slow) var(--ease-out); }
+  .zx-motion[data-effect="slide-up"] { --zx-enter: translateY(12px); }
+  .zx-motion[data-effect="scale"] { --zx-enter: scale(.95); }
+  .zx-motion[data-effect="slide-in"] { --zx-enter: translateX(-12px); }
+  .zx-motion[data-effect="slide-down"] { --zx-enter: translateY(-12px); }
+  .zx-motion[data-duration="fast"] { animation-duration: var(--duration-fast); }
+  .zx-motion[data-duration="normal"] { animation-duration: var(--duration-normal); }
+  @keyframes zx-appear {
+    from { opacity: .25; transform: var(--zx-enter); }
+  }
+}

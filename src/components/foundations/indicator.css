@@ -1,0 +1,18 @@
+/* One persistent selection surface can move and resize between unequal items. */
+.zx-strip { position: relative; isolation: isolate; }
+.zx-strip[data-indicator]::before {
+  content: "";
+  box-sizing: content-box;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  transform: var(--zx-indicator-move) var(--zx-drag,);
+  width: var(--zx-indicator-width);
+  height: var(--zx-indicator-height);
+}
+.zx-strip[data-indicator="move"]::before {
+  transition: var(--duration-normal) var(--ease-shift);
+  transition-property: transform, width, height, padding, margin, box-shadow;
+}

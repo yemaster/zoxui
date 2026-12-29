@@ -1,0 +1,167 @@
+:root {
+  --font-sans: Geist Variable, var(--font-system);
+  --font-system: system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-compact: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-page: var(--text-2xl);
+  /* A shared line box keeps compact and regular labels centered on the icon axis. */
+  --line-control: 1.25rem;
+  --radius: 12px;
+  --radius-xs: calc(var(--radius) * .5);
+  --radius-sm: calc(var(--radius) * .75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.3333);
+  --radius-xl: calc(var(--radius) * 1.8333);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --duration-fast: 100ms;
+  --duration-normal: 160ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(.2, .72, .24, 1);
+  --ease-in: cubic-bezier(.4, 0, .8, .35);
+  --ease-spring: cubic-bezier(.22, 1.24, .36, 1);
+  --ease-expand: cubic-bezier(.18, .78, .2, 1);
+  --ease-shift: cubic-bezier(.2, .5, .3, 1);
+}
+
+/* Set on the document so portals follow the same motion preferences. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="subtle"] {
+    --duration-fast: 80ms;
+    --duration-normal: 120ms;
+    --duration-slow: 180ms;
+    --ease-spring: var(--ease-out);
+  }
+  :root[data-motion="expressive"] {
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --duration-slow: 280ms;
+    --ease-spring: cubic-bezier(.25, 1.48, .4, 1);
+  }
+}
+:root[data-motion="off"] {
+  --duration-fast: 0s;
+  --duration-normal: 0s;
+  --duration-slow: 0s;
+}
+:root[data-motion="off"] :where([class^="zx-"], [class*=" zx-"], [data-sonner-toast]) {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (width < 48rem) {
+  :root { --text-page: 1.625rem; }
+}
+
+html[data-font="system"] { --font-sans: var(--font-system); }
+
+/* The theme is inherited by portalled surfaces when set on <html>. */
+:root, .light {
+  color-scheme: light;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #006ad5;
+  --primary-hover: #005ebf;
+  --primary-foreground: #fff;
+  --secondary: #ededf0;
+  --secondary-foreground: #303033;
+  --muted: #f2f2f5;
+  --muted-foreground: #66666b;
+  --accent: color-mix(in srgb, var(--primary) 9%, var(--card));
+  --accent-foreground: var(--primary-hover);
+  --destructive: #c3313a;
+  --destructive-foreground: #fff;
+  --success: #08764d;
+  --warning: #9d5102;
+  --border: #e4e4e8;
+  --input: #c6c6cb;
+  --ring: var(--primary);
+  --glass: rgb(255 255 255 / 73%);
+  --blur: 22px;
+  --zx-blur: blur(var(--blur));
+  --zx-alpha: .05;
+}
+.dark {
+  color-scheme: dark;
+  --background: #101012;
+  --foreground: #f5f5f7;
+  --card: #1c1c1e;
+  --popover: #29292c;
+  --primary: #79bbff;
+  --primary-hover: #a3d0ff;
+  --primary-foreground: #0c1421;
+  --secondary: #323235;
+  --secondary-foreground: #f1f1f3;
+  --muted: #29292c;
+  --muted-foreground: #adadb4;
+  --accent: color-mix(in srgb, var(--primary) 15%, var(--card));
+  --accent-foreground: var(--primary-hover);
+  --destructive: #ff858b;
+  --destructive-foreground: #241114;
+  --success: #60d9a0;
+  --warning: #ffc575;
+  --border: #39393d;
+  --input: #5d5d62;
+  --glass: rgb(32 32 35 / 77%);
+  --zx-alpha: .12;
+}
+
+/* Transparent shadows still compose with focus rings and inset highlights. */
+:root, .light, .dark {
+  --shadow-xs: 0 1px 3px rgb(0 0 0 / calc(2 * var(--zx-alpha)));
+  --shadow-sm: 0 2px 5px rgb(0 0 0 / var(--zx-alpha)), 0 6px 20px rgb(0 0 0 / var(--zx-alpha));
+  --shadow-md: 0 2px 6px rgb(0 0 0 / var(--zx-alpha)), 0 10px 30px rgb(0 0 0 / calc(2 * var(--zx-alpha)));
+  --shadow-lg: 0 4px 12px rgb(0 0 0 / var(--zx-alpha)), 0 20px 60px rgb(0 0 0 / calc(3 * var(--zx-alpha)));
+}
+
+[data-accent="jade"] { --primary: #087962; --primary-hover: #05654f; }
+.dark[data-accent="jade"] { --primary: #63d9ba; --primary-hover: #89e5cc; }
+[data-accent="iris"] { --primary: #6952ce; --primary-hover: #5841bc; }
+.dark[data-accent="iris"] { --primary: #b9a8ff; --primary-hover: #d0c4ff; }
+[data-accent="amber"] { --primary: #b64e0b; --primary-hover: #943e05; }
+.dark[data-accent="amber"] { --primary: #ffad6b; --primary-hover: #ffc593; }
+[data-accent="rose"] { --primary: #bf375e; --primary-hover: #a7284d; }
+.dark[data-accent="rose"] { --primary: #ff94ae; --primary-hover: #ffb5c7; }
+[data-accent="ink"] { --primary: #23262b; --primary-hover: #090b0f; }
+.dark[data-accent="ink"] { --primary: #edf0f5; --primary-hover: #fff; }
+
+/* Keep element resets local so adding one component cannot restyle a host application. */
+:where([class^="zx-"], [class*=" zx-"]) {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+:where([class^="zx-"], [class*=" zx-"]) * { box-sizing: border-box; }
+:where([class^="zx-"], [class*=" zx-"]) .lucide { stroke-width: 1.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-normal: 0s;
+    --duration-slow: 0s;
+  }
+  :where([class^="zx-"], [class*=" zx-"], [data-sonner-toast]) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) or (forced-colors: active) or (prefers-contrast: more) {
+  :root, .dark, .light { --glass: var(--card); --zx-blur: none; }
+}

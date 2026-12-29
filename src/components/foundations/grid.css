@@ -1,0 +1,11 @@
+.zx-grid {
+  --zx-column: 240px;
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--zx-column)), 1fr));
+}
+.zx-grid-auto > * { content-visibility: auto; contain-intrinsic-block-size: auto var(--zx-row); }
+.zx-grid[data-min-width="xs"] { --zx-column: 160px; }
+.zx-grid[data-min-width="md"] { --zx-column: 320px; }
+.zx-grid[data-min-width="lg"] { --zx-column: 448px; }
