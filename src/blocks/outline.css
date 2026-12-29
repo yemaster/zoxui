@@ -1,0 +1,12 @@
+.zx-outline span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zx-outline strong.zx-text {
+  display: flex;
+  align-items: center;
+  line-height: var(--line-control);
+  gap: var(--space-2);
+  margin: var(--space-1) var(--space-3);
+}
+
+@container zx-docs (width < 64rem) {
+  .zx-outline strong.zx-text { display: none; }
+}

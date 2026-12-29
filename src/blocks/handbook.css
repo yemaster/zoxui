@@ -1,0 +1,57 @@
+@import './search-panel.css';
+@import './outline.css';
+
+.zx-handbook { --zx-docs-sidebar-width: 12rem; }
+.zx-handbook-ref span, .zx-handbook-pages span { overflow: hidden; text-overflow: ellipsis; }
+.zx-handbook-pages > * { max-width: 100%; }
+.zx-handbook .zx-layout-actions { max-width: 60%; flex-wrap: nowrap; }
+.zx-handbook-ref { max-width: calc(100% - var(--space-10) - var(--space-3)); }
+.zx-handbook-article { position: relative; padding-block-end: var(--space-10); overflow-wrap: anywhere; }
+.zx-handbook-article :is(h1, [data-section]) {
+  scroll-margin-top: calc(var(--space-16) + var(--docs-space));
+}
+.zx-handbook-article :is(h1, [data-section]):focus-visible { outline: 2px solid var(--ring); outline-offset: var(--space-1); }
+.zx-handbook-article > p, .zx-handbook-article > section > p { margin-top: var(--space-3); }
+.zx-handbook-article > section { margin-top: var(--space-8); }
+.zx-handbook-demo, .zx-handbook-code { margin-top: var(--space-4); }
+.zx-handbook-code {
+  padding: var(--space-3) var(--space-5) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+.zx-handbook-code-tools {
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted-foreground);
+  font-size: var(--text-compact);
+  font-weight: 500;
+}
+.zx-handbook-code-tools > button { margin-inline-start: auto; }
+.zx-handbook-code-tools [role="status"]:not(:empty) {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--popover);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-xs);
+  animation: zx-fade var(--duration-fast);
+}
+.zx-handbook-code pre { margin: 0; overflow: auto; scrollbar-width: thin; }
+.zx-handbook-code > pre { margin-top: var(--space-4); }
+.zx-handbook-code pre:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.zx-handbook-code code { font: 400 var(--text-compact)/1.6 var(--font-mono); }
+.zx-handbook-code [data-token="word"] { color: var(--accent-foreground); }
+.zx-handbook-code [data-token="value"] { color: var(--success); }
+.zx-handbook-code [data-token="comment"] { color: var(--muted-foreground); }
+.zx-handbook-pages { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-10); }
+.zx-handbook-pages > :has(svg:last-child) { margin-inline-start: auto; }
+
+@container zx-docs (width < 42rem) {
+  .zx-handbook-code { padding: var(--space-3); }
+  .zx-handbook-demo { --zx-card-padding: var(--space-4); }
+}

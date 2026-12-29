@@ -1,0 +1,27 @@
+/* Multi-line data rows in the order and mail workspaces. */
+.zx-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  text-align: start;
+  font: 500 var(--text-sm)/1.5 var(--font-sans);
+  color: var(--card-foreground);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--duration-fast), transform var(--duration-normal) var(--ease-spring);
+}
+.zx-record:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.zx-record:active { transform: scale(.98); }
+@media (hover: hover) {
+  .zx-record:hover { color: var(--accent-foreground); }
+}
+.zx-record > :is(span, strong) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (forced-colors: active) {
+  .zx-record:is([aria-pressed=true], [aria-current]) { outline: 2px solid Highlight; outline-offset: -2px; }
+}

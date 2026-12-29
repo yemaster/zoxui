@@ -1,0 +1,1 @@
+.zx-search-panel.zx-dialog { width: min(35rem, 100% - var(--space-8)); gap: var(--space-4); top: min(18svh, 8rem); translate: -50% 0; max-height: 78dvh; }

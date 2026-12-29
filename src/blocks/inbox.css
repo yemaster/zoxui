@@ -1,0 +1,164 @@
+@import './record.css';
+
+.zx-inbox.zx-drawer-layout {
+  --zx-drawer-width: clamp(11.5rem, 17vw, 14rem);
+  height: 100dvh;
+  background: var(--background);
+}
+.zx-inbox .zx-layout-title { font-size: var(--text-lg); }
+.zx-inbox .zx-drawer-sidebar { height: 100%; padding-top: var(--space-2); }
+.zx-mail-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-compact);
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+  padding: var(--space-2);
+}
+.zx-mail-account svg { flex: none; }
+
+.zx-inbox .zx-drawer-main {
+  container: zx-mail / inline-size;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-2) var(--space-2) var(--space-2) 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--card);
+}
+/* The list and detail panes scroll independently below the fixed controls. */
+.zx-inbox .zx-drawer-main > .zx-layout-heading {
+  flex: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.zx-mail-star[aria-pressed=true] svg, .zx-mail-time .lucide-star { color: var(--warning); }
+.zx-inbox .zx-drawer-content {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  padding: var(--space-3) 0 0;
+  grid-template-columns: clamp(15rem, 32cqw, 21rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.zx-mail-column, .zx-mail-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.zx-mail-column { padding: 0 var(--space-3) var(--space-3); }
+.zx-mail-find { margin: 0 var(--space-1) var(--space-3); }
+.zx-mail-list, .zx-mail-detail { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.zx-mail-list { display: grid; align-content: start; gap: 2px; grid-template-columns: minmax(0, 1fr); padding: var(--space-1); }
+.zx-mail-row {
+  position: relative;
+  row-gap: var(--space-1);
+  padding-inline-start: var(--space-5);
+}
+.zx-mail-row strong { font-weight: 600; }
+.zx-mail-row > span:nth-last-child(-n+2) { grid-column: 1 / -1; }
+.zx-mail-time, .zx-mail-row > :last-child { color: var(--muted-foreground); font-weight: 400; }
+.zx-mail-row > :last-child { font-size: var(--text-compact); }
+.zx-mail-time { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); }
+.zx-mail-row::before {
+  content: '';
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  position: absolute;
+  top: calc(var(--space-2) + .75em);
+  inset-inline-start: 6px;
+  background: var(--primary);
+  transform: scale(0);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+.zx-mail-row[data-unread=true]::before { transform: scale(1); }
+.zx-mail-empty { flex: 1; }
+
+.zx-mail-pane .zx-mail-back { display: none; }
+.zx-mail-detail {
+  width: 100%;
+  padding: var(--space-1) clamp(var(--space-5), 4cqw, var(--space-12)) var(--space-12);
+  overflow-wrap: anywhere;
+}
+.zx-mail-detail > * { max-width: 43rem; margin-inline: auto; }
+.zx-mail-detail h2 { margin-bottom: var(--space-5); }
+.zx-mail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.zx-mail-meta span:last-child { margin-inline-start: auto; }
+.zx-mail-detail p { margin-block: var(--space-6); white-space: pre-line; }
+@container zx-mail (width >= 39rem) {
+  .zx-mail-row strong { transition: color var(--duration-fast); }
+  .zx-mail-row[aria-current] strong { color: var(--accent-foreground); }
+  .zx-mail-pane { box-shadow: var(--shadow-sm); clip-path: inset(0 0 0 -24px); }
+  .zx-inbox[data-reading=true] .zx-mail-detail { animation: zx-fade var(--duration-fast) var(--ease-out); }
+}
+.zx-mail-file {
+  display: block;
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+  background: var(--muted);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color var(--duration-fast), box-shadow var(--duration-normal);
+}
+.zx-mail-file img { display: block; width: 100%; aspect-ratio: 5 / 2; max-height: 235px; object-fit: cover; }
+.zx-mail-file span { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.zx-mail-file svg:last-child { margin-left: auto; transition: transform var(--duration-normal) var(--ease-spring); }
+.zx-mail-file:hover { color: var(--primary); box-shadow: var(--shadow-sm); }
+.zx-mail-file:hover svg:last-child { transform: translateY(2px); }
+.zx-mail-file:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.zx-mail-reply { display: grid; gap: var(--space-3); justify-items: end; padding: var(--space-1); }
+
+@media (width < 48rem) {
+  .zx-inbox .zx-drawer-main { margin: 0; border-radius: 0; box-shadow: none; }
+  .zx-inbox .zx-drawer-main > .zx-layout-heading { min-height: calc(var(--space-12) + var(--space-2)); }
+  /* Let text recede as it passes under the tabs, without filtering the list. */
+  .zx-inbox .zx-drawer-main::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--tabs-space) + var(--space-4));
+    background: linear-gradient(transparent 48%, var(--card) calc(100% - var(--tabs-bottom)));
+    pointer-events: none;
+    z-index: 1;
+  }
+  .zx-inbox[data-reading=false] .zx-drawer-main::after {
+    background: linear-gradient(transparent, var(--card) var(--space-10));
+  }
+  .zx-mail-column { padding-bottom: 0; }
+  .zx-mail-list, .zx-mail-detail {
+    padding-bottom: var(--tabs-space);
+    scroll-padding-bottom: var(--tabs-space);
+  }
+}
+@container zx-mail (width < 39rem) {
+  .zx-inbox .zx-drawer-content { grid-template-columns: minmax(0, 1fr); }
+  .zx-mail-column, .zx-mail-pane {
+    grid-area: 1 / 1;
+  }
+  .zx-mail-pane { z-index: 1; background: var(--card); transform-origin: top left; }
+  .zx-inbox[data-reading=false] .zx-mail-pane { visibility: hidden; pointer-events: none; }
+  .zx-inbox[data-reading=true] .zx-mail-column {
+    visibility: hidden;
+    pointer-events: none;
+    /* Keep the rows behind the animation only if they can leave the tab order immediately. */
+    @supports (interactivity: inert) {
+      interactivity: inert;
+      transition: visibility 0s var(--duration-slow);
+    }
+  }
+  .zx-inbox[data-reading=false] .zx-mail-tools { display: none; }
+  .zx-mail-pane .zx-mail-back { display: flex; align-self: start; margin-left: var(--space-4); }
+  @media (min-width: 48rem) {
+    .zx-inbox .zx-drawer-main > .zx-layout-heading { padding-inline: var(--space-2); gap: var(--space-1); }
+  }
+}
+.zx-mail-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
