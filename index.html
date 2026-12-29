@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Zox UI 基于 shadcn/ui，提供可组合的 React 组件、响应式布局和设计规范。含交互演示、TypeScript 源码和 Agent 使用指南。" />
+    <link rel="icon" href="data:," />
+    <title>Zox UI · React 组件库</title>
+    <script>
+      try {
+        const root = document.documentElement
+        const theme = JSON.parse(localStorage.getItem('zox.theme') || '{}')
+        if (theme.dark ?? matchMedia('(prefers-color-scheme: dark)').matches) root.classList.add('dark')
+        const strength = ['soft', 'strong'].includes(theme.glassStrength) ? theme.glassStrength : ''
+        if (theme.liquid === true) root.dataset.liquid = strength
+        else if (strength) root.dataset.glassStrength = strength
+        if (theme.accent) root.dataset.accent = theme.accent
+        if (theme.shadow) root.dataset.shadow = theme.shadow
+        if (['off', 'subtle', 'expressive'].includes(theme.motion)) root.dataset.motion = theme.motion
+        if (theme.radius) root.style.setProperty('--radius', theme.radius + 'px')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/site/main.tsx"></script>
+  </body>
+</html>

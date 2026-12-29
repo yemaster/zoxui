@@ -1,0 +1,17 @@
+body:has(.reference) { background: var(--card); }
+.index-page, .layout-browser { max-width: var(--page-width); width: calc(100% - var(--gutter) * 2); margin: 0 auto; padding: var(--space-10) 0 var(--space-16); }
+.index-heading { display: flex; min-height: var(--space-10); align-items: center; justify-content: space-between; }
+.reference {
+  --zx-docs-max-width: calc(var(--page-width) + var(--gutter) * 2);
+  --zx-docs-top: var(--head-height);
+  --zx-docs-padding: var(--space-10);
+  --zx-docs-sidebar-width: clamp(172px, 15vw, 208px);
+  --zx-docs-toc-width: clamp(144px, 11vw, 176px);
+  --zx-docs-gap: clamp(28px, 3.5vw, 52px);
+}
+.reference .zx-docs-body { padding-inline: var(--gutter); }
+.reference .zx-docs-sidebar { scrollbar-width: none; }
+@media (max-width: 767px) {
+  .index-page, .layout-browser { padding-top: var(--space-8); }
+  .reference { --zx-docs-padding: var(--space-4); }
+}
