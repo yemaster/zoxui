@@ -174,6 +174,7 @@ async function checkAppearance() {
   const theme = {
     dark: root.classList.contains('dark'), radius: parseInt(root.style.getPropertyValue('--radius')),
     accent: root.dataset.accent, motion: root.dataset.motion, shadow: root.dataset.shadow, liquid: root.hasAttribute('data-liquid'),
+    glassStrength: root.dataset.liquid || 'standard',
   }
   const apply = next => applyTheme({ ...theme, ...next })
   const strength = () => Number(win.getComputedStyle(root).getPropertyValue('--zx-alpha'))
@@ -184,7 +185,7 @@ async function checkAppearance() {
       check(durationMs(win.getComputedStyle(root), 'normal') === (reduce ? 0 : duration),
         '全局动效与系统偏好 ' + motion)
     }
-    await apply({ liquid: true, shadow: 'none', lighting: 'strong' })
+    await apply({ liquid: true, glassStrength: 'standard', shadow: 'none', lighting: 'strong' })
     check(root.dataset.liquid === '', '旧主题只保留玻璃开关')
     check(strength() === 0, '全局关闭投影')
     const inner = find('.main-head > .zx-top-nav-inner')
@@ -201,17 +202,27 @@ async function checkAppearance() {
     check(thumb.backgroundColor.startsWith('rgb('), '滑块底色遮住进度条')
     check(header.translate === 'none' && win.getComputedStyle(inner, '::after').content === 'none',
       '吸顶导航底板固定，不渲染跟手光层')
-    check(mark.backgroundColor === 'rgba(0, 0, 0, 0)' && mark.backgroundImage === 'none',
-      '选中板不改变栏目底色')
+    const plain = () => mark.backgroundImage.includes('linear-gradient') &&
+      mark.backgroundColor === 'rgba(0, 0, 0, 0)' && mark.boxShadow === 'none' && mark.borderRadius === '0px'
+    check(active ? mark.boxShadow.includes('inset') && mark.borderRadius === '999px' : plain(),
+      '导航根据透明度偏好显示玻璃板或细线')
     check(win.getComputedStyle(sample, '::after').content === 'none' && !card.backdropFilter.includes('saturate'),
       '玻璃保留原色，不覆盖动态高光')
-    if (active) check(header.backgroundImage === 'none' && !mark.boxShadow.includes('inset'),
-      '导航使用单层透明底板')
+    const depths = []
+    for (const glassStrength of ['soft', 'standard', 'strong']) {
+      await apply({ liquid: true, glassStrength })
+      const expected = glassStrength === 'standard' ? '' : glassStrength
+      check(root.dataset.liquid === expected, '切换玻璃强度 ' + glassStrength)
+      depths.push(header.backdropFilter)
+    }
+    check(active ? depths[0] === 'none' && new Set(depths).size === 3 : depths.every(value => value === 'none'),
+      '三档强度随系统透明度偏好降级')
     await apply({ liquid: false, shadow: 'none' })
     check(frosted.boxShadow === frost && strength() === 0, '开关不改变毛玻璃和投影')
     await apply({ liquid: false, shadow: 'soft' })
     const soft = strength()
-    check(!root.hasAttribute('data-liquid') && header.backdropFilter === 'none', '关闭全局液态玻璃')
+    await Promise.allSettled(doc().getAnimations().filter(a => a.effect?.target?.matches('.main-head .zx-nav')).map(a => a.finished))
+    check(!root.hasAttribute('data-liquid') && header.backdropFilter === 'none' && plain(), '关闭全局液态玻璃后只保留细线')
     await apply({ shadow: 'standard' })
     const standard = strength()
     await apply({ shadow: 'strong' })
@@ -459,7 +470,10 @@ async function run() {
       const marker = win.getComputedStyle(list, '::before')
       const aligned = tab => {
         const { m42, m22 } = new win.DOMMatrix(marker.transform)
-        return Math.abs(m42 - tab.offsetTop) < .5 && m22 > .4 && m22 < .9 && parseFloat(marker.width) === 3
+        const liquid = win.getComputedStyle(list).getPropertyValue('--zx-light')
+        return Math.abs(m42 - tab.offsetTop) < .5 && (liquid
+          ? m22 === 1 && Math.abs(parseFloat(marker.width) - tab.offsetWidth) < 1
+          : m22 > .4 && m22 < .9 && parseFloat(marker.width) === 3)
       }
       first.focus()
       for (const [keyName, target] of [['ArrowDown', last], ['ArrowUp', first]]) {
@@ -878,7 +892,7 @@ async function run() {
   }
   log('设计、安装与使用指南')
   for (const path of ['/docs', '/docs/installation', '/agent', '/design', '/components', '/layouts']) {
-    await visit(path, 'a[aria-current][href="' + path + '"]')
+    await visit(path, path === '/docs' ? '#overview' : 'a[aria-current][href="' + path + '"]')
     if (path === '/docs/installation') {
       const lite = find('#install [role=switch]')
       lite.click()
@@ -1190,3 +1204,4 @@ try {
 report.dataset.result = failures.length ? 'failed' : 'passed'
 log(pages + ' 个页面，' + presetsChecked + ' 组预设，' + checks + ' 项检查')
 log('结束，' + failures.length + ' 项未通过')
+import.meta.hot?.send('zox:checks', { result: report.dataset.result, text: report.textContent })

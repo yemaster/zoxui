@@ -29,6 +29,7 @@ const fixtures = {
 }
 
 const host = document.getElementById('fixtures')
+if (new URLSearchParams(location.search).has('liquid')) document.documentElement.dataset.liquid = ''
 const report = document.getElementById('report')
 const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -152,6 +153,7 @@ function finish(result, details, text) {
   window.renderAudit = { result, ...details, rows }
   report.textContent = text
   report.dataset.result = result
+  import.meta.hot?.send('zox:checks', { result, text })
 }
 
 run().then(({ idleMs, drags }) => {
