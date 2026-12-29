@@ -87,14 +87,14 @@ CPU 降速 4 倍后，120 张玻璃卡片同时更新底色的帧间隔 P95 为 
 | SearchInput | 4507 | 3075 |
 | SearchList | 6473 | 3075 |
 | Card | 3800 | 2359 |
-| Tabs、TabsList、TabsTrigger、TabsContent | 13782 | 3138 |
+| Tabs、TabsList、TabsTrigger、TabsContent | 13780 | 3138 |
 | FilterGroup | 15135 | 3368 |
 | Menu | 9345 | 3934 |
-| TopNav | 22499 | 4300 |
-| BottomNav | 8444 | 3540 |
+| TopNav | 22495 | 4300 |
+| BottomNav | 8437 | 3540 |
 | Pagination | 4990 | 3231 |
-| DrawerLayout | 8986 | 4060 |
-| MailInbox | 25611 | 6733 |
+| DrawerLayout | 8981 | 4060 |
+| MailInbox | 25607 | 6733 |
 | Motion + usePageTransition | 1779 | 1760 |
 | Tree | 4435 | 2099 |
 | AutoComplete | 28095 | 3177 |
@@ -103,7 +103,7 @@ CPU 降速 4 倍后，120 张玻璃卡片同时更新底色的帧间隔 P95 为 
 | ScrollArea | 661 | 1604 |
 | ScrollArea + Scrollbar | 2691 | 1604 |
 
-表中为不分包的结果。开启代码分割后，Menu、TopNav、Tabs、FilterGroup、BottomNav 和 DrawerLayout 的入口分别为 8626、21755、13025、14374、7411 和 7960 字节。六个入口共用折射逻辑。开启液态玻璃后，底栏在可见时加载折射模块，其余导航只在标准或增强档按住选中项时加载。柔和档省去悬浮面板的背景滤镜。系统要求降低透明度时跳过加载。
+表中为不分包的结果。开启代码分割后，Menu、TopNav、Tabs、FilterGroup、BottomNav 和 DrawerLayout 的入口分别为 8624、21751、13028、14367、7408 和 7960 字节。六个入口共用折射逻辑。开启液态玻璃后，底栏在可见时加载折射模块，其余导航只在标准或增强档按住选中项时加载。柔和档省去悬浮面板的背景滤镜。系统要求降低透明度时跳过加载。
 
 菜单、选项卡、筛选组和底栏共用手势处理。按下时记录各项的位置和按住的点，每帧最多更新一次底板的位置和缩放。松手时选中指针下的可用项，落在间隙时选离落点较近的一项。水平滚动时根据本次位移修正坐标。拖动中按标签宽度校正圆角，等宽标签跳过圆角写入。松手后再更新布局尺寸。
 
@@ -121,7 +121,7 @@ SearchInput 和 SearchList 共享样式。只用 SearchInput 时，打包产物�
 
 用生产构建在服务端渲染 1 万条标题为「文档0」至「文档9999」的数据。空关键词渲染 8 行。搜索「文档」时，筛选读 8 条就停止，渲染时再读这 8 条标题。查询「文档9999」或无匹配结果时，筛选需要读完整个数组。已有索引的场景可传 `items={find}`，直接展示查询结果，省去二次筛选。
 
-当前全量组件 CSS 为 11828 字节 gzip，单独引入的液态玻璃样式为 1954 字节 gzip。轻量包约 254 KiB，完整包约 1.56 MiB。轻量包使用[简版使用说明](README-lite.md)，保留 174 个示例和属性索引。运行 `npx --no-install zoxui show menu --json` 可以读取完整的组件说明。
+当前全量组件 CSS 为 11828 字节 gzip，单独引入的液态玻璃样式为 1974 字节 gzip。轻量包约 254 KiB，完整包约 1.56 MiB。轻量包使用[简版使用说明](README-lite.md)，保留 174 个示例和属性索引。运行 `npx --no-install zoxui show menu --json` 可以读取完整的组件说明。
 
 ## 选项卡切换
 

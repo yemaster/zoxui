@@ -332,7 +332,7 @@ import { Button } from 'zoxui'
         <p>液态玻璃的底色不透明度在浅色模式下为 4%，深色模式下为 7%。边缘折射默认为 8px，纯色背景会跳过折射。照片墙上可设 <code>{'refraction={0}'}</code>，保留高光和自动配色。</p>
         <p>视频或无法取色的跨域图片上，用 <code>foreground="light"</code> 固定浅色字，或用 <code>foreground="dark"</code> 固定深色字。</p>
         <p>用 <code>shine</code> 调整卡片或工具栏的边缘高光，设为 <code>0</code> 即可关闭。</p>
-        <p>把<a href={siteUrl('/components/menu#example-floating')}>导航菜单</a>或<a href={siteUrl('/components/tabs#example-floating')}>选项卡</a>放在照片上时，给 <code>Menu</code> 或 <code>TabsList</code> 加上 <code>floating</code>，整组操作共用一层悬浮底板。</p>
+        <p>把<a href={siteUrl('/components/menu#example-floating')}>导航菜单</a>或<a href={siteUrl('/components/tabs#example-floating')}>选项卡</a>放在照片上时，给 <code>Menu</code> 或 <code>TabsList</code> 加上 <code>floating</code>，整组操作共用一层悬浮底板。按住当前项，沿着标签拖动，松手即可切换。</p>
         <p>全站开启液态玻璃时，引入 <code>zoxui/liquid.css</code>，在 html 上加 <code>data-liquid</code>。默认使用标准档。柔和档 <code>data-liquid="soft"</code> 会减弱高光，省去悬浮面板的背景滤镜和按住选中项时的折射。想让边缘更明显，用 <code>data-liquid="strong"</code>。</p>
         <p>移除 <code>data-liquid</code> 即可关闭全局效果。单独设置了 <code>variant="liquid"</code> 的组件仍会保留玻璃材质。</p>
         <p>开启「降低透明度」后改用实色背景。不支持 SVG 背景滤镜时跳过折射。</p>

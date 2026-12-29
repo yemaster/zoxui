@@ -112,6 +112,8 @@ Zox UI 将字体、颜色、层次和运动统一在 [tokens.css](src/styles/tok
 
 移除属性即可关闭全局效果。单独指定 `variant="liquid"` 的组件仍会显示液态玻璃。参考 [Apple 的导航和控件设计](https://developer.apple.com/videos/play/wwdc2025/356/)。
 
+[Apple 的分段控件](https://developer.apple.com/design/human-interface-guidelines/segmented-controls)把选中项放在一条浅色轨道里。[底部页签](https://developer.apple.com/design/human-interface-guidelines/tab-bars)把玻璃留给整条导航。Zox UI 在静止时只用底色标记选中项，按住时才浮起。边缘反光参考 [HarmonyOS 底部页签](https://developer.huawei.com/consumer/cn/doc/design-guides/bottomtab-0000001956787789)，从按住的位置向两侧渐弱。不支持带类型的 CSS attr() 时，反光居中。
+
 Card 和 Toolbar 共用下列参数。对于大段文字和表格，优先使用实色背景。不要叠放两层玻璃。
 
 | 参数 | 范围 | 毛玻璃默认值 | 液态玻璃默认值 |
@@ -134,7 +136,7 @@ Card 和 Toolbar 共用下列参数。对于大段文字和表格，优先使用
 
 调节面板里的「自动」使用当前材质和主题的默认值。拖动滑块可以固定数值，再次点击预设可恢复自动。浏览器支持 SVG 背景滤镜时，液态玻璃用位移图弯折边缘的背景。设为 `refraction={0}` 可以关闭折射。缺少 SVG 背景滤镜时保留模糊和高光，缺少背景滤镜、降低透明度、增强对比度或强制颜色模式下改用实色。参见 [Apple 对液态玻璃的介绍](https://developer.apple.com/videos/play/wwdc2025/219/)、[Web 上的光线折射](https://kube.io/blog/liquid-glass-css-svg/) 和 [MDN 的背景滤镜说明](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter)。
 
-[BottomNav](https://yemaster.github.io/zoxui/components/bottom-nav/) 可独立使用，手机端的 DrawerLayout 也复用它。样式参考 [Apple Music](https://support.apple.com/en-by/guide/iphone/iph0138fb328/26/ios/26) 和[电话](https://support.apple.com/en-ca/126076)。实色和毛玻璃底栏用文字和图标标出当前项。只有液态玻璃底栏会在当前项下显示圆角底板，按住时浮起。整条底栏共用一层折射和一圈高光。系统开启降低透明度时改用实色。液态玻璃默认不模糊，按底栏轮廓生成位移贴图，默认折射距离为 10 像素。只在尺寸或配置变化时更新。实现参考 [CSS 与 SVG 折射实验](https://kube.io/blog/liquid-glass-css-svg/)。不支持背景位移的浏览器保留透明底色和高光。
+[BottomNav](https://yemaster.github.io/zoxui/components/bottom-nav/) 可独立使用，手机端的 DrawerLayout 也复用它。样式参考 [Apple Music](https://support.apple.com/en-by/guide/iphone/iph0138fb328/26/ios/26) 和[电话](https://support.apple.com/en-ca/126076)。实色和毛玻璃底栏用文字和图标标出当前项。只有液态玻璃底栏会在当前项下显示圆角底板，按住时浮起。整条底栏共用一层折射和边缘反光。系统开启降低透明度时改用实色。液态玻璃默认不模糊，按底栏轮廓生成位移贴图，默认折射距离为 10 像素。只在尺寸或配置变化时更新。实现参考 [CSS 与 SVG 折射实验](https://kube.io/blog/liquid-glass-css-svg/)。不支持背景位移的浏览器保留透明底色和高光。
 
 横排 `Menu` 和 `TabsList` 可用 `floating` 给整组操作加一层悬浮底板。只在局部使用液态玻璃时，先引入 `zoxui/liquid.css`，给组件的父元素设置 `data-liquid=""`。关闭液态玻璃时，横排菜单保留细线，选项卡按住时仍会浮起实色底板。开启液态玻璃后，按住当前项可以看到底板边缘的折射。拖动时保留边缘高光，暂停折射，减少每帧绘制的开销。需要横向滚动时，底板只在行内放大。
 
