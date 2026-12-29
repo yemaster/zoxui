@@ -1,5 +1,6 @@
 @import './page-base.css';
 @import '../components/foundations/navigation.css';
+@import '../components/foundations/navigation-line.css';
 @import './page-sticky.css';
 @import './page-navigation.css';
 @import './page-auth.css';

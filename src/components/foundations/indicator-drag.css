@@ -9,12 +9,14 @@
   min-width: 0;
   overflow: visible;
 }
-.zx-strip[data-slide][data-held]::before {
+.zx-strip[data-slide][data-held]:not(.zx-nav)::before {
   border-radius: var(--zx-round, 999px);
-  padding: 2px 0;
-  margin: -2px 0;
   background: var(--card);
   box-shadow: var(--shadow-sm);
+}
+.zx-strip[data-slide][data-held]::before {
+  padding: 2px 0;
+  margin: -2px 0;
   transition-duration: var(--duration-fast);
   transition-property: padding, margin;
 }

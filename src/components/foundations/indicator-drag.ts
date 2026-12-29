@@ -129,10 +129,11 @@ export function enableIndicatorDrag(list: HTMLElement, items: string, selected: 
     // Lift immediately, even if the finger stays still. The drag threshold
     // only decides whether to capture the pointer and suppress its click.
     const glass = list.closest('[data-liquid]')
-    if (glass && view.getComputedStyle(list).getPropertyValue('--zx-light')) {
+    const light = glass && +view.getComputedStyle(list).getPropertyValue('--zx-light')
+    if (light && light > .5) {
       import('./lens.js').then(({ attachLens }) => {
         if (!signal.aborted && !suppressClick && glass.hasAttribute('data-liquid')) {
-          signal.addEventListener('abort', attachLens(list, 3))
+          signal.addEventListener('abort', attachLens(list, light * 4))
         }
       }, () => {}) // The translucent rim also works without displacement.
     }

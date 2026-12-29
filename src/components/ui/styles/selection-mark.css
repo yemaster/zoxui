@@ -1,4 +1,4 @@
 /* Collapsed menus have no text label to distinguish the active item. */
-.zx-nav:not([data-held]) > .zx-nav-entry.zx-button-icon[aria-current] {
+.zx-nav-list > .zx-nav-entry.zx-button-icon[aria-current] {
   background-color: color-mix(in srgb, currentColor 10%, transparent);
 }

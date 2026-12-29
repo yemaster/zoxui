@@ -1,0 +1,8 @@
+/* Keep the full hit area and move a text-width rule with the selection. */
+:not(.zx-plate) > .zx-nav-row {
+  --secondary-foreground: var(--muted-foreground);
+  --accent-foreground: var(--foreground);
+  &::before {
+    background: linear-gradient(currentColor 0 0) center bottom / clamp(1rem, 100% - 2rem, 5rem) 1.5px no-repeat content-box;
+  }
+}

@@ -3,7 +3,7 @@
 import { List } from 'lucide-react'
 import { Text } from '../components/foundations/index.js'
 import { useActiveSection } from '../components/ui/active-section.js'
-import { navigationButton, useNavigationIndicator } from '../components/foundations/navigation.js'
+import { navigationButton } from '../components/foundations/navigation.js'
 
 type OutlineProps = {
   items: readonly { id: string; title: string }[]
@@ -27,10 +27,9 @@ function selectInRow(sections: readonly { id: string; top: number }[], index: nu
 
 export function SectionOutline({ items, onSelect }: OutlineProps) {
   const active = useActiveSection(items, 'window', nativeOffset, onSelect ? undefined : selectInRow)
-  const list = useNavigationIndicator(items.length > 0)
   if (!items.length) return null
   return (
-    <nav ref={list} className="zx-outline zx-nav zx-nav-list zx-strip" aria-label="章节跳转">
+    <nav className="zx-outline zx-nav zx-nav-list" aria-label="章节跳转">
       <Text as="strong" weight="medium" size="sm"><List size={16} aria-hidden />本页目录</Text>
       {items.map(({ id, title }, index) => navigationButton(
         <span title={title}>{title}</span>,
