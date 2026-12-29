@@ -51,12 +51,38 @@ export function checkPageStyles(doc, path, width, check) {
   }
 }
 
+// A DOM Range returns the font's ink box, not the line box. For example, a
+// 19px fallback font in a 20px line can sit half a pixel off the line centre.
+// Calibrate against a plain line with the same font, never against the menu.
+function fontOffsets(doc, range) {
+  const offsets = new Map()
+  return (row, text) => {
+    const style = doc.defaultView.getComputedStyle(row)
+    const sample = /\p{Script=Han}/u.test(text) ? '菜单' : 'Menu'
+    const key = style.font + sample
+    if (!offsets.has(key)) {
+      const line = doc.createElement('div')
+      line.style.cssText = 'position:fixed;inset:0 auto auto 0;visibility:hidden;white-space:nowrap'
+      line.style.font = style.font
+      line.textContent = sample
+      doc.body.append(line)
+      range.selectNodeContents(line.firstChild)
+      const ink = range.getBoundingClientRect()
+      const box = line.getBoundingClientRect()
+      offsets.set(key, ink.top + ink.height / 2 - box.top - box.height / 2)
+      line.remove()
+    }
+    return offsets.get(key)
+  }
+}
+
 export async function checkMenuGeometry(doc, context, check) {
   // Element.getAnimations() alone omits the sliding ::before in Chromium.
   await Promise.allSettled(doc.getAnimations()
     .filter(a => a.effect?.target?.matches('.zx-nav[data-indicator], .zx-tabs-list[data-indicator]'))
     .map(a => a.finished))
   const range = doc.createRange()
+  const fontOffset = fontOffsets(doc, range)
   for (const row of doc.querySelectorAll('.zx-nav-entry, .zx-tabs-trigger, .zx-menu-item')) {
     const box = row.getBoundingClientRect()
     if (!box.height) continue
@@ -76,7 +102,8 @@ export async function checkMenuGeometry(doc, context, check) {
         check(Math.abs(content.left + content.width / 2 - box.left - box.width / 2) < .5, label + ' 底部图标和文字水平居中')
         continue
       }
-      const dy = Math.abs(content.top + content.height / 2 - center)
+      const offset = node.nodeType === 3 ? fontOffset(row, node.textContent) : 0
+      const dy = Math.abs(content.top + content.height / 2 - center - offset)
       check(dy < .25, label + ' 文字或图标纵向偏移 ' + dy + 'px')
     }
     if (bottom) check(Math.abs((top + end) / 2 - center) < 1.5, label + ' 底部标签组合垂直居中')
