@@ -1,0 +1,320 @@
+[
+  {
+    "rate": 1,
+    "entries": {
+      "tabs12": {
+        "median": 5.8,
+        "p95": 7,
+        "frameMedian": 6.3,
+        "frameP95": 12.1,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 4.9,
+        "p95": 6.2,
+        "frameMedian": 5.6,
+        "frameP95": 11.2,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 1.5,
+        "p95": 2.6,
+        "frameMedian": 5.6,
+        "frameP95": 6.1,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 2.1,
+        "p95": 2.8,
+        "frameMedian": 5.5,
+        "frameP95": 6.8,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 5.2,
+        "p95": 6.5,
+        "frameMedian": 5.6,
+        "frameP95": 11.6,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 1.8,
+        "p95": 3.1,
+        "frameMedian": 5.6,
+        "frameP95": 6.7,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  },
+  {
+    "rate": 1,
+    "entries": {
+      "tabs12": {
+        "median": 5.4,
+        "p95": 6.9,
+        "frameMedian": 5.6,
+        "frameP95": 11.2,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 4.9,
+        "p95": 5.5,
+        "frameMedian": 5.6,
+        "frameP95": 11.1,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 1.9,
+        "p95": 2.7,
+        "frameMedian": 5.6,
+        "frameP95": 5.6,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 1.8,
+        "p95": 2.9,
+        "frameMedian": 5.6,
+        "frameP95": 6.3,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 5,
+        "p95": 7.6,
+        "frameMedian": 5.6,
+        "frameP95": 11.2,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 1.4,
+        "p95": 2.1,
+        "frameMedian": 5.6,
+        "frameP95": 6.2,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  },
+  {
+    "rate": 1,
+    "entries": {
+      "tabs12": {
+        "median": 5.6,
+        "p95": 6.6,
+        "frameMedian": 5.6,
+        "frameP95": 11.2,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 4.7,
+        "p95": 7,
+        "frameMedian": 5.6,
+        "frameP95": 11.2,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 1.5,
+        "p95": 2.8,
+        "frameMedian": 5.5,
+        "frameP95": 6,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 1.9,
+        "p95": 2.7,
+        "frameMedian": 5.6,
+        "frameP95": 6,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 4.8,
+        "p95": 7.5,
+        "frameMedian": 5.6,
+        "frameP95": 11.1,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 1.6,
+        "p95": 2.5,
+        "frameMedian": 5.5,
+        "frameP95": 6.2,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  },
+  {
+    "rate": 4,
+    "entries": {
+      "tabs12": {
+        "median": 7.9,
+        "p95": 11,
+        "frameMedian": 11.1,
+        "frameP95": 16.6,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 7.8,
+        "p95": 18.3,
+        "frameMedian": 11.1,
+        "frameP95": 22.3,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 2,
+        "p95": 7.6,
+        "frameMedian": 5.6,
+        "frameP95": 10.7,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 2.5,
+        "p95": 6.6,
+        "frameMedian": 5.6,
+        "frameP95": 11.1,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 7.4,
+        "p95": 12.6,
+        "frameMedian": 11.1,
+        "frameP95": 16.7,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 2.1,
+        "p95": 4.4,
+        "frameMedian": 5.6,
+        "frameP95": 11.1,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  },
+  {
+    "rate": 4,
+    "entries": {
+      "tabs12": {
+        "median": 7.5,
+        "p95": 13.5,
+        "frameMedian": 11,
+        "frameP95": 16.6,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 6.1,
+        "p95": 10.3,
+        "frameMedian": 11,
+        "frameP95": 11.4,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 1.6,
+        "p95": 4.4,
+        "frameMedian": 5.6,
+        "frameP95": 6.6,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 2,
+        "p95": 6,
+        "frameMedian": 5.6,
+        "frameP95": 6,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 8.1,
+        "p95": 12.4,
+        "frameMedian": 11.1,
+        "frameP95": 16.7,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 2,
+        "p95": 5.4,
+        "frameMedian": 5.6,
+        "frameP95": 11.5,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  },
+  {
+    "rate": 4,
+    "entries": {
+      "tabs12": {
+        "median": 8.9,
+        "p95": 12.2,
+        "frameMedian": 11.2,
+        "frameP95": 16.7,
+        "elements": 73,
+        "html": 17779
+      },
+      "sharedTabs12": {
+        "median": 6.8,
+        "p95": 11.9,
+        "frameMedian": 10,
+        "frameP95": 16.6,
+        "elements": 73,
+        "html": 18059
+      },
+      "sidebar54": {
+        "median": 1.6,
+        "p95": 5.2,
+        "frameMedian": 5.6,
+        "frameP95": 6.5,
+        "elements": 66,
+        "html": 6934
+      },
+      "glassSidebar54": {
+        "median": 2,
+        "p95": 5.2,
+        "frameMedian": 5.6,
+        "frameP95": 6.8,
+        "elements": 66,
+        "html": 6949
+      },
+      "mail10000": {
+        "median": 7.8,
+        "p95": 13,
+        "frameMedian": 11.1,
+        "frameP95": 16.7,
+        "elements": 135,
+        "html": 11843
+      },
+      "orders50000": {
+        "median": 1.1,
+        "p95": 2.8,
+        "frameMedian": 5.5,
+        "frameP95": 5.6,
+        "elements": 137,
+        "html": 10380
+      }
+    }
+  }
+]
