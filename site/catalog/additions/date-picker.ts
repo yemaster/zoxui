@@ -1,0 +1,41 @@
+import type { ComponentInfo } from '../data.ts'
+
+export default {
+  slug: 'date-picker', name: 'DatePicker', title: '日期选择器', group: '表单',
+  description: '点击日期框打开日历。选好日期后，日历会自动收起，焦点回到日期框。',
+  props: [
+    { name: 'value', type: 'Date | null', description: '当前日期（受控）。传 null 表示未选择。' },
+    { name: 'defaultValue', type: 'Date', description: '初始日期（非受控）。' },
+    { name: 'onValueChange', type: '(date: Date | null) => void', description: '选择时返回本地日期，清空时返回 null。' },
+    { name: 'disabledDates', type: 'Matcher | Matcher[]', description: '不能选择的日期。传 { dayOfWeek: [0, 6] } 禁用周末。' },
+    { name: 'placeholder', type: 'string', default: '选择日期', description: '未选日期时显示的文字。' },
+    { name: 'format', type: '(date: Date) => string', default: '中文年月日', description: '自定义日期框中的文字，不影响提交值。' },
+    { name: 'clearable', type: 'boolean', default: 'true', description: '已有日期时，在日历下方显示清空按钮。' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: '禁用日期框，表单提交时跳过此字段。' },
+    { name: 'size', type: '"sm" | "default" | "lg"', default: 'default', description: '日期框高度依次为 32、40、48px。' },
+    { name: 'variant', type: '"filled" | "plain"', default: 'filled', description: 'filled 带底色，plain 背景透明。' },
+    { name: 'id', type: 'string', description: '日期框的 id，需与 Label 的 htmlFor 一致。' },
+    { name: 'name', type: 'string', description: '表单字段名。按本地年月日提交 YYYY-MM-DD，未选择时提交空字符串。' },
+    { name: 'form', type: 'string', description: '指定关联的表单 id。' },
+    { name: 'defaultMonth', type: 'Date', default: '当月', description: '未选日期时，打开日历显示的月份。' },
+    { name: 'startMonth', type: 'Date', description: '允许浏览的第一个月。' },
+    { name: 'endMonth', type: 'Date', description: '允许浏览的最后一个月。' },
+    { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '1', description: '每周的第一天，0 表示周日。' },
+    { name: 'captionLayout', type: '"label" | "dropdown" | "dropdown-months" | "dropdown-years"', default: 'label', description: '显示年月标题，或用下拉框切换月份和年份。' },
+    { name: 'align', type: '"start" | "center" | "end"', default: 'start', description: '浮层相对日期框的对齐方式。' },
+    { name: 'side', type: '"top" | "right" | "bottom" | "left"', default: 'bottom', description: '浮层优先展开的方向，空间不足时自动调整。' },
+    { name: 'container', type: 'Element | DocumentFragment | null', default: 'document.body', description: '浮层挂载的节点。' },
+    { name: 'calendarLabel', type: 'string', default: '选择日期', description: '日历浮层的无障碍名称。' },
+    { name: 'clearLabel', type: 'string', default: '清空', description: '清空按钮的文字。' },
+  ],
+  keyboard: [
+    ['Enter / Space', '打开日历，或选中焦点所在的日期。'],
+    ['方向键', '左右移动一天，上下移动一周。'],
+    ['PageUp / PageDown', '切换到上月或下月。'],
+    ['Esc', '放弃本次选择并返回日期框。'],
+  ],
+  tips: [
+    '只选一天时用 DatePicker。想选多天、一段日期，或让日历一直显示在页面上，可以用 Calendar。',
+    '用 startMonth 和 endMonth 限制可以翻到的月份。要禁用某一天，请用 disabledDates。',
+  ],
+} satisfies ComponentInfo
