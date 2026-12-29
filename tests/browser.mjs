@@ -1,3 +1,6 @@
+// Load the optional theme before components here. The documentation iframe
+// uses the opposite order, as it would with the full library stylesheet.
+import 'zoxui/liquid.css'
 import { durationMs } from '../src/lib/duration.ts'
 import { checkMenuGeometry, checkPageStyles } from './visual-consistency.mjs'
 import { verifyExample } from './examples.mjs'
