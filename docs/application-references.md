@@ -2,6 +2,12 @@
 
 对照了 9 款 macOS 应用和 7 款 HarmonyOS 应用的公开界面。图中能看到搜索框、文字和浮层的相对位置。静态截图无法说明鼠标悬停的过程。导航与分段控件的切换参考了公开演示。
 
+## 导航与材质
+
+[Apple 产品页](https://www.apple.com.cn/macbook-air/specs/)把当前栏目放在细线上方。Zox UI 的普通横排导航沿用这个层级，底栏用文字和图标强调当前页。开启液态玻璃后，导航、选项卡和筛选组共用一块可拖动的选中板。
+
+[Apple 的 Liquid Glass 示例](https://developer.apple.com/videos/play/wwdc2025/219/)和[HarmonyOS 沉浸光感](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/arkts-immersive-light-sense-component-adaptation/)都值得对照按压前后的变化。控件的反馈集中在明暗边缘，松手后恢复。悬浮层参考 [Fluent 2 的层级](https://fluent2.microsoft.design/elevation)，阴影强度可独立设置。
+
 ## macOS
 
 前六项见 [Apple 的 macOS Tahoe 26 实图](https://www.apple.com/newsroom/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/)。后三项来自对应的 Mac 使用手册。
@@ -36,9 +42,9 @@
 
 参考 [Apple 分段控件](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) 和 [HarmonyOS 分段按钮](https://developer.huawei.com/consumer/cn/doc/design-guides/segmentbutton-0000001929853292/)。同一组保持统一的标签形式，图标与文字对齐。少量短标签采用等宽分段，长栏目用短线标明位置。
 
-- [切换搜索范围](http://127.0.0.1:4173/components/tabs#example-controlled)时，选中板移动，输入内容留在原位。
-- [垂直排列](http://127.0.0.1:4173/components/tabs#example-vertical)将指示线放在图标外侧。按下方向键，焦点跳过禁用项，正文首行保持对齐。
-- [交互配置](http://127.0.0.1:4173/components/tabs#playground)可切换排列、尺寸、图标与键盘激活方式。窄屏上只滚动标签栏。
+- [切换搜索范围](https://yemaster.github.io/zoxui/components/tabs/#example-controlled)时，选中板移动，输入内容留在原位。
+- [垂直排列](https://yemaster.github.io/zoxui/components/tabs/#example-vertical)将指示线放在图标外侧。按下方向键，焦点跳过禁用项，正文首行保持对齐。
+- [交互配置](https://yemaster.github.io/zoxui/components/tabs/#playground)可切换排列、尺寸、图标与键盘激活方式。窄屏上只滚动标签栏。
 
 ## 导航与分段动效
 
@@ -52,8 +58,8 @@
 
 ## 交互验证
 
-- [导航菜单](http://127.0.0.1:4173/components/menu#example-drag)可拖动选中板。跨过两项后松手，检查内容是否只切换一次。拖动时按 Esc，选中板应回到原位。
-- [输入框](http://127.0.0.1:4173/components/input)可对照悬停、聚焦、只读和禁用状态。
-- [搜索照片](http://127.0.0.1:4173/components/search-input#example-photo)可输入「雪山」，按 Esc 清空后继续输入。搜索框和结果共用一层玻璃。
-- [卡片](http://127.0.0.1:4173/components/card#playground)和[工具栏](http://127.0.0.1:4173/components/toolbar#playground)提供「全透」和「照片背景」两种用法。后者把模糊设为 6px，底色不透明度设为 18%。
-- [材质对照](http://127.0.0.1:4173/design#material)可切换照片、纯白、浅灰和深色背景。拖动照片亮度滑块，检查液态玻璃上的文字是否随背景切换深浅。
+- [导航菜单](https://yemaster.github.io/zoxui/components/menu/#example-drag)可拖动选中板。跨过两项后松手，检查内容是否只切换一次。拖动时按 Esc，选中板应回到原位。
+- [输入框](https://yemaster.github.io/zoxui/components/input/)可对照悬停、聚焦、只读和禁用状态。
+- [搜索照片](https://yemaster.github.io/zoxui/components/search-input/#example-photo)可输入「雪山」，按 Esc 清空后继续输入。搜索框和结果共用一层玻璃。
+- [卡片](https://yemaster.github.io/zoxui/components/card/#playground)和[工具栏](https://yemaster.github.io/zoxui/components/toolbar/#playground)提供「全透」和「照片背景」两种用法。后者把模糊设为 6px，底色不透明度设为 18%。
+- [材质对照](https://yemaster.github.io/zoxui/design/#material)可切换照片、纯白、浅灰和深色背景。拖动照片亮度滑块，检查液态玻璃上的文字是否随背景切换深浅。
