@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zox UI"
+  short_description: "使用 Zox UI 的类型、组件和布局构建简洁的 React 界面"
+  default_prompt: "用 $zoxui 为当前 React 项目构建响应式页面，复用已有布局并检查样式规范。"

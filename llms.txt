@@ -1,0 +1,1246 @@
+# Zox UI
+React 19 + TypeScript · ES modules · shadcn/ui + Radix
+按需模式适用于浏览器打包。自动引入组件样式，不再加载 zoxui/styles.css 或 zoxui/blocks.css。
+import { Button } from 'zoxui/ui/button'
+import { Menu } from 'zoxui/ui/menu'
+用 Menu 的 logo、brand、actions 组合标志、名称和操作。splitAt 设置左右分栏。整页导航栏用 TopNav。横排 Menu 和 TopNav 默认用字色和细线标出当前项，拖动时细线随栏目宽度变化。
+横排 Menu、TopNav、BottomNav、TabsList 和 FilterGroup 都支持按住当前项拖动，松手后切换，顺序不变。用 draggable={false} 关闭。
+import { BottomNav } from 'zoxui/ui/bottom-nav'
+独立底栏用 <BottomNav items={items} />。每项传 label、可选的 icon 和 href 或 onClick。用 active 标出当前项。默认悬浮在视口底部，定位容器内用 position="absolute"，原位排列用 position="inline"。底栏默认强调当前项的图标和文字。横排 Menu、TopNav 和 BottomNav 只在启用液态玻璃时显示圆角选中底板。
+同排的 Button、Input、SearchInput 和 SelectTrigger 用同一档 size。sm 为 32px，default 为 40px，lg 为 48px。输入框聚焦时保持底色。菜单和列表用字色、字重或图标表示选中，避免整行填色。用 Menu、Tabs 和 FilterGroup 管理选中状态。
+import { SearchInput, SearchList } from 'zoxui/ui/search-input'
+输入框下方直接选择结果用 <SearchList items={items} onSelectItem={choose} />。列表项提供 label，按需传 description、icon、disabled 和 value。只提交表单或筛选已有表格用 SearchInput。
+import { ScrollArea, Scrollbar } from 'zoxui/ui/scroll-area'
+整页自绘滚动条在应用根部放一个 <Scrollbar />。局部用 <ScrollArea height={240} scrollbar={<Scrollbar />}>，原有滚动区域省略 scrollbar 保留系统细滚动条。
+import { AdminLayout } from 'zoxui/ui/admin'
+import { SalesDashboard } from 'zoxui/blocks/admin'
+npx --no-install zoxui add pagination List.tsx --example=composition --on-demand
+原有统一入口可继续从 zoxui 具名导入并加载一次 zoxui/styles.css。
+html 的 data-motion 可设 off、subtle、standard（默认）、expressive。用 <Motion open={open}> 折叠内容，列表进详情用 usePageTransition。DrawerLayout 在手机上复用 BottomNav。
+全局阴影可选引入 zoxui/shadows.css，html 设置 data-shadow="soft"，可选 none、soft、standard、strong。单处用 Card 或 Toolbar 的 shadow。
+全局玻璃可选引入 zoxui/liquid.css，在 html 添加 data-liquid，关闭时移除该属性。横排 Menu 或 TabsList 加 floating 共用一层悬浮底板。只在局部启用时，给 Menu 或 Tabs 设置 data-liquid=""。卡片与工具栏用 variant="liquid"，shine={0} 关闭边缘高光。文字颜色自动适应背景。视频和跨域底图指定 foreground。
+使用前阅读同目录 AGENTS.md。示例均为可复制的 TSX 源码，API 详见 dist/index.d.ts。
+
+## 布局
+下列模板使用页面组件。选择统一入口时，请在入口的 zoxui/styles.css 之后再引入页面样式。
+import 'zoxui/blocks.css'
+只使用一套页面时，以上一行可换成 import 'zoxui/blocks/<模板名>.css'。
+在项目根目录执行 `npx --no-install zoxui add <模板名> [文件.tsx]`，所需图片会复制到 public/。
+
+- LandingLayout 产品首页 (title · header · media · actions · children · footer) → examples/landing.tsx
+  - 按需模式 zoxui/ui/landing（骨架） 或 zoxui/blocks/landing（整页）
+  - ProductShowcase (brand · name · category · price · currency · finishes · design · specs · onCheckout)
+  - 图片 public/sona.webp、public/sand.webp、public/navy.webp
+- TopNav 照片图库 (brand · items · actions · sticky · collapseAt · navigationLabel) → examples/top-nav.tsx
+  - 按需模式 zoxui/ui/top-nav（骨架） 或 zoxui/blocks/top-nav（整页）
+  - PhotoGallery (brand · photos · defaultFavorites · onFavoritesChange)
+  - 图片 public/clay.webp、public/alpine.webp、public/daybreak.webp、public/coast.webp
+- AuthLayout 登录注册 (title · brand · cover · footer · children) → examples/auth.tsx
+  - 按需模式 zoxui/ui/auth（骨架） 或 zoxui/blocks/auth（整页）
+  - AccountBlock (brand · cover · coverAlt · caption · defaultMode · onModeChange · onSubmit)
+  - 图片 public/coast.webp
+- AdminLayout 管理后台 (title · header · actions · metrics · children) → examples/admin.tsx
+  - 按需模式 zoxui/ui/admin（骨架） 或 zoxui/blocks/admin（整页）
+  - SalesDashboard (brand · orders · asOf · defaultPeriod · onPeriodChange · onOrderOpen)
+- DrawerLayout 侧栏与底部导航 (title · brand · items · actions · sidebarFooter · draggable · children) → examples/drawer.tsx
+  - 按需模式 zoxui/ui/drawer（骨架） 或 zoxui/blocks/drawer（整页）
+  - MailInbox (brand · account · messages · onMessageChange)
+  - 图片 public/alpine.webp
+- DocsLayout 文档页 (header · items · toc · children) → examples/docs.tsx
+  - 按需模式 zoxui/ui/docs（骨架） 或 zoxui/blocks/docs（整页）
+  - HandbookBlock (brand · chapters · defaultChapter · anchorPrefix · reference · onNavigate)
+
+## 组件
+
+### Button · 按钮
+点击按钮可以保存修改、删除文件，也可以打开链接。 见 examples/button.tsx
+按需导入 import { Button } from 'zoxui/ui/button'
+示例 basic（保存和撤销）、size（按钮大小）、icon（图标按钮）、link（把链接显示为按钮）、loading（导出时防止重复点击）、form（提交表单）
+- variant "default" | "secondary" | "ghost" | "destructive" | "outline" | "link" | null (默认 default) 按钮样式。
+- size "sm" | "default" | "lg" | "icon-sm" | "icon" | "icon-lg" | null (默认 default) sm、default、lg 分别高 32、40、48px。icon 系列宽高相同。
+- type "button" | "submit" | "reset" (默认 button) 原生按钮的类型。提交表单时设为 submit。
+- loading boolean (默认 false) 显示加载图标，保留文字并禁止重复点击。
+- disabled boolean (默认 false) 禁用控件。
+- asChild boolean (默认 false) 把属性和样式传给子元素。只能放一个子元素。
+- children ReactNode 按钮内容。使用 asChild 时需传入一个元素。
+- aria-label string 纯图标按钮的操作名称，如“收藏”。
+- aria-pressed boolean | "true" | "false" | "mixed" 切换按钮是否处于按下状态。
+- onClick MouseEventHandler<HTMLButtonElement> 点击按钮或按键激活时调用。
+- form string 关联的表单 id。控件可以放在表单外。
+- Enter / Space  激活当前的原生按钮。
+- Enter  打开 asChild 中的链接。
+同一组按钮只留一个主按钮。次要操作用 secondary 或 ghost，删除用 destructive。
+跳转到其他页面时，用 <Button asChild> 包住链接。
+
+### Stack · 堆叠布局
+把几个元素排成一行或一列，给它们留出相同的间距。 见 examples/stack.tsx
+按需导入 import { Stack } from 'zoxui/ui/stack'
+示例 basic（上下排列）、between（两端对齐）、wrap（自动换行）
+- direction "row" | "column" (默认 column) row 横排，column 竖排。
+- gap 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 (默认 3) 子元素之间的间距。每级 4px。
+- align "start" | "center" | "end" | "stretch" (默认 stretch) 交叉轴上的对齐方式。横排时控制上下对齐。
+- justify "start" | "center" | "end" | "between" (默认 start) 主轴上的对齐方式。between 将剩余空间均分到各项之间。
+- wrap boolean (默认 false) 空间不足时换行。
+- width "full" 占满父级可用宽度。
+- maxWidth "xs" | "sm" | "md" | "lg" | "xl" 宽度上限依次为 240、320、448、640、880px。
+- children ReactNode 按 direction 排列的子元素。
+标签与输入框之间用 gap={2}，同组字段之间用 gap={4}，组与组之间用 gap={6} 或 gap={8}。
+
+### Grid · 自适应网格
+网格会根据可用宽度自动换行。缩窄窗口，看看一行能放下几张卡片。 见 examples/grid.tsx
+按需导入 import { Grid } from 'zoxui/ui/grid'
+示例 basic（自动分栏）、gap（调整卡片间距）、long-list（长列表）
+- minWidth "xs" | "sm" | "md" | "lg" (默认 sm) 每列的最小宽度依次为 160、240、320、448px。容器更窄时，单列占满容器。
+- gap 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 (默认 4) 行间距和列间距。每级 4px。
+- estimatedItemHeight number (默认 0) 长列表中单个项目的预估高度，单位 px。大于 0 时，浏览器可推迟屏幕外内容的布局和绘制。
+- children ReactNode 每个直接子元素占一格。
+默认每列至少宽 240px，列间距为 16px。容器宽度达到 496px 时就能排下两列。
+长列表里各张卡片的高度相近时，可以给 estimatedItemHeight 传一个估计值。卡片里有吸顶元素或浮层要超出卡片边缘时，请保留默认值。
+
+### Text · 文本
+分别设置标题、正文和说明文字的字号、字重与颜色。 见 examples/text.tsx
+按需导入 import { Text } from 'zoxui/ui/text'
+示例 basic（标题和正文）、weight（比较字重）、tone（用颜色区分状态）、dialogue（台词和出处）
+- as "span" | "p" | "strong" | "small" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" (默认 span) 渲染的 HTML 标签，不影响字号。
+- size "xs" | "sm" | "md" | "lg" | "xl" | "2xl" (默认 md) 字号和行高约为 12/18、14/22、16/24、18/26、22/32、30/40px。
+- weight "regular" | "medium" | "semibold" | "bold" (默认 标题与 strong 为 600，其余继承) 字重依次为 400、500、600、700。
+- tone "default" | "muted" | "primary" | "success" | "destructive" (默认 default) 文字颜色，随主题变化。
+- children ReactNode 文本内容，可包含链接等行内元素。
+用 as 指定标题层级，用 size 调整字号。正文用 md，说明用 sm，小标题用 lg，章节标题用 xl，页面标题用 2xl。
+
+### ScrollArea · 滚动区域
+用 ScrollArea 让列表单独滚动。要换掉系统滚动条，整页和局部区域都能用 Scrollbar。 见 examples/scroll-area.tsx
+按需导入 import { ScrollArea } from 'zoxui/ui/scroll-area'
+示例 basic（自绘滚动条）、horizontal（横向滚动）、both（双向滚动）
+- height number | string (默认 auto) 可视区域的高度，数字按像素计算。竖向滚动时可传 240 或 50vh。
+- orientation "vertical" | "horizontal" | "both" (默认 vertical) 允许竖向、横向或双向滚动。
+- scrollbar "auto" | "thin" | "none" | ReactElement<ScrollbarProps> (默认 thin) 传入 <Scrollbar /> 使用自绘滚动条。auto 和 thin 分别使用系统默认宽度和细滚动条，none 隐藏滚动条。
+- variant "plain" | "inset" (默认 plain) plain 保留原背景，inset 增加浅底色、圆角与内边距。
+- contain boolean (默认 true) 滚到边缘时阻止外层页面接着滚动。
+- header ReactNode 固定在内容上方的标题或章节导航。
+- floating ReactNode 放置 BackTop 等悬浮操作。
+- children ReactNode 随滚动移动的正文。
+- ref Ref<HTMLDivElement> 指向实际滚动的元素，可调用 scrollTo。
+- onScroll UIEventHandler<HTMLDivElement> 滚动时调用，可读取 event.currentTarget.scrollTop。
+- aria-label string (默认 滚动区域) 用内容命名区域，如“阅读记录”。
+- Scrollbar.visibility "auto" | "always" (默认 auto) auto 在滚动或指针移到滚动条上时显示。always 在内容溢出时保持可见。
+- Scrollbar.size number (默认 6) 竖向滑块的宽度或横向滑块的高度，范围为 4–12 px。
+- Scrollbar.minThumbSize number (默认 28) 滑块的最小长度，范围为 16–80 px。长列表可以适当调大，方便拖动。
+- Tab  聚焦滚动区域。
+- 方向键  沿对应方向滚动。
+- Home / End  滚动到开头或末尾。
+在应用根组件中放一个 <Scrollbar /> 就能换掉整页的滚动条。本页右侧的滚动条就是这样做的。
+只想换掉列表的滚动条，可以给 ScrollArea 传入 scrollbar={<Scrollbar />}。浏览器仍会处理滚轮、触摸和键盘操作。
+把 Anchor 放在 header 里，或把 BackTop 放在 floating 里，它们就会滚动当前区域。你不用另行指定 target。
+
+### Motion · 动效
+展开和收起内容，或从列表进入详情。 见 examples/motion.tsx
+按需导入 import { Motion } from 'zoxui/ui/motion'
+示例 basic（展开台词）、key（切换台词）、detail（从片单打开详情）
+- open boolean 传入后按内容高度展开和收起，收起结束后卸载。省略时使用 effect 播放入场动画。
+- effect "fade" | "slide-up" | "scale" | "slide-in" | "slide-down" (默认 fade) 依次为淡入、上移、放大、从左移入和下移。
+- duration "fast" | "normal" | "slow" (默认 入场 slow，展开 normal，收起 fast) 标准动效下依次为 100、160、240 毫秒。
+- children ReactNode 播放入场动画的内容。
+- onAnimationStart AnimationEventHandler<HTMLDivElement> 入场开始时调用。设置 open 后，展开和收起不会触发此事件。
+- onAnimationEnd AnimationEventHandler<HTMLDivElement> 入场结束时调用。设置 open 后，展开和收起不会触发此事件。子元素的动画事件会冒泡到这里。
+用 usePageTransition<T>() 在同一页内打开详情。把 list 和 detail 分别展开到同一个 Grid 里的列表和详情卡片上。
+点击一行时调用 open(value, event.currentTarget)。item 是选中的数据，未打开时为 null。调用 back() 或按 Esc 返回，焦点会回到原来那一行。
+修改 Motion 的 key 可以重播动画，但也会清空子组件的状态。如果要保留已经填写的内容，请把表单状态放在 Motion 外面。
+开启「减少动态效果」后，内容会直接显示。请确保即使没有触发 onAnimationEnd，用户也能继续操作。
+
+### Input · 输入框
+填写姓名、邮箱等单行内容。提交表单时，浏览器可以帮你检查格式。 见 examples/input.tsx
+按需导入 import { Input } from 'zoxui/ui/input'
+示例 basic（预填台词）、controlled（清空后继续输入）、validation（检查邮政编码）、readonly（只读和禁用）
+- type HTMLInputTypeAttribute (默认 text) 原生输入类型，如 email、password 或 search。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。悬停和聚焦时底色不变。
+- size "sm" | "default" | "lg" | number (默认 default) sm、default、lg 分别高 32、40、48px。数字会传给原生 size 属性。
+- value string | number | readonly string[] 当前值（受控）。文本框为空时传空字符串。
+- defaultValue string | number | readonly string[] 初始值（非受控）。
+- onChange ChangeEventHandler<HTMLInputElement> 内容变化时调用。用 event.currentTarget.value 读取文本。
+- onBlur FocusEventHandler<HTMLInputElement> 失去焦点时调用，可在此校验输入。
+- placeholder string 内容为空时显示的提示。
+- id string 控件的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。控件可以放在表单外。
+- autoComplete HTMLInputAutoCompleteAttribute 浏览器自动填充的内容类型，如 email。
+- minLength number 最小长度。是否允许留空由 required 决定。
+- maxLength number 最大长度，按 UTF-16 码元计数。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- readOnly boolean (默认 false) 只读，仍可聚焦、复制和提交。
+- disabled boolean (默认 false) 禁用控件。
+- aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 时显示错误状态。
+- aria-describedby string 提示或错误信息的 id，多个 id 用空格隔开。
+- pattern string 校验输入的正则表达式，省略两端的斜杠。
+- min string | number 数值或日期的下限。
+- max string | number 数值或日期的上限。
+- step string | number 数值或日期的步长。传 "any" 取消步长限制。
+用 Label 写清楚要填什么。如果格式有误，设置 aria-invalid，再用 aria-describedby 关联错误提示。
+即使 type="number"，event.currentTarget.value 仍是字符串。要读取数值，请用 event.currentTarget.valueAsNumber。
+
+### SearchInput · 搜索框
+SearchList 会在输入框下方列出匹配的结果，点击一行就能选中。只需提交关键词时，用 SearchInput 即可。 见 examples/search-input.tsx
+按需导入 import { SearchInput } from 'zoxui/ui/search-input'
+示例 basic（按台词或角色名搜索）、controlled（跳过无权访问的文件夹）、form（提交订单号）、photo（搜索相册里的照片）
+- onSearch (query: string) => void 校验通过后调用，参数为当前关键词。SearchInput 省略此项时提交关联的表单。
+- clearable boolean (默认 true) 允许用清空按钮或 Esc 清除关键词。只读时无效。
+- size "sm" | "default" | "lg" | number (默认 default) sm、default、lg 分别高 32、40、48px。数字会传给原生 size 属性。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。悬停时，输入区和两端按钮共用一层阴影。
+- placeholder string (默认 搜索) 内容为空时显示的提示。
+- value string | number | readonly string[] 当前关键词（受控）。在 onChange 中更新。
+- defaultValue string | number | readonly string[] 初始关键词（非受控）。
+- onChange ChangeEventHandler<HTMLInputElement> 编辑或清空时调用。用 event.currentTarget.value 读取文本。
+- onKeyDown KeyboardEventHandler<HTMLInputElement> 在回调中调用 preventDefault() 可取消本次回车搜索。
+- id string 输入框的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- form string 将输入框和搜索按钮关联到指定表单。
+- required boolean (默认 false) 搜索前必须填写关键词。
+- readOnly boolean (默认 false) 禁止编辑和清空，仍可搜索。
+- disabled boolean (默认 false) 同时禁用输入框和操作按钮。
+- searchLabel string (默认 搜索) 放大镜按钮的无障碍名称。
+- clearLabel string (默认 清空搜索) 清空按钮的无障碍名称。
+- SearchList.value string 当前关键词。受控模式下，在 onChange 中更新。
+- SearchList.defaultValue string (默认 '') 初始关键词，首次显示时就会筛选结果。
+- SearchList.items (必填) readonly T[] | ((query: string) => readonly T[]) 数组按标题和说明实时筛选。传函数时，关键词会去掉首尾空格并转为小写，返回的结果不会再次筛选。T 需符合 SearchListItem。
+- SearchList.limit number (默认 8) 最多显示的结果条数。
+- SearchList.highlightFirst boolean (默认 false) 自动高亮第一条可选结果。
+- SearchList.onSelectItem (item: T) => void 选中时传入原始数据项，可读取文档地址等自定义字段。
+- SearchList.fillOnSelect boolean (默认 true) 选中后把 label 填入搜索框并触发 onChange。设为 false 可保留关键词。
+- SearchList.loading boolean (默认 false) 等待结果时显示加载提示。
+- SearchList.loadingText ReactNode (默认 正在加载) 加载期间显示的内容。
+- SearchList.emptyText ReactNode (默认 没有匹配的结果) 没有搜索结果时显示的内容。
+- SearchList.listLabel string (默认 搜索结果) 结果列表的无障碍名称。
+- SearchListItem.label (必填) string 结果标题，也是默认回填的文字。
+- SearchListItem.description string 简短说明，例如文档所属团队。
+- SearchListItem.icon LucideIcon 标题前的图标。传入 FileText 等 Lucide 组件。
+- SearchListItem.value string 结果标识。标题相同时可用文档 ID 区分。
+- SearchListItem.disabled boolean (默认 false) 显示此项，但不允许选择。
+- ↑ / ↓  在 SearchList 中移动高亮，跳过禁用项。
+- Enter  提交关键词。SearchList 优先选中高亮项。输入法选词期间不提交。
+- Esc  清空关键词，焦点留在输入框。输入法选词时不清空。
+- Tab  从输入框移到搜索按钮，再移到清空按钮（若显示）。
+SearchList 和 SearchInput 从同一入口导入。SearchList 也支持 size、variant、onChange 和 onSearch 等输入框属性。
+按回车或点击放大镜时，SearchList 会选中当前高亮的结果。如果没有高亮项，它会调用 onSearch。省略 onSearch 时，它会选中第一条可选结果。
+想在输入时就筛选结果，用 onChange。想等用户按回车或点击放大镜后再搜索，用 onSearch。
+用 SearchInput 提交原生表单时，设置 name 并省略 onSearch。点击清空只会更新输入值。
+
+### AutoComplete · 自动完成
+输入几个字，下面就会出现匹配的建议。你可以选一项，也可以保留自己输入的文字。 见 examples/auto-complete.tsx
+按需导入 import { AutoComplete } from 'zoxui/ui/auto-complete'
+示例 basic（输入片名）、disabled（跳过暂停预订的车站）、email（补全邮箱地址）、custom（用中文或英文查找城市）
+- options (必填) readonly (string | AutoCompleteOption)[] 按显示顺序传入建议。字符串同时用作标签和填入值。
+- value string 当前输入的文字（受控）。与 onValueChange 一起使用。
+- defaultValue string 初始文字（非受控）。
+- onValueChange (value: string) => void 输入或选中建议使文字改变时调用。
+- onSelectOption (option: AutoCompleteOption) => void 选中建议后调用。字符串选项会转为包含 value 的对象。
+- onChange ChangeEventHandler<HTMLInputElement> 原生输入事件。通过 event.currentTarget 读取输入框。
+- filter boolean | ((query: string, option: AutoCompleteOption) => boolean) (默认 true) 默认匹配 value 和 label，忽略大小写。传函数可自定义匹配条件，false 直接使用外部结果。
+- renderOption (option: AutoCompleteOption) => ReactNode 自定义建议内容。选中后仍填入 value。
+- showOnFocus boolean (默认 true) 聚焦时显示建议。设为 false 后，输入或按上下方向键仍可展开。
+- highlightFirst boolean (默认 false) 展开时高亮第一条可用建议，按回车即可填入。
+- minLengthToShow number (默认 0) 显示建议所需的最少输入字数。
+- limit number (默认 8) 最多显示多少条建议，最小为 1。达到上限后停止筛选。
+- loading boolean (默认 false) 用加载提示替换旧建议，防止提交过期结果。
+- loadingText string (默认 正在加载) 等待建议时的提示。
+- emptyText string | null (默认 没有匹配项) 没有结果时的提示。传 null 收起列表。
+- side "top" | "bottom" (默认 bottom) 优先展开方向。空间不足时自动换边。
+- container Element | DocumentFragment | null 浮层的挂载容器，默认挂载到 document.body。
+- listLabel string (默认 输入建议) 建议列表的无障碍名称。
+- size "sm" | "default" | "lg" | number (默认 default) 输入框尺寸。数字传给原生 size 属性。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。
+- placeholder string 未输入时的提示。
+- readOnly boolean (默认 false) 只读时可以聚焦和复制，不展开列表。
+- disabled boolean (默认 false) 禁用输入框和建议。
+- id string 与 Label 的 htmlFor 对应。
+- name string 表单提交时的字段名。
+- autoComplete string (默认 off) 浏览器原生自动填充提示。
+- AutoCompleteOption.value (必填) string 选中后填入的文字。每项应保持唯一。
+- AutoCompleteOption.label string 建议列表中的标签，省略时显示 value。
+- AutoCompleteOption.disabled boolean (默认 false) 保留这一行，禁止选择。
+- ↑ / ↓  展开建议或循环移动高亮，跳过禁用项。
+- Enter  填入高亮项。没有高亮时保留表单原本的提交行为。
+- Esc  收起建议，保留输入。
+- Tab  关闭列表，移到下一个控件。
+使用中文输入法时，可以照常用方向键和回车选字。确认输入后，建议列表才会展开。
+如果服务器已经筛选过结果，设置 filter={false} 就能跳过本地筛选。等待结果时设为 loading，查询失败时可用 emptyText 提示用户重试。
+如果只能从列表里选，请用 Select。
+
+### PasswordInput · 密码框
+密码默认隐藏。点击眼睛图标可以查看密码，再点一次就会隐藏。 见 examples/password-input.tsx
+按需导入 import { PasswordInput } from 'zoxui/ui/password-input'
+示例 basic（查看和隐藏密码）、autocomplete（设置新密码）、controlled（离开密码栏后自动隐藏）
+- visible boolean 是否显示明文（受控）。省略时由组件管理，初始隐藏。
+- onVisibleChange (visible: boolean) => void 点击切换按钮时调用，参数为切换后的显示状态。
+- autoComplete HTMLInputAutoCompleteAttribute (默认 current-password) 登录使用默认值，创建或重设密码时改用 new-password。
+- size "sm" | "default" | "lg" | number (默认 default) sm、default、lg 分别高 32、40、48px。数字会传给原生 size 属性。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。
+- placeholder string 内容为空时显示的提示。
+- id string 输入框的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。
+- value string | number | readonly string[] 当前密码（受控）。在 onChange 中更新。
+- defaultValue string | number | readonly string[] 初始值（非受控）。
+- onChange ChangeEventHandler<HTMLInputElement> 内容变化时调用。用 event.currentTarget.value 读取文本。
+- minLength number 最小长度。是否允许留空由 required 决定。
+- required boolean (默认 false) 提交表单前必须填写密码。
+- disabled boolean (默认 false) 同时禁用输入框和切换按钮。
+- showLabel string (默认 显示密码) “显示密码”按钮的无障碍名称。
+- hideLabel string (默认 隐藏密码) “隐藏密码”按钮的无障碍名称。
+- Tab  从输入框移到切换按钮。
+- Space / Enter  聚焦按钮时切换密码显示状态。
+用 Label 标明字段名称，再用 aria-describedby 把密码要求和输入框关联起来。
+要从外部控制密码是否可见，同时传入 visible 和 onVisibleChange。
+
+### NumberInput · 数字输入框
+可以直接输入数字，也可以点加减按钮，每次增减固定的数值。 见 examples/number-input.tsx
+按需导入 import { NumberInput } from 'zoxui/ui/number-input'
+示例 basic（增减票数）、step（每次调整半小时）、controlled（设置提醒时间）、validation（检查评分范围）
+- value number | null 当前数值（受控）。传 null 留空。
+- defaultValue number 初始数值（非受控）。
+- onValueChange (value: number | null) => void 输入数字或点击加减按钮时调用。输入框为空或数字还没输完整时，回调收到 null。
+- onChange ChangeEventHandler<HTMLInputElement> 原生输入事件。用 event.currentTarget.validity 查看范围和步长是否有效。
+- min number | string 最小值，也是设置步长时的计算起点。
+- max number | string 最大值。
+- step number | "any" (默认 1) 每次增加或减少的量，请传正数。any 允许任意小数并隐藏加减按钮。
+- controls boolean (默认 true) 显示输入框两侧的加减按钮。
+- size "sm" | "default" | "lg" | number (默认 default) sm、default、lg 分别高 32、40、48px。数字传给原生 size 属性。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。
+- placeholder string 未输入时的提示。
+- id string 输入框的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。
+- required boolean (默认 false) 提交前必须填写。
+- readOnly boolean (默认 false) 只读并隐藏加减按钮，仍可聚焦和提交。
+- disabled boolean (默认 false) 同时禁用输入框和加减按钮。
+- decreaseLabel string (默认 减少) 减号按钮的无障碍名称。
+- increaseLabel string (默认 增加) 加号按钮的无障碍名称。
+- aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 显示错误状态。
+- aria-describedby string 提示或错误文字的 id。
+- ↑ / ↓  在数字框中按步长增加或减少数值。
+- Enter / Space  聚焦加减按钮时调整一次。
+手动输入时可以暂时超出范围，浏览器会在提交表单时校验。
+手机号和编号开头的 0 也要保留。可以用 Input，并设置 inputMode="numeric"。
+
+### Textarea · 多行输入框
+写备注、摘录台词时，按回车就能换行。 见 examples/textarea.tsx
+按需导入 import { Textarea } from 'zoxui/ui/textarea'
+示例 basic（编辑多行台词）、limit（显示剩余字数）
+- resize "vertical" | "none" (默认 vertical) vertical 允许拖动调整高度，none 禁止拖动。
+- rows number (默认 2) 初始可见行数。实际高度不会低于 4em。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。悬停和聚焦时底色不变。
+- size "sm" | "default" | "lg" (默认 default) 调整字号和内边距。初始行数由 rows 决定。
+- value string | number | readonly string[] 当前值（受控）。文本框为空时传空字符串。
+- defaultValue string | number | readonly string[] 初始值（非受控）。
+- onChange ChangeEventHandler<HTMLTextAreaElement> 内容变化时调用。用 event.currentTarget.value 读取文本。
+- onBlur FocusEventHandler<HTMLTextAreaElement> 失去焦点时调用，可在此校验输入。
+- placeholder string 内容为空时显示的提示。
+- id string 控件的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。控件可以放在表单外。
+- autoComplete string 浏览器自动填充的内容类型，如 email。
+- minLength number 最小长度。是否允许留空由 required 决定。
+- maxLength number 最大长度，按 UTF-16 码元计数。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- readOnly boolean (默认 false) 只读，仍可聚焦、复制和提交。
+- disabled boolean (默认 false) 禁用控件。
+- aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 时显示错误状态。
+- aria-describedby string 提示或错误信息的 id，多个 id 用空格隔开。
+- cols number (默认 20) 原生文本框宽度，以字符数计。实际宽度随容器变化。
+- wrap string (默认 soft) soft 只在显示时自动换行。hard 会把自动换行一并提交，需指定 cols。
+设置 maxLength 后，可以在输入框下方显示已输入的字数和字数上限。
+
+### Label · 表单标签
+点击标签就能在对应的输入框里打字。开关和复选框也可以点标签来切换。 见 examples/label.tsx
+按需导入 import { Label } from 'zoxui/ui/label'
+示例 basic（点击标签开始输入）、wrap（点击文字勾选）
+- htmlFor string 关联控件的 id。
+- children ReactNode 标签文字，也可包含一个表单控件。
+- asChild boolean (默认 false) 把属性和样式传给子元素。只能放一个子元素。
+- Input.readOnly boolean (默认 false) 只读内容仍可复制。
+- Input.type HTMLInputTypeAttribute (默认 text) 输入框的原生类型。
+- Input.placeholder string 内容为空时显示的提示。
+- Input.defaultValue string | number | readonly string[] 输入框的初始值。
+- Input.required boolean (默认 false) 提交表单前必须填写此字段。
+- Input.disabled boolean (默认 false) 禁用关联输入框。
+用 useId 生成一个 id，同时传给控件的 id 和 Label 的 htmlFor。如果控件放在 Label 里面，就可以省略 htmlFor。
+把 required 和 disabled 设在控件上。
+
+### Checkbox · 复选框
+可以同时勾选多项。只选了一部分时，「全选」框里会显示一条短横线。 见 examples/checkbox.tsx
+按需导入 import { Checkbox } from 'zoxui/ui/checkbox'
+示例 basic（默认勾选）、controlled（勾选后修改文件名）、indeterminate（全选和部分选中）
+- checked boolean | "indeterminate" 当前勾选状态（受控）。indeterminate 表示部分选中。
+- defaultChecked boolean | "indeterminate" (默认 false) 初始勾选状态。
+- onCheckedChange (checked: boolean | "indeterminate") => void 勾选状态改变时调用。
+- id string 控件的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- value string | number | readonly string[] (默认 on) 选中时随表单提交的值。
+- form string 关联的表单 id。控件可以放在表单外。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- disabled boolean (默认 false) 禁用控件。
+- aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 时显示错误状态。
+- aria-describedby string 提示或错误信息的 id，多个 id 用空格隔开。
+- Label.children ReactNode 用 Label 包住复选框和文字，点击文字也能勾选。
+- Space  切换勾选状态。部分选中时变为选中。
+根据勾选的数量更新「全选」框。只勾选了一部分时，将 checked 设为 "indeterminate"。判断是否全选时，用 checked === true。
+
+### SettingsGroup · 设置组
+把相关设置放在一起，每行一项。点击这一行的任意位置都能切换开关或复选框。 见 examples/settings-group.tsx
+按需导入 import { SettingsGroup } from 'zoxui/ui/settings-group'
+示例 basic（点击文字切换开关）、inset（内嵌设置）、linked（暂时停用相关设置）
+- variant "default" | "inset" (默认 default) 默认独立显示。嵌入其他面板时用 inset。
+- aria-label string 设置组的名称。
+- aria-labelledby string 当页面上已有组标题时，填入标题的 id。
+- children ReactNode 一组 SettingsRow。
+- SettingsRow.label (必填) ReactNode 设置项名称。
+- SettingsRow.children (必填) ReactElement 每行放一个控件。checked、disabled 和事件回调都设在控件上。
+- Checkbox.checked boolean | "indeterminate" 当前勾选状态。indeterminate 表示部分选中。
+- Checkbox.defaultChecked boolean | "indeterminate" (默认 false) 初始勾选状态。
+- Checkbox.disabled boolean (默认 false) 禁用复选框。
+- Switch.checked boolean 开关的当前状态。
+- Switch.defaultChecked boolean (默认 false) 开关的初始状态。
+- Switch.size "sm" | "default" | "lg" (默认 default) 开关尺寸。
+- Switch.disabled boolean (默认 false) 禁用开关。
+同一行还要放链接、菜单或其他操作时，改用 Stack 排版，给每个控件单独加 Label。
+
+### Switch · 开关
+开启或关闭某项设置，切换后立即生效。 见 examples/switch.tsx
+按需导入 import { Switch } from 'zoxui/ui/switch'
+示例 basic（默认打开）、size（开关大小）、controlled（隐藏消息内容）
+- size "sm" | "default" | "lg" (默认 default) sm、default、lg 分别高 20、24、28px。
+- checked boolean 是否开启（受控）。
+- defaultChecked boolean (默认 false) 初始是否开启。
+- onCheckedChange (checked: boolean) => void 开关状态变化时调用。
+- id string 控件的 id，需与 Label 的 htmlFor 一致。
+- name string 提交表单时的字段名。
+- value string | number | readonly string[] (默认 on) 选中时随表单提交的值。
+- form string 关联的表单 id。控件可以放在表单外。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- disabled boolean (默认 false) 禁用控件。
+- aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 时显示错误状态。
+- aria-describedby string 提示或错误信息的 id，多个 id 用空格隔开。
+- Label.children ReactNode 用 Label 包住开关和文字，点击文字也能切换。
+- Space  切换开关。
+标签用“消息提醒”等设置名称，切换时保持不变。提交后才生效的选项可用 Checkbox。
+
+### RadioGroup · 单选组
+一组里只能选一项。改选时，原来的选择会自动取消。 见 examples/radio-group.tsx
+按需导入 import { RadioGroup } from 'zoxui/ui/radio-group'
+示例 basic（默认选中一项）、horizontal（横向排列）、clear（清空选择）
+- value string | null 当前选项的值（受控）。传 null 清空选择。
+- defaultValue string 初始选项的值（非受控）。
+- onValueChange (value: string) => void 选择其他项时调用，参数为新选项的值。
+- orientation "horizontal" | "vertical" 选项排列和方向键导航的方向。省略时竖排，四个方向键均可用。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- loop boolean (默认 true) 允许焦点在首尾项之间循环。
+- aria-label string 没有可见标题时，用此属性为单选组命名。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。控件可以放在表单外。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- disabled boolean (默认 false) 禁用控件。
+- RadioGroupItem.value (必填) string 组内唯一的选项值。
+- RadioGroupItem.id string 选项的 id，需与 Label 的 htmlFor 一致。
+- RadioGroupItem.disabled boolean (默认 false) 禁用单个选项。
+- Tab  焦点移到已选项。没有选中项时，移到第一个可用项。
+- 方向键  沿排列方向选中相邻的可用项。
+- Space  选中当前聚焦的选项。
+用 aria-label 或 aria-labelledby 给整组命名。每个 RadioGroupItem 使用独立的 Label。
+
+### Select · 选择器
+从下拉列表里选择一项。选项多时，可以把它们分组，也可以直接打字查找。 见 examples/select.tsx
+按需导入 import { Select } from 'zoxui/ui/select'
+示例 basic（默认选项）、grouped（给选项分组）、clear（清空选择）、typeahead（按机场代码查找）
+- value string 当前选项的值（受控）。
+- defaultValue string 初始选项的值（非受控）。
+- onValueChange (value: string) => void 切换选项时调用。
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- name string 提交表单时的字段名。
+- form string 关联的表单 id。控件可以放在表单外。
+- required boolean (默认 false) 提交表单前必须填写或选中。
+- disabled boolean (默认 false) 禁用控件。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- autoComplete string 浏览器自动填充的内容类型。
+- SelectTrigger.size "sm" | "default" | "lg" (默认 default) sm、default、lg 分别高 32、40、48px。
+- SelectTrigger.variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。悬停和聚焦时底色不变。
+- SelectTrigger.id string 触发器的 id，需与 Label 的 htmlFor 一致。
+- SelectTrigger.aria-invalid boolean | "true" | "false" | "grammar" | "spelling" 设为 true 时，触发器显示错误状态。
+- SelectValue.placeholder ReactNode 未选择时显示的提示。
+- SelectValue.children ReactNode 自定义选中后的显示内容，默认使用选项文字。
+- SelectItem.value (必填) string 组内唯一的非空字符串。
+- SelectItem.disabled boolean (默认 false) 禁用单个选项。
+- SelectItem.textValue string 按键查找时匹配的文本，默认为选项文字。
+- SelectContent.position "popper" | "item-aligned" (默认 popper) popper 以触发器为基准定位，item-aligned 将选中项与触发器对齐。
+- SelectContent.side "top" | "right" | "bottom" | "left" (默认 bottom) 浮层相对触发器的首选位置。
+- SelectContent.align "start" | "center" | "end" (默认 start) 与触发器的对齐方式。
+- SelectContent.sideOffset number (默认 6) 浮层与触发器的间距，单位为像素。
+- SelectContent.alignOffset number (默认 0) 沿对齐方向偏移的像素数。
+- SelectContent.avoidCollisions boolean (默认 true) 靠近边缘时自动调整位置。
+- SelectContent.collisionPadding number | Partial<Record<Side, number>> (默认 12) 浮层与边界的最小间距，单位为像素。可分别设置四边。
+- SelectContent.container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- SelectContent.onCloseAutoFocus (event: Event) => void 面板关闭后，恢复焦点前调用。
+- SelectContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- Enter / Space  打开列表。列表展开后，确认当前选项。
+- ↑ / ↓  打开列表，或移到相邻的可用项。
+- Home / End  在列表内跳到首项或末项。
+- Esc  关闭列表，焦点回到触发器。
+把 SelectValue 放在 SelectTrigger 里。给 SelectTrigger 设置 id，再把这个 id 传给 Label 的 htmlFor。
+受控模式下传 value="" 可清空选择。SelectItem 的值不能是空字符串。
+把 position 设为 popper 后，才能用 side、align、偏移量和边界间距调整列表位置。选项多时，可用 SelectGroup 和 SelectLabel 分组。
+
+### Slider · 滑块
+拖动一个滑块调整数值，或用两个滑块选定范围。 见 examples/slider.tsx
+按需导入 import { Slider } from 'zoxui/ui/slider'
+示例 basic（调节音量）、range（设置价格范围）、commit（松手后再提交）
+- value number[] 当前值（受控）。每个数值对应一个滑块，单个滑块也传数组。
+- defaultValue number[] (默认 [min]) 初始值。数组长度决定滑块数量。
+- min number (默认 0) 最小值。
+- max number (默认 100) 最大值。
+- step number (默认 1) 每次调节的步长。
+- minStepsBetweenThumbs number (默认 0) 相邻滑块之间的最少步数。
+- preserveThumbOrder boolean (默认 false) 禁止拖动滑块越过相邻滑块。
+- orientation "horizontal" | "vertical" (默认 horizontal) 轨道方向。
+- inverted boolean (默认 false) 反转轨道上的数值方向。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- aria-label string 滑块的无障碍名称。多个滑块共用名称时，自动在末尾加上序号。
+- aria-valuetext string 向读屏软件说明当前值和单位，例如 75%。
+- thumbLabels string[] 按顺序为各滑块指定无障碍名称。
+- onValueChange (value: number[]) => void 数值改变时调用。
+- onValueCommit (value: number[]) => void 拖动结束且数值有变化时调用。用键盘调整时，每次变化都会调用。
+- name string 表单字段名。区间值会在字段名后追加 []。
+- form string 关联的表单 id。控件可以放在表单外。
+- disabled boolean (默认 false) 禁用控件。
+- 方向键  按 step 增减当前值。
+- PageUp / PageDown  增减十个步长。
+- Home / End  首个滑块移到最小值，或末个滑块移到最大值。
+用 onValueChange 实时预览，用 onValueCommit 保存调整后的数值。
+
+### Calendar · 日历
+按月查看日历，可以选一天、几天或一段连续的日期。 见 examples/calendar.tsx
+按需导入 import { Calendar } from 'zoxui/ui/calendar'
+示例 basic（选择一天）、multiple（选择多个工作日）、range（选择入住和退房日期）、month（返回本月）、events（标出例会日期）
+- mode "single" | "multiple" | "range" 日期选择模式。省略时只能浏览。
+- selected Date | Date[] | DateRange | undefined 单选传 Date，多选传 Date[]，范围传 DateRange。required 为 true 时必传。
+- onSelect OnSelectHandler<T> 选择日期时调用，参数依次为选择结果、所点日期、日期状态和事件。清空后结果可能是 undefined。
+- required boolean (默认 false) 选中后不能清空。需同时设置 mode。
+- disabled Matcher | Matcher[] 禁用匹配的日期，如 { dayOfWeek: [0, 6] } 禁用周末。
+- min number 多选时的最少日期数，或起止日期之间的最少天数。
+- max number 多选时的最多日期数，或起止日期之间的最多天数。
+- excludeDisabled boolean (默认 false) 所选范围包含禁用日期时，以刚点击的日期为新起点。
+- month Date 当前显示的月份（受控），配合 onMonthChange 使用。
+- defaultMonth Date (默认 当月) 初始月份（非受控）。
+- onMonthChange (month: Date) => void 切换月份时调用，参数为新的月份。
+- numberOfMonths number (默认 1) 同时显示的月份数。
+- startMonth Date 可浏览的最早月份。
+- endMonth Date 可浏览的最晚月份。
+- captionLayout "label" | "dropdown" | "dropdown-months" | "dropdown-years" (默认 label) 年月标题的显示方式。可用下拉框选择年份、月份或两者。
+- modifiers Record<string, Matcher | Matcher[]> 传入 { marked: dates } 给指定日期加圆点，不影响日期选择。
+- modifiersClassNames Record<string, string> (默认 { marked: "zx-marked" }) 为各日期状态指定类名。要保留日程圆点，请将 marked 设为 "zx-marked"。
+- locale Partial<DayPickerLocale> (默认 zhCN) 月份和星期的本地化设置。
+- weekStartsOn 0 | 1 | 2 | 3 | 4 | 5 | 6 (默认 跟随 locale) 每周首日。0 表示周日，1 表示周一。
+- animate boolean (默认 true) 切换月份时播放动画。
+- showOutsideDays boolean (默认 true) 在月初和月末显示相邻月份的日期。
+- fixedWeeks boolean (默认 false) 每月固定显示六周，切换月份时高度不变。
+- autoFocus boolean (默认 false) 日历打开时，优先聚焦已选日期，其次是今天。
+- components Partial<CustomComponents> 替换 DayPicker 的局部组件，如 Chevron。
+- ← / →  移动一天。
+- ↑ / ↓  移动一周。
+- PageUp / PageDown  切换到上月或下月。
+- Enter / Space  选择聚焦的日期。
+日历会记住选中的日期。如果传入了 onSelect，请在回调中更新 selected。要切换显示的月份，修改 month 即可。
+range 模式用 from 和 to 表示起止日期。设置 min={1} 可要求结束日期晚于开始日期。
+
+### DatePicker · 日期选择器
+点击日期框打开日历。选好日期后，日历会自动收起，焦点回到日期框。 见 examples/date-picker.tsx
+按需导入 import { DatePicker } from 'zoxui/ui/date-picker'
+示例 basic（选择出发日期）、weekdays（只在工作日预约）、controlled（快速选中今天）、form（查看表单提交的日期）
+- value Date | null 当前日期（受控）。传 null 表示未选择。
+- defaultValue Date 初始日期（非受控）。
+- onValueChange (date: Date | null) => void 选择时返回本地日期，清空时返回 null。
+- disabledDates Matcher | Matcher[] 不能选择的日期。传 { dayOfWeek: [0, 6] } 禁用周末。
+- placeholder string (默认 选择日期) 未选日期时显示的文字。
+- format (date: Date) => string (默认 中文年月日) 自定义日期框中的文字，不影响提交值。
+- clearable boolean (默认 true) 已有日期时，在日历下方显示清空按钮。
+- disabled boolean (默认 false) 禁用日期框，表单提交时跳过此字段。
+- size "sm" | "default" | "lg" (默认 default) 日期框高度依次为 32、40、48px。
+- variant "filled" | "plain" (默认 filled) filled 带底色，plain 背景透明。
+- id string 日期框的 id，需与 Label 的 htmlFor 一致。
+- name string 表单字段名。按本地年月日提交 YYYY-MM-DD，未选择时提交空字符串。
+- form string 指定关联的表单 id。
+- defaultMonth Date (默认 当月) 未选日期时，打开日历显示的月份。
+- startMonth Date 允许浏览的第一个月。
+- endMonth Date 允许浏览的最后一个月。
+- weekStartsOn 0 | 1 | 2 | 3 | 4 | 5 | 6 (默认 1) 每周的第一天，0 表示周日。
+- captionLayout "label" | "dropdown" | "dropdown-months" | "dropdown-years" (默认 label) 显示年月标题，或用下拉框切换月份和年份。
+- align "start" | "center" | "end" (默认 start) 浮层相对日期框的对齐方式。
+- side "top" | "right" | "bottom" | "left" (默认 bottom) 浮层优先展开的方向，空间不足时自动调整。
+- container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- calendarLabel string (默认 选择日期) 日历浮层的无障碍名称。
+- clearLabel string (默认 清空) 清空按钮的文字。
+- Enter / Space  打开日历，或选中焦点所在的日期。
+- 方向键  左右移动一天，上下移动一周。
+- PageUp / PageDown  切换到上月或下月。
+- Esc  放弃本次选择并返回日期框。
+只选一天时用 DatePicker。想选多天、一段日期，或让日历一直显示在页面上，可以用 Calendar。
+用 startMonth 和 endMonth 限制可以翻到的月份。要禁用某一天，请用 disabledDates。
+
+### FilterGroup · 筛选组
+选择一个分类或状态，列表里就只显示符合条件的内容。 见 examples/filter-group.tsx
+按需导入 import { FilterGroup } from 'zoxui/ui/filter-group'
+示例 basic（拖动切换分类）、count（显示图标和数量）、controlled（清除筛选）
+- options (必填) readonly FilterOption[] 按显示顺序排列的选项，每项的 value 必须唯一。
+- value string | null 当前选项的值（受控）。传 null 清空选择。
+- defaultValue string 初始选项的值（非受控）。省略时不选中任何项。
+- onValueChange (value: string) => void 选择其他项时调用，参数为新选项的 value。
+- size "sm" | "default" (默认 sm) sm 和 default 分别高 32 和 40px。
+- orientation "horizontal" | "vertical" (默认 horizontal) 选项排列和方向键导航的方向。横排时空间不足会自动换行。
+- draggable boolean (默认 true) 按住已选项时浮起底板，拖动后松手切换。横排换行后只能在同一行内拖动。设为 false 可关闭放大和拖动。
+- disabled boolean (默认 false) 禁用整组筛选项。
+- loop boolean (默认 true) 在首尾选项之间循环移动焦点。
+- dir "ltr" | "rtl" 阅读方向，决定左右方向键的顺序。
+- aria-label string (默认 筛选条件) 筛选组的名称。同一页有多组筛选条件时，用不同名称区分。
+- name string 提交表单时的字段名。
+- required boolean (默认 false) 表单提交前必须选择一项。
+- FilterOption.value (必填) string 组内唯一的选项值。
+- FilterOption.label (必填) string 选项名称。
+- FilterOption.icon ReactNode 选项名称前的图标。装饰图标可加 aria-hidden。
+- FilterOption.count number 选项名称后的数量，值为 0 时也会显示。
+- FilterOption.disabled boolean (默认 false) 禁用该项。拖动或按方向键时会跳过它。
+- Tab  进入或离开筛选组。
+- 方向键  沿排列方向切换选项，跳过禁用项。
+- Home / End  聚焦第一个或最后一个可用项。
+- Space  选中焦点所在的选项。
+- Esc  拖动时取消切换。
+要清除筛选，可提供“全部”选项。配合 Pagination 使用时，切换条件后将 page 重置为 1。
+
+### Card · 卡片
+把标题、正文和相关操作放在一起。比如在相册卡片里修改名称和共享权限。 见 examples/card.tsx
+按需导入 import { Card } from 'zoxui/ui/card'
+示例 basic（在卡片里放一句台词）、action（在标题旁放收藏按钮）、glass（毛玻璃）、liquid（液态玻璃）、shadow（调整阴影）、sharing（玻璃上的控件）
+- variant "default" | "glass" | "liquid" | "flat" (默认 default) 默认带阴影。glass 为毛玻璃，liquid 为液态玻璃，flat 去掉阴影。
+- shadow "auto" | "none" | "xs" | "sm" | "md" | "lg" (默认 auto) 控制外侧的阴影。auto 沿用当前外观，none 去掉阴影，保留玻璃高光。
+- foreground "auto" | "light" | "dark" (默认 auto) 液态玻璃上的文字与图标。默认跟随背景明暗。视频或跨域图片上可指定浅色或深色。
+- blur number (默认 毛玻璃 22，液态玻璃 0.25) 背景模糊半径，范围 0–40px。
+- tint number (默认 毛玻璃 73/77，液态玻璃 4/7（浅色/深色）) 底色不透明度，范围 0–100%。设为 0 时底色完全透明。
+- saturation number (默认 100) 背景饱和度，范围 0–200%。100 保留原色。只设置 blur 或 saturation 时，另一项取默认值。
+- shine number (默认 毛玻璃 25，液态玻璃 70) 玻璃边缘的高光强度，范围 0–100%。设为 0 可关闭高光。
+- refraction number (默认 液态玻璃 8) 液态玻璃边缘的折射距离，范围 0–24px。默认在纯色背景上不折射。指定数值后，所有背景都使用这个距离。设为 0 可关闭折射。浏览器需要支持 SVG 背景滤镜。
+- children ReactNode 组合 CardHeader、CardContent 和 CardFooter。
+- CardHeader.children ReactNode 可包含 CardTitle、CardDescription 和右侧的 CardAction。
+- CardTitle.children ReactNode 卡片标题。默认渲染为 div，需要标题层级时可在其中使用 <Text as="h2">。
+- CardDescription.children ReactNode 标题下方的简短说明。
+- CardAction.children ReactNode 标题右侧的按钮或菜单。
+- CardContent.children ReactNode 正文、表单或列表。
+- CardFooter.children ReactNode 卡片底部的操作区。
+Card 本身没有内边距。想让图片铺满卡片，可以把图片直接放进 Card。正文放进 CardContent，四周就有了留白。
+要在照片上放表单，可以从 blur={18} 和 tint={46} 开始调整。只给外层卡片加模糊，里面的按钮、输入框和开关会跟着卡片调整明暗。
+液态玻璃上的文字会随背景变亮或变暗。照片明暗反差太大时，可以调高 tint。系统开启「降低透明度」后，卡片会改用实色背景。
+
+### Badge · 徽标
+用简短的文字或数字标注状态、类别和数量。 见 examples/badge.tsx
+按需导入 import { Badge } from 'zoxui/ui/badge'
+示例 basic（标注集数）、icons（显示审核状态）、count（未读邮件数）
+- variant "default" | "secondary" | "outline" | "success" | "warning" | "destructive" | null (默认 default) 依次为默认、次要、描边、成功、警告和危险样式。
+- children ReactNode 状态文字和可选图标。
+- asChild boolean (默认 false) 把属性和样式传给子元素。只能放一个子元素。
+用“已完成”“待确认”等文字说明状态，避免只靠颜色区分。需要跳转时，用 asChild 包住一个链接。
+
+### Avatar · 头像
+头像还在加载或图片打不开时，可以用图标代替。 见 examples/avatar.tsx
+按需导入 import { Avatar } from 'zoxui/ui/avatar'
+示例 basic（没有头像时显示图标）、size（头像大小）、group（叠放头像）
+- size "sm" | "default" | "lg" (默认 default) 直径依次为 28、36、48px。
+- AvatarImage.src string 图片地址。
+- AvatarImage.alt string 图片的替代文本。旁边已有姓名时可传空字符串。
+- AvatarImage.onLoadingStatusChange (status: ImageLoadingStatus) => void 图片加载状态变化时调用。状态有 idle、loading、loaded、error。
+- AvatarFallback.children ReactNode 图片加载中或加载失败时显示的内容。
+- AvatarFallback.delayMs number 显示占位内容前等待的毫秒数。省略时立即显示。
+- AvatarGroup.children ReactNode 多个 Avatar 按顺序排列，相邻头像部分重叠。
+使用示例时，把 images 里的地址换成自己的头像地址。没有照片时，可以在 AvatarFallback 里放一个用户图标。
+
+### Distribution · 占比分布
+每种颜色代表一类数据。色块越长，这一类所占的比例就越大。 见 examples/distribution.tsx
+按需导入 import { Distribution } from 'zoxui/ui/distribution'
+示例 basic（比较两种报名方式）、update（更新审核进度）、popover（点击查看明细）
+- segments (必填) readonly DistributionSegment[] 各段按数组顺序排列。传入原始数值即可，组件会自动计算占比。
+- label string (默认 分布) 屏幕阅读器会先读出这个名称，再读出各项名称和数值。
+- showLegend boolean (默认 true) 显示带颜色、类别和数值的图例。隐藏图例不影响屏幕阅读器。
+- emptyText string (默认 暂无数据) 没有有效数据或合计为零时显示的文字。
+- DistributionSegment.label (必填) string 类别名称，同一组内不能重复。
+- DistributionSegment.value (必填) number 原始数值。负数和非有限值会被忽略。值为 0 的类别不占宽度。
+- DistributionSegment.tone "primary" | "success" | "warning" | "destructive" | "muted" 分段颜色。省略时按顺序轮换。
+如果表格里放不下图例，可以把明细放在 Popover 里。给打开明细的按钮起个清楚的名字，比如「查看提交记录」。
+更新数值时传入新数组，类别名称保持不变。系统开启“减少动态效果”后，横条会直接显示更新后的比例。
+
+### Tree · 树形控件
+像浏览文件夹一样逐层查看内容。点击箭头展开目录，点击名称选中一项。 见 examples/tree.tsx
+按需导入 import { Tree } from 'zoxui/ui/tree'
+示例 basic（按地区查找取景地）、selectable（只允许选择文件）、controlled（展开目录并选中影片）、compact（紧凑的章节目录）
+- items (必填) readonly TreeItem[] 根节点列表。子节点放在 children 中。
+- value string | null 当前选中项的值。受控时传 null 清空选择。
+- defaultValue string 初始选中的节点。选中子节点时，需同时展开它的上级目录。
+- onValueChange (value: string, item: TreeItem) => void 选择变化时返回节点值和完整节点。
+- expandedKeys readonly string[] 受控的展开列表。传空数组可收起所有目录。
+- defaultExpandedKeys readonly string[] (默认 []) 初始展开的目录，填写对应的 value。
+- onExpandedKeysChange (keys: string[]) => void 展开或收起目录时返回新的展开列表。
+- expandOnClick boolean (默认 false) 点击目录名称时同时切换展开状态。
+- showIcon boolean (默认 true) 显示文件夹和文件图标。关闭时仍保留展开箭头。
+- size "sm" | "default" (默认 default) 密集目录可选用 sm。
+- disabled boolean (默认 false) 禁用整棵树。
+- aria-label string (默认 目录) 为目录命名，如“项目文件”。
+- TreeItem.value (必填) string 整棵树中唯一的节点标识。
+- TreeItem.label (必填) string 节点名称。
+- TreeItem.children readonly TreeItem[] 下级节点。省略或传空数组时隐藏箭头。
+- TreeItem.icon ReactNode 替换默认图标。
+- TreeItem.selectable boolean (默认 true) 设为 false 可让目录只负责展开和收起。
+- TreeItem.disabled boolean (默认 false) 禁用这一项及其子项，方向键会跳过它们。
+- ↑ / ↓  移到上一个或下一个可用节点。
+- →  展开目录。已展开时移到第一个可用子节点。
+- ←  收起目录。已收起时移到上一级。
+- Home / End  移到第一项或最后一项。
+- Enter / Space  与点击名称相同。
+收起文件夹后再打开，之前展开的子文件夹仍然展开。目录很大时，只展开要看的那几层就好，收起的内容不会渲染。
+
+### Table · 表格
+把同类数据放在一列，方便逐行比较。表格放不下时，可以左右滚动。 见 examples/table.tsx
+按需导入 import { Table } from 'zoxui/ui/table'
+示例 basic（表格标题和列名）、selection（勾选要下载的文件）、sort（按页数排序）
+- children ReactNode 按需组合 TableCaption、TableHeader、TableBody 和 TableFooter。
+- aria-label string 没有可见标题时，用此属性为表格命名。
+- TableCaption.children ReactNode 表格标题，默认显示在表格下方。
+- TableHeader.children ReactNode 表头行，使用 TableRow 和 TableHead。
+- TableBody.children ReactNode 数据行，使用 TableRow 和 TableCell。
+- TableFooter.children ReactNode 总计、平均值等汇总行。
+- TableRow.data-state "selected" 标记选中行。选中状态需自行维护。
+- TableRow.aria-selected boolean | "true" | "false" 向屏幕阅读器说明当前行是否选中。
+- TableHead.scope string 表头作用范围，可选 col、row、colgroup 或 rowgroup。
+- TableHead.aria-sort "none" | "ascending" | "descending" | "other" (默认 none) 标记当前列的排序方向。需自行对数据排序。
+- TableCell.rowSpan number (默认 1) 单元格跨越的行数。
+- TableCell.colSpan number (默认 1) 单元格跨越的列数。
+表格里还没有数据时，可以用一个 TableCell 显示提示。把 colSpan 设为列数，提示就能占满一行。
+
+### Progress · 进度条
+下载文件时，进度条会显示已经下载了多少。还不知道文件大小时，可以先显示循环动画。 见 examples/progress.tsx
+按需导入 import { Progress } from 'zoxui/ui/progress'
+示例 basic（显示完成百分比）、count（按页数显示进度）、pending（还不知道文件大小）
+- value number | null (默认 null) 当前进度，超出范围时取 0 或 max。传 null 表示进度未知。
+- max number (默认 100) 进度上限。小于或等于 0 时使用 100。
+- getValueLabel (value: number, max: number) => string (默认 取整百分比) 为屏幕阅读器提供当前进度的文字说明。
+- aria-label string 任务名称，如“上传文件”。
+耗时较长时，可在进度条旁显示已完成的数量或当前步骤。
+
+### Menu · 导航菜单
+用菜单切换栏目。可以把它放在页面上方、侧边或内容下方。 见 examples/menu.tsx
+按需导入 import { Menu } from 'zoxui/ui/menu'
+示例 basic（横排菜单）、floating（悬浮菜单）、drag（拖动时跳过禁用项）、brand（站点名称和收藏按钮）、split（菜单两端对齐）、sidebar（侧栏菜单）、bottom（底部菜单）、collapsed（折叠侧栏）、submenu（二级菜单）
+- logo ReactNode 放在品牌名称之前的标志，可以传图标、图片或链接。
+- brand ReactNode 站点或工作区名称。与 logo 同时使用时，收起后保留标志。
+- actions ReactNode 横排时位于右侧，竖排时位于菜单之后。窄屏会将导航移到品牌和操作区下方。
+- align "start" | "center" | "end" (默认 center) 横排靠起点、居中或靠末端。方向随页面阅读方向变化。
+- splitAt string 从指定 value 开始放到另一端。左右分栏优先于等宽和居中。
+- draggable boolean (默认 true) 横排时按住当前项左右拖动，松手后切换栏目。拖动会跳过禁用项和带子菜单的父项。
+- items (必填) readonly MenuItem[] 按显示顺序传入栏目。子栏目放在 children 中。
+- value string | null 当前栏目。传 null 清除选中状态。
+- defaultValue string 首次显示的栏目，之后由菜单记录选择。
+- onValueChange (value: string, item: MenuItem) => void 选择另一个栏目时，返回标识和栏目数据。
+- orientation "horizontal" | "vertical" (默认 horizontal) 横排放在内容上方或下方，竖排适合侧栏。
+- size "default" | "sm" (默认 default) 横排默认高 40px，竖排单行至少 36px。sm 的单行高度为 32px。
+- floating boolean (默认 false) 给横排菜单加一层悬浮底板，适合放在照片上。
+- grow boolean (默认 false) 横排时，各项均分剩余宽度。
+- collapsed boolean (默认 false) 只显示图标，指向图标可查看名称。没有图标的项保留文字。
+- expandedKeys readonly string[] 受控的展开列表。用父项的 value 标识子菜单。
+- defaultExpandedKeys readonly string[] (默认 []) 初始展开的子菜单。选中子项时，可同时传入它的父项。
+- onExpandedKeysChange (keys: string[]) => void 展开或收起子菜单后，返回新的展开列表。
+- accordion boolean (默认 false) 竖排时只展开一组。横排始终只显示一组子菜单，取列表第一项。
+- disabled boolean (默认 false) 禁用 items 中的所有栏目。品牌和操作区保持可用。
+- loop boolean (默认 true) 用方向键移到末项后，可继续回到首项。
+- aria-label string (默认 导航菜单) 同一页有多个菜单时，分别命名，例如“相册分类”和“账户设置”。
+- MenuItem.value (必填) string 栏目标识，在整个菜单内唯一。
+- MenuItem.label (必填) string 栏目名称，收起时也用作图标的无障碍名称。
+- MenuItem.icon ReactNode 名称前的图标。
+- MenuItem.href string 链接地址。省略时显示按钮。带子菜单的项只负责展开。
+- MenuItem.disabled boolean (默认 false) 禁用这一项及其子项，方向键会跳过它们。
+- MenuItem.group string 竖排时，连续同组的项共用一个标题。收起后隐藏。
+- MenuItem.children readonly MenuLink[] 二级栏目，支持 value、label、icon、href 和 disabled。
+- ← / →  在横排菜单中移动焦点。
+- ↑ / ↓  在竖排菜单中移动焦点。横排时按 ↓ 进入已展开的子菜单。
+- Home / End  聚焦首个或末个可用项。
+- Enter  进入栏目或展开、收起子菜单。
+- Esc  拖动时按一次取消切换。在子菜单里再按一次，收起菜单并回到父项。
+横排菜单默认用字色和细线标出当前项。拖动时，细线随栏目宽度变化，松手后才会触发 onValueChange。
+引入 zoxui/liquid.css 后，给 Menu 加上 data-liquid，细线就会换成圆角底板。要在全站启用液态玻璃，把 data-liquid 加在 html 上即可。
+链接可写成 { value: "photos", label: "照片", href: "/photos" }。路由变化时同步更新 value。
+菜单会根据可用宽度调整布局。如果还想让导航栏固定在顶部，在窄屏上把菜单收进抽屉，可以用 TopNav。
+需要悬浮在手机屏幕底部的图标导航时，用 BottomNav。
+栏目超过两级时可用 Tree。复制、重命名等操作放在 DropdownMenu 中。
+
+### BottomNav · 底部导航
+在屏幕底部切换常用栏目。按住当前项，拖到另一个栏目再松手。 见 examples/bottom-nav.tsx
+按需导入 import { BottomNav } from 'zoxui/ui/bottom-nav'
+示例 basic（切换片单）、gallery（照片上的液态玻璃）、scroll（放在列表下方）
+- items (必填) readonly LayoutNavItem[] 按显示顺序传入栏目。名称较长时，可以横向滚动。
+- position "fixed" | "absolute" | "inline" (默认 fixed) fixed 悬浮在屏幕底部，absolute 悬浮在最近的定位容器底部，inline 在当前位置占一行。
+- variant "auto" | "solid" | "glass" | "liquid" (默认 auto) auto 跟随全局液态玻璃开关，关闭时用实色。实色和毛玻璃底栏用图标和文字标出当前项，液态玻璃底栏还会显示圆角底板。
+- draggable boolean (默认 true) 按住当前项可左右拖动，松手后选中最近的一项。关闭后仍可点击或用键盘切换。
+- refraction number (默认 10) 液态玻璃边缘的折射距离，范围 0–24px。设为 0 可关闭折射。
+- blur number (默认 液态玻璃 0，毛玻璃 22) 背景模糊半径，范围 0–40px。
+- tint number (默认 液态玻璃 40，毛玻璃 73/77（浅色/深色）) 玻璃底色的不透明度，范围 0–100%。背景文字较多时，可以调高一些。
+- aria-label string (默认 底部导航) 导航的无障碍名称。同一页有多组导航时，分别命名。
+- LayoutNavItem.label (必填) string 栏目名称。
+- LayoutNavItem.icon ReactNode 显示在名称上方的图标。
+- LayoutNavItem.active boolean (默认 false) 标出当前页并设置 aria-current="page"。同一组只选中一项。
+- LayoutNavItem.href string 链接地址。省略时需提供 onClick。
+- LayoutNavItem.onClick () => void 选中栏目时调用。只传 onClick 时显示按钮，同时提供 href 时保留链接跳转。
+- LayoutNavItem.group string 和侧栏共用数据时可以保留分组名，底栏中不显示。
+- ← / →  移动焦点，到末项后可回到首项。
+- Home / End  聚焦首项或末项。
+- Enter  打开链接或按下按钮。
+- Space  按下聚焦的按钮。
+- Esc  取消拖动，保留原来的选择。
+使用链接时，按当前路由设置 active。只切换本页内容时，在 onClick 里更新选中项。
+悬浮底栏不占正文高度。给滚动区域的末尾留出空间，让最后一项能滚到底栏上方。
+使用液态玻璃时，在应用入口引入 zoxui/liquid.css。浏览器需要支持 SVG 背景滤镜才能显示折射。系统开启降低透明度后，底栏使用实色。
+
+### Anchor · 锚点导航
+点击目录跳到对应章节。滚动正文时，目录会标出当前章节。 见 examples/anchor.tsx
+按需导入 import { Anchor } from 'zoxui/ui/anchor'
+示例 basic（文章目录）、sidebar（按角色查找台词）
+- items (必填) readonly AnchorItem[] 按正文顺序排列的章节。
+- AnchorItem.id (必填) string 目标元素的 id，省略开头的 #。
+- AnchorItem.label (必填) string 显示在目录中的标题。
+- target "window" | RefObject<HTMLElement | null> (默认 就近的 ScrollArea 或整页) 目录和正文分开布局时，传入滚动容器的 ref。指定 window 可滚动整页。
+- orientation "horizontal" | "vertical" (默认 horizontal) 水平目录自动换行，侧栏目录用 vertical。
+- offset number (默认 0) 跳转后标题距滚动区顶部的像素数。可填入吸顶栏的高度。
+- smooth boolean (默认 true) 平滑滚动。系统开启减少动态效果时直接定位。
+- onActiveChange (id: string) => void 当前章节改变时，返回新章节的 id。
+- aria-label string (默认 章节目录) 页面有多个导航时，用不同名称区分。
+- Tab / Shift + Tab  在章节链接间移动。
+- Enter  前往该章节。
+跳转保留当前网址。需要分享章节时，可以复制目录链接。
+同一页面中，每个章节的 id 应当唯一。
+
+### BackTop · 回到顶部
+往下滚动一段距离，按钮就会出现。点击它可以回到顶部。 见 examples/back-top.tsx
+按需导入 import { BackTop } from 'zoxui/ui/back-top'
+示例 basic（滚动后显示按钮）、label（用文字代替箭头）
+- target "window" | RefObject<HTMLElement | null> (默认 就近的 ScrollArea 或整页) 传入滚动容器的 ref。指定 window 可返回整页顶部。
+- threshold number (默认 200) 向下滚动多少像素后显示按钮。设为 0 时始终显示。
+- smooth boolean (默认 true) 平滑滚动。系统开启减少动态效果时直接定位。
+- placement "start" | "end" (默认 end) 沿底部放在行首或行尾，跟随文字方向。
+- inset number (默认 16) 按钮与底部、侧边的距离，单位为 px。
+- variant "default" | "secondary" | "outline" | "ghost" | "link" | "destructive" | null (默认 secondary) 沿用 Button 的外观。
+- size "icon" | "icon-sm" | "icon-lg" | "default" | "sm" | "lg" | null (默认 icon) 纯图标用 icon 系列，文字按钮用普通尺寸。
+- children ReactNode (默认 向上箭头) 替换按钮内容。
+- onClick MouseEventHandler<HTMLButtonElement> 滚动前调用。用 event.preventDefault() 取消返回。
+- aria-label string (默认 回到顶部) 可用具体目标命名，如“回到目录开头”。
+- Enter / Space  返回顶部。使用 ScrollArea 时，焦点回到滚动区域。
+把按钮放在 ScrollArea 的 floating 里，滚动时它就会留在原处。如果单独指定 target，请在滚动区域外为按钮设置定位容器。
+
+### Toolbar · 工具栏
+把常用按钮排成一行或一列。按 Tab 进入工具栏，再用方向键切换按钮。 见 examples/toolbar.tsx
+按需导入 import { Toolbar } from 'zoxui/ui/toolbar'
+示例 basic（用键盘翻页）、pressed（切换字号）、vertical（竖排工具栏）、liquid（照片上的工具栏）
+- variant "default" | "glass" | "liquid" | "plain" (默认 default) 默认带底色和阴影。glass 为毛玻璃，liquid 为液态玻璃，plain 去掉底色和阴影。
+- shadow "auto" | "none" | "xs" | "sm" | "md" | "lg" (默认 auto) 控制外侧的阴影。auto 沿用当前外观，none 去掉阴影，保留玻璃高光。
+- foreground "auto" | "light" | "dark" (默认 auto) 液态玻璃上的文字与图标。默认跟随背景明暗。视频或跨域图片上可指定浅色或深色。
+- blur number (默认 毛玻璃 22，液态玻璃 0.25) 背景模糊半径，范围 0–40px。
+- tint number (默认 毛玻璃 73/77，液态玻璃 4/7（浅色/深色）) 底色不透明度，范围 0–100%。设为 0 时底色完全透明。
+- saturation number (默认 100) 背景饱和度，范围 0–200%。100 保留原色。只设置 blur 或 saturation 时，另一项取默认值。
+- shine number (默认 毛玻璃 25，液态玻璃 70) 玻璃边缘的高光强度，范围 0–100%。设为 0 可关闭高光。
+- refraction number (默认 液态玻璃 8) 液态玻璃边缘的折射距离，范围 0–24px。默认在纯色背景上不折射。指定数值后，所有背景都使用这个距离。设为 0 可关闭折射。浏览器需要支持 SVG 背景滤镜。
+- orientation "horizontal" | "vertical" (默认 horizontal) 排列和键盘导航方向。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- loop boolean (默认 true) 允许焦点在首尾项之间循环。
+- aria-label string 工具栏名称，如“图片编辑”。
+- ToolbarButton.size "sm" | "default" | "lg" | "icon-sm" | "icon" | "icon-lg" | null (默认 icon-sm) 与 Button 的 size 相同。文字按钮可用 sm。
+- ToolbarButton.variant "default" | "secondary" | "ghost" | "destructive" | "outline" | "link" | null (默认 ghost) 与 Button 的 variant 相同。
+- ToolbarButton.disabled boolean (默认 false) 禁用此按钮，方向键会跳过它。
+- ToolbarButton.aria-label string 纯图标按钮的操作名称，如“裁剪”。
+- ToolbarButton.type "button" | "submit" | "reset" (默认 button) 原生按钮行为。
+- ToolbarButton.onClick MouseEventHandler<HTMLButtonElement> 点击按钮或按键激活时调用。
+- Tab  进入或离开工具栏。
+- 方向键  沿工具栏移动，跳过禁用按钮。
+- Home / End  跳到首个或末个可用按钮。
+- Enter / Space  执行当前按钮的操作。
+液态玻璃上的图标会随背景明暗调整颜色，选中的按钮会带一层浅底色。开启“降低透明度”后使用实色背景。
+图标按钮要有 aria-label。可用 title 或 Tooltip 补充悬停提示。
+
+### Breadcrumb · 面包屑
+从路径上可以看出当前页面在哪一层。点击上级页面的名称就能返回。 见 examples/breadcrumb.tsx
+按需导入 import { Breadcrumb } from 'zoxui/ui/breadcrumb'
+示例 basic（显示当前页的位置）、compact（收起中间几项）
+- items (必填) readonly BreadcrumbItem[] 从最外层排到当前页。最后一项自动标记为当前页。
+- BreadcrumbItem.label (必填) ReactNode 页面名称。
+- BreadcrumbItem.href string 上级页面的链接。省略时只显示名称，当前页始终显示为文字。
+- compact boolean (默认 false) 只显示首尾两项，点击省略号可展开或收起中间的路径。
+- separator ReactNode (默认 箭头) 层级间的分隔符，屏幕阅读器会跳过它。
+- dir "ltr" | "rtl" 传入 rtl 时，默认箭头指向左侧。
+- aria-label string (默认 面包屑) 导航名称。同页有多条路径时分别命名。
+- Tab / Shift + Tab  在上级链接和展开按钮间移动。
+- Enter  打开链接或切换路径的展开状态。
+面包屑显示的是页面之间的层级。如果要回到刚才浏览的页面，请用返回按钮。
+
+### Steps · 步骤条
+步骤条会标出当前这一步，已经完成的步骤会打上勾。 见 examples/steps.tsx
+按需导入 import { Steps } from 'zoxui/ui/steps'
+示例 basic（标出当前步骤）、error（说明哪里出错了）、change（点击步骤切换）
+- items (必填) readonly (string | StepItem)[] 按流程顺序排列的步骤。只需要标题时，直接传字符串数组。
+- current number (默认 0) 当前步骤的下标，从 0 开始。设为 items.length 表示全部完成。
+- status "active" | "error" (默认 active) 当前步骤的状态。error 表示这一步需要处理。
+- orientation "horizontal" | "vertical" (默认 horizontal) 横排或竖排。横排时空间不足会自动换行。
+- onStepChange (index: number) => void 传入后可点击切换。回调收到目标下标，由调用方更新 current。
+- StepItem.label (必填) string 步骤名称。
+- StepItem.description ReactNode 名称下方的补充说明或错误提示。
+- StepItem.disabled boolean (默认 false) 禁止点击这一项。
+- aria-label string (默认 步骤) 步骤列表的名称，如“导入进度”。
+- Tab / Shift + Tab  在可点击的步骤间移动。
+- Enter / Space  切换到聚焦的步骤。
+如果表单每一步都需要检查，可以先只显示进度。等当前这一步填写正确后，再更新 current。
+
+### Pagination · 分页
+点击页码可以翻页。总页数由记录总数和每页显示的条数决定。 见 examples/pagination.tsx
+按需导入 import { Pagination } from 'zoxui/ui/pagination'
+示例 basic（计算总页数）、window（省略部分页码）、compact（紧凑分页）、controlled（调整每页条数）、composition（筛选课程后翻页）
+- total (必填) number 记录总数。没有记录时隐藏分页。
+- pageSize number (默认 10) 每页显示的记录数，取正整数。
+- page number 当前页码（受控），从 1 开始。超出范围时显示首页或末页。
+- defaultPage number (默认 1) 初始页码（非受控）。
+- onPageChange (page: number) => void 切换页码时调用，参数为目标页码。
+- compact boolean (默认 false) 只显示翻页按钮、当前页和总页数。容器宽度小于 20rem 时自动使用此布局。
+- showTotal boolean (默认 false) 在分页下方显示记录总数。
+- disabled boolean (默认 false) 禁用所有分页操作。
+- aria-label string (默认 分页) 分页导航的名称。页面中有多个列表时，用不同名称区分。
+- onKeyDown KeyboardEventHandler<HTMLElement> 在回调中调用 preventDefault() 可取消默认的键盘导航。
+- Tab / Shift + Tab  在可用的翻页按钮间移动。
+- ← / →  沿阅读方向移动焦点。
+- Home / End  聚焦第一个或最后一个可用按钮。
+- Enter / Space  跳到选中的页码，或执行上一页、下一页操作。
+total 是所有记录的总数。若用数组分页，当前页的起始下标为 (page - 1) × pageSize。
+
+### Tabs · 选项卡
+点击标签就能切换内容。也可以按住当前标签，把底板拖到另一项再松手。 见 examples/tabs.tsx
+按需导入 import { Tabs } from 'zoxui/ui/tabs'
+示例 basic（切换台词语言）、manual（按回车确认切换）、controlled（切换时保留输入）、vertical（竖排选项卡）、floating（悬浮选项卡）
+- value string 当前选项的值（受控）。
+- defaultValue string 初始选项的值（非受控）。
+- onValueChange (value: string) => void 切换选项时调用。
+- activationMode "automatic" | "manual" (默认 automatic) automatic 聚焦即切换，manual 需按回车或空格确认。
+- orientation "horizontal" | "vertical" (默认 horizontal) 选项卡排列和方向键导航的方向。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- animateContent boolean (默认 true) 切换时淡入新面板。复用编辑器、表格或预览窗口时设为 false，只移动选中标记。
+- TabsList.aria-label string 为整组选项卡命名。
+- TabsList.loop boolean (默认 true) 允许焦点在首尾项之间循环。
+- TabsList.draggable boolean (默认 true) 按住当前标签时放大底板。横排时左右拖动，竖排时上下拖动，松手后切换。设为 false 可关闭放大和拖动。
+- TabsList.floating boolean (默认 false) 增加悬浮底板，适合放在照片上。
+- TabsList.grow boolean (默认 false) 横排时等分整行宽度。标签过多可横向滚动。
+- TabsList.size "default" | "sm" (默认 default) 选项卡尺寸。工具栏中可用 sm。
+- TabsList.variant "default" | "line" (默认 default) 默认显示为分段按钮。line 用下划线标记选中项，竖排时改用侧边线。
+- TabsTrigger.children ReactNode 标签文字，可搭配图标。只用图标时，请提供 aria-label。
+- TabsTrigger.value (必填) string 选项卡在组内的唯一值。
+- TabsTrigger.disabled boolean (默认 false) 禁用单个选项卡。
+- TabsContent.value (必填) string 与相应 TabsTrigger 的 value 一致。
+- TabsContent.forceMount true 始终挂载面板。开启后需自行隐藏未选中的面板。
+- Tab  聚焦当前选项卡，再按一次进入面板。
+- 方向键  沿选项卡的排列方向移动焦点。
+- Home / End  聚焦第一个或最后一个可用的选项卡。
+- Enter / Space  手动模式下切换到当前聚焦的选项卡。
+- Esc  拖动时取消切换。
+用 defaultValue 或 value 指定初始选项卡。省略时不会自动选中第一项。
+如果几个选项卡共用一个编辑区，可以只更新 TabsContent 的 value，保持 key 不变。这样切换选项卡时，已经填写的内容还在。
+
+### Accordion · 折叠面板
+点击标题展开或收起一段内容。 见 examples/accordion.tsx
+按需导入 import { Accordion } from 'zoxui/ui/accordion'
+示例 basic（一次展开一项）、multiple（同时展开多项）、controlled（全部展开或收起）
+- type (必填) "single" | "multiple" single 一次只能展开一项，multiple 允许同时展开多项。
+- value string | string[] 当前展开项（受控）。single 传字符串，multiple 传字符串数组。
+- defaultValue string | string[] (默认 单项 ""，多项 []) 初始展开项（非受控）。
+- onValueChange ((value: string) => void) | ((value: string[]) => void) 展开项变化时调用，参数类型与 value 相同。
+- collapsible boolean (默认 false) single 模式下，允许再次点击已展开的标题收起内容。
+- orientation "horizontal" | "vertical" (默认 vertical) 在标题之间移动焦点时使用的方向键。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- disabled boolean (默认 false) 禁用控件。
+- AccordionItem.value (必填) string 组内唯一的非空标识。
+- AccordionItem.disabled boolean (默认 false) 禁止展开或收起这一项。
+- AccordionTrigger.children ReactNode 标题内容，右侧自带箭头。
+- AccordionContent.forceMount true 始终挂载内容。开启后需自行隐藏已收起的内容。
+- Enter / Space  展开或收起当前项。single 模式下需启用 collapsible 才能收起。
+- 方向键  在可用标题间移动焦点。
+- Home / End  聚焦首个或末个可用标题。
+在每个 AccordionItem 中，用 AccordionTrigger 放标题，AccordionContent 放正文。
+
+### DropdownMenu · 下拉菜单
+点击按钮查看可用的操作。菜单里还可以放单选项、复选项和子菜单。 见 examples/dropdown-menu.tsx
+按需导入 import { DropdownMenu } from 'zoxui/ui/dropdown-menu'
+示例 basic（切换在线状态）、checkbox（连续勾选多项）、radio（选择播放速度）、submenu（打开子菜单）
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- modal boolean (默认 true) 打开后禁止操作面板外的内容。
+- dir "ltr" | "rtl" (默认 ltr) 阅读方向，决定左右方向键的顺序。
+- DropdownMenuTrigger.asChild boolean (默认 false) 直接用子元素触发，避免嵌套按钮。
+- DropdownMenuTrigger.disabled boolean (默认 false) 禁用菜单触发按钮。
+- DropdownMenuContent.side "top" | "right" | "bottom" | "left" (默认 bottom) 浮层相对触发器的首选位置。
+- DropdownMenuContent.align "start" | "center" | "end" (默认 center) 与触发器的对齐方式。
+- DropdownMenuContent.sideOffset number (默认 6) 浮层与触发器的间距，单位为像素。
+- DropdownMenuContent.alignOffset number (默认 0) 沿对齐方向偏移的像素数。
+- DropdownMenuContent.avoidCollisions boolean (默认 true) 靠近边缘时自动调整位置。
+- DropdownMenuContent.collisionPadding number | Partial<Record<Side, number>> (默认 12) 浮层与边界的最小间距，单位为像素。可分别设置四边。
+- DropdownMenuContent.loop boolean (默认 false) 允许焦点在首尾项之间循环。
+- DropdownMenuContent.container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- DropdownMenuContent.onCloseAutoFocus (event: Event) => void 面板关闭后，恢复焦点前调用。
+- DropdownMenuContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- DropdownMenuItem.disabled boolean (默认 false) 禁用当前菜单项。
+- DropdownMenuItem.textValue string 按键查找时匹配的文本，默认为菜单项文字。
+- DropdownMenuItem.onSelect (event: Event) => void 用鼠标或键盘选中菜单项时调用。
+- DropdownMenuItem.variant "default" | "destructive" (默认 default) 删除等危险操作可用 destructive。
+- DropdownMenuItem.inset boolean (默认 false) 为选中标记预留空间。
+- DropdownMenuLabel.inset boolean (默认 false) 将分组标题与带选中标记的菜单项对齐。
+- DropdownMenuCheckboxItem.checked boolean | "indeterminate" (默认 false) 当前勾选状态。indeterminate 表示部分选中。
+- DropdownMenuCheckboxItem.onCheckedChange (checked: boolean) => void 勾选状态改变时调用。部分选中时，第一次点击会传入 true。
+- DropdownMenuRadioGroup.value string 当前单选项的值。
+- DropdownMenuRadioGroup.onValueChange (value: string) => void 选择其他项时调用，参数为新选项的值。
+- DropdownMenuRadioItem.value (必填) string 组内唯一的选项值。
+- DropdownMenuSub.open boolean 子菜单是否打开（受控）。
+- DropdownMenuSub.defaultOpen boolean (默认 false) 子菜单初始是否打开（非受控）。
+- DropdownMenuSub.onOpenChange (open: boolean) => void 子菜单请求打开或关闭时调用。
+- DropdownMenuSubTrigger.inset boolean (默认 false) 为选中标记预留空间。
+- DropdownMenuSubContent.sideOffset number (默认 8) 子菜单与上一级的间距，单位为像素。
+- DropdownMenuShortcut.children ReactNode 显示快捷键文字。按键事件需自行监听。
+- Enter / Space  打开菜单或执行当前操作。
+- ↑ / ↓  在可用菜单项之间移动。
+- → / ←  从左向右阅读时，按 → 进入子菜单，按 ← 返回上一级。
+- Esc  关闭菜单并聚焦触发按钮。
+onSelect 同时响应鼠标和键盘操作。若要让菜单保持打开，可在回调中调用 event.preventDefault()。
+把 DropdownMenuSubTrigger 和 DropdownMenuSubContent 放在同一个 DropdownMenuSub 中。子菜单尽量只设一级。
+
+### Dialog · 对话框
+修改文件名或确认删除时，可以打开对话框。关掉后，就能回到原来的页面。 见 examples/dialog.tsx
+按需导入 import { Dialog } from 'zoxui/ui/dialog'
+示例 basic（打开和关闭对话框）、confirm（归档前确认）、controlled（保存邮箱后关闭）、outside（避免误关对话框）
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- modal boolean (默认 true) 打开后禁止操作面板外的内容。
+- DialogTrigger.asChild boolean (默认 false) 直接用子元素触发，避免嵌套按钮。
+- DialogContent.showCloseButton boolean (默认 true) 显示关闭按钮。
+- DialogContent.closeLabel string (默认 关闭) 关闭按钮的无障碍名称。
+- DialogContent.container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- DialogContent.onOpenAutoFocus (event: Event) => void 面板打开后，自动聚焦前调用。可用 preventDefault() 取消自动聚焦。
+- DialogContent.onCloseAutoFocus (event: Event) => void 面板关闭后，恢复焦点前调用。
+- DialogContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- DialogContent.onInteractOutside (event: PointerDownOutsideEvent | FocusOutsideEvent) => void 在面板外按下鼠标、触摸屏幕或移动焦点时调用。可用 preventDefault() 阻止关闭。
+- DialogTitle.children ReactNode 对话框标题。
+- DialogDescription.children ReactNode 说明操作后果或填写要求。
+- DialogClose.asChild boolean (默认 false) 用子元素作为关闭按钮。
+- Enter / Space  焦点在触发按钮上时，打开面板。
+- Tab / Shift + Tab  在模态面板内向前或向后移动焦点。
+- Esc  关闭面板，焦点回到触发按钮。
+在 DialogHeader 中放入 DialogTitle。省略 DialogDescription 时，给 DialogContent 传 aria-describedby={undefined}。
+用 DialogClose 包住「取消」按钮。保存需要等待服务器响应时，用 open 控制对话框，等保存成功后再关闭。
+
+### Sheet · 抽屉
+抽屉从页面边缘滑出，可以放导航菜单、筛选条件或设置。 见 examples/sheet.tsx
+按需导入 import { Sheet } from 'zoxui/ui/sheet'
+示例 basic（从右侧打开）、side（从底部选择图片格式）、controlled（确认后再筛选）
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- modal boolean (默认 true) 打开后禁止操作面板外的内容。
+- SheetTrigger.asChild boolean (默认 false) 直接用子元素触发，避免嵌套按钮。
+- SheetContent.side "top" | "right" | "bottom" | "left" (默认 right) 抽屉所在的页面边缘。
+- SheetContent.showCloseButton boolean (默认 true) 显示关闭按钮。
+- SheetContent.closeLabel string (默认 关闭) 关闭按钮的无障碍名称。
+- SheetContent.container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- SheetContent.onOpenAutoFocus (event: Event) => void 面板打开后，自动聚焦前调用。可用 preventDefault() 取消自动聚焦。
+- SheetContent.onCloseAutoFocus (event: Event) => void 面板关闭后，恢复焦点前调用。
+- SheetContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- SheetContent.onInteractOutside (event: PointerDownOutsideEvent | FocusOutsideEvent) => void 在面板外按下鼠标、触摸屏幕或移动焦点时调用。可用 preventDefault() 阻止关闭。
+- SheetTitle.children ReactNode 抽屉标题。
+- SheetDescription.children ReactNode 可选的操作说明。
+- SheetClose.asChild boolean (默认 false) 用子元素作为关闭按钮。
+- Enter / Space  焦点在触发按钮上时，打开面板。
+- Tab / Shift + Tab  在模态面板内向前或向后移动焦点。
+- Esc  关闭面板，焦点回到触发按钮。
+把 SheetTitle 放在 SheetHeader 中，把主要操作放在 SheetFooter 里。用 SheetClose 包住返回按钮，点击它就能关闭抽屉。
+省略 SheetDescription 时，给 SheetContent 传 aria-describedby={undefined}。
+
+### Popover · 浮层
+在按钮旁打开面板，查看详情或调整设置。 见 examples/popover.tsx
+按需导入 import { Popover } from 'zoxui/ui/popover'
+示例 basic（查看台词）、placement（调整气泡位置）、anchor（让气泡对齐输入框）
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- modal boolean (默认 false) 打开后禁止操作面板外的内容。
+- PopoverTrigger.asChild boolean (默认 false) 直接用子元素触发，避免嵌套按钮。
+- PopoverAnchor.asChild boolean (默认 false) 以子元素为定位基准。省略 PopoverAnchor 时以触发按钮为准。
+- PopoverContent.side "top" | "right" | "bottom" | "left" (默认 bottom) 浮层相对触发器的首选位置。
+- PopoverContent.align "start" | "center" | "end" (默认 center) 与触发器的对齐方式。
+- PopoverContent.sideOffset number (默认 6) 浮层与触发器的间距，单位为像素。
+- PopoverContent.alignOffset number (默认 0) 沿对齐方向偏移的像素数。
+- PopoverContent.avoidCollisions boolean (默认 true) 靠近边缘时自动调整位置。
+- PopoverContent.collisionPadding number | Partial<Record<Side, number>> (默认 12) 浮层与边界的最小间距，单位为像素。可分别设置四边。
+- PopoverContent.container Element | DocumentFragment | null (默认 document.body) 浮层挂载的节点。
+- PopoverContent.aria-labelledby string 用 PopoverTitle 的 id 为浮层命名。
+- PopoverContent.onOpenAutoFocus (event: Event) => void 面板打开后，自动聚焦前调用。可用 preventDefault() 取消自动聚焦。
+- PopoverContent.onCloseAutoFocus (event: Event) => void 面板关闭后，恢复焦点前调用。
+- PopoverContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- PopoverContent.onInteractOutside (event: PointerDownOutsideEvent | FocusOutsideEvent) => void 在面板外按下鼠标、触摸屏幕或移动焦点时调用。可用 preventDefault() 阻止关闭。
+- PopoverClose.asChild boolean (默认 false) 用子元素作为关闭按钮。
+- Enter / Space  焦点在触发按钮上时，打开或关闭面板。
+- Esc  关闭面板，焦点回到触发按钮。
+输入框和按钮并排时，可以用 PopoverAnchor 把它们包在一起。这样浮层会对齐整行。
+用 PopoverClose 包住“完成”按钮。只需显示简短提示时，可用 Tooltip。
+
+### Tooltip · 文字提示
+把鼠标移到按钮上，或按 Tab 将焦点移到按钮上，就能看到提示。 见 examples/tooltip.tsx
+按需导入 import { Tooltip } from 'zoxui/ui/tooltip'
+示例 basic（给图标按钮加提示）、provider（在按钮之间移动鼠标）
+- open boolean 是否打开（受控）。
+- defaultOpen boolean (默认 false) 初始是否打开（非受控）。
+- onOpenChange (open: boolean) => void 请求打开或关闭时调用。
+- delayDuration number (默认 跟随 Provider) 从悬停到显示提示的时间，单位为毫秒。
+- disableHoverableContent boolean (默认 跟随 Provider) 指针离开触发器后立即隐藏提示。
+- TooltipTrigger.asChild boolean (默认 false) 直接用子元素触发，避免嵌套按钮。
+- TooltipContent.children ReactNode 提示文字。请勿放入链接或按钮。
+- TooltipContent.aria-label string 供屏幕阅读器朗读的提示文字。
+- TooltipContent.side "top" | "right" | "bottom" | "left" (默认 top) 浮层相对触发器的首选位置。
+- TooltipContent.align "start" | "center" | "end" (默认 center) 与触发器的对齐方式。
+- TooltipContent.sideOffset number (默认 6) 浮层与触发器的间距，单位为像素。
+- TooltipContent.alignOffset number (默认 0) 沿对齐方向偏移的像素数。
+- TooltipContent.avoidCollisions boolean (默认 true) 靠近边缘时自动调整位置。
+- TooltipContent.collisionPadding number | Partial<Record<Side, number>> (默认 8) 浮层与边界的最小间距，单位为像素。可分别设置四边。
+- TooltipContent.onEscapeKeyDown (event: KeyboardEvent) => void 按 Esc 时调用，可用 preventDefault() 阻止关闭。
+- TooltipProvider.children (必填) ReactNode 共用同一组设置的提示。
+- TooltipProvider.delayDuration number (默认 300) 同组提示共用的悬停延迟，单位为毫秒。
+- TooltipProvider.skipDelayDuration number (默认 300) 提示关闭后，在这段时间内移到同组的其他触发器上，可立即显示提示。单位为毫秒。
+- TooltipProvider.disableHoverableContent boolean (默认 false) 统一设置指针离开触发器后是否立即隐藏提示。
+- Tab  聚焦触发器时显示，移开焦点时隐藏。
+- Esc  隐藏提示，焦点保留在触发器上。
+单个提示自带 TooltipProvider。工具栏中的多个提示可共用一个 TooltipProvider。
+纯图标按钮仍需 aria-label。关键操作和错误信息应直接显示，方便触屏用户查看。
+
+### Popconfirm · 气泡确认
+在按钮旁询问用户是否继续。比如移出照片前，可以先说明原图会保留在图库里。 见 examples/popconfirm.tsx
+按需导入 import { Popconfirm } from 'zoxui/ui/popconfirm'
+示例 basic（确认后再执行）、destructive（从相册移出照片）
+- children (必填) ReactElement 触发按钮。自定义组件须将 ref 和事件传给可聚焦的元素。
+- title (必填) ReactNode 确认问题，也用作浮层的无障碍名称。
+- description ReactNode 补充说明操作的影响。
+- onConfirm (必填) MouseEventHandler<HTMLButtonElement> 点击确认时调用。用 event.preventDefault() 可保留浮层。
+- onCancel MouseEventHandler<HTMLButtonElement> 只在点击取消按钮时调用。
+- confirmText string (默认 确认) 确认按钮文字，建议直接写操作名。
+- cancelText string (默认 取消) 取消按钮文字。
+- variant "default" | "destructive" (默认 default) 确认按钮的样式。删除操作用 destructive。
+- loading boolean (默认 false) 确认按钮显示加载状态并禁止重复点击。
+- open boolean 浮层是否打开（受控）。
+- defaultOpen boolean (默认 false) 初次渲染时是否打开。
+- onOpenChange (open: boolean) => void 打开或关闭时调用，包括按 Esc 和点击外部。
+- side "top" | "right" | "bottom" | "left" (默认 top) 优先展开的方向，空间不足时自动避让。
+- align "start" | "center" | "end" (默认 center) 浮层与按钮的对齐方式。
+- sideOffset number (默认 6) 浮层与按钮的间距，单位为 px。
+- modal boolean (默认 false) 打开后将焦点限制在浮层内。
+- container Element | DocumentFragment | null (默认 document.body) 浮层的挂载位置。
+- Enter / Space  打开浮层，焦点先落在取消按钮。
+- Tab / Shift + Tab  切换焦点。
+- Esc  关闭浮层并返回触发按钮。
+点击按钮只打开确认框。把移除、删除等操作写在 onConfirm 里。如果还要填写内容或详细说明后果，可以用 Dialog。
+
+### Alert · 行内提示
+提示会留在页面上。比如网络断开时，可以在文档上方提醒用户还有修改没同步。 见 examples/alert.tsx
+按需导入 import { Alert } from 'zoxui/ui/alert'
+示例 basic（一行提示）、action（暂停和恢复消息提醒）
+- title (必填) ReactNode 简短说明发生了什么。
+- description ReactNode 补充原因或处理办法。
+- tone "info" | "success" | "warning" | "destructive" (默认 info) 依次表示信息、成功、警告和错误。
+- showIcon boolean (默认 true) 在标题旁显示状态图标。
+- children ReactNode 提示下方的操作，例如重试按钮。
+- onDismiss () => void 传入后显示关闭按钮。点击时调用，由页面移除提示。
+- dismissLabel string (默认 关闭提示) 关闭按钮的无障碍名称。
+- role AriaRole (默认 随 tone 变化) destructive 使用 alert，其他类型使用 status。
+用文字说清问题，别只靠图标或颜色区分状态。短暂的操作反馈可用 toast。
+
+### Empty · 空状态
+列表里没有内容时，告诉用户原因。比如搜索不到照片时，可以提示用户清除筛选条件。 见 examples/empty.tsx
+按需导入 import { Empty } from 'zoxui/ui/empty'
+示例 basic（还没有收藏）、description（没有新通知）、action（查看全部番剧）
+- title (必填) ReactNode 空状态标题，如“暂无收藏”。
+- description ReactNode 说明没有内容的原因，或提示用户如何操作。
+- icon ReactNode 标题上方的装饰图标，屏幕阅读器会跳过它。
+- children ReactNode 标题和说明下方的操作区。多个按钮横排，空间不足时换行。
+等待数据时用 Skeleton。加载完成后，如果列表里没有内容，再显示 Empty。请求失败时，请说明原因并提供重试按钮。
+
+### Skeleton · 加载骨架
+加载时为文字、头像或图片预留位置。 见 examples/skeleton.tsx
+按需导入 import { Skeleton } from 'zoxui/ui/skeleton'
+示例 basic（一行和多行）、variant（头像和缩略图）、static（关闭动画）
+- variant "text" | "avatar" | "image" (默认 text) text 只显示文字占位。avatar 和 image 分别在左侧加上头像和缩略图占位。
+- lines number (默认 3) 文字行数，向下取整后限制在 1 至 10 行。
+- animate boolean (默认 true) 播放明暗渐变动画。系统开启“减少动态效果”后保持静止。
+屏幕阅读器会跳过 Skeleton。加载时给内容区加上 aria-busy，加载结束后移除。
+
+### Spinner · 加载指示器
+等待时间不确定时，用转动的图标表示页面还在加载。 见 examples/spinner.tsx
+按需导入 import { Spinner } from 'zoxui/ui/spinner'
+示例 basic（只显示图标）、label（在图标旁显示文字）
+- size "sm" | "default" | "lg" (默认 default) 图标直径分别为 14、20、28px。
+- label string 图标旁的文字。省略时只显示图标。
+- animate boolean (默认 true) 旋转图标。系统开启“减少动态效果”时保持静止。
+- aria-label string (默认 label 或“正在加载”) 屏幕阅读器读出的名称。
+等待时间较长时，用 label 说明正在做什么。提交表单时可以用 Button 的 loading。知道完成了多少时，用 Progress 显示进度。
+
+### Toaster · 消息通知
+保存成功或上传失败时，通知会短暂出现，随后自动消失。 见 examples/toast.tsx
+按需导入 import { Toaster } from 'zoxui/ui/toast'
+示例 basic（提示保存成功）、action（撤销归档）
+- position "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right" (默认 bottom-right) 通知出现的位置。
+- duration number (默认 4000) 通知停留的毫秒数。
+- visibleToasts number (默认 3) 同时显示的通知数量上限。
+- closeButton boolean (默认 false) 显示关闭按钮。
+- expand boolean (默认 false) 同时显示多条通知时，始终展开列表。
+- gap number (默认 14) 展开后通知之间的间距，单位为像素。
+- theme "light" | "dark" | "system" (默认 light) 使用浅色或深色外观，或跟随系统。
+- hotkey string[] (默认 ["altKey", "KeyT"]) 聚焦通知区的快捷键。传空数组可停用。
+- containerAriaLabel string (默认 通知) 通知区的无障碍名称。
+- toastOptions ToasterProps["toastOptions"] 所有通知共用的选项。关闭按钮的 closeButtonAriaLabel 默认为“关闭”。
+- icons ToasterProps["icons"] 按通知类型替换默认 Lucide 图标。
+- toast (message: ReactNode | (() => ReactNode), options?: ExternalToast) => string | number 显示通知并返回 id。支持 toast.success、toast.error、toast.info、toast.warning 和 toast.loading。
+- toast.dismiss (id?: string | number) => string | number 关闭指定通知，省略 id 时关闭全部。
+- toast.promise <T>(task: Promise<T> | (() => Promise<T>), options?: PromiseData<T>) => { unwrap(): Promise<T> } 按任务状态更新同一条通知。用 loading、success 和 error 设置各阶段的消息，调用 unwrap() 获取任务结果。
+- ExternalToast.id string | number 传入已有通知的 id 可更新该通知。
+- ExternalToast.description ReactNode | (() => ReactNode) 标题下方的补充说明。
+- ExternalToast.duration number (默认 跟随 Toaster) 单条通知的停留时间，单位为毫秒。设为 Infinity 时不会自动关闭。
+- ExternalToast.action Action | ReactNode 通知中的操作按钮。传入对象时需包含 label 和 onClick。
+- ExternalToast.onDismiss (toast: ToastT) => void 用户手动关闭时调用。
+- ExternalToast.onAutoClose (toast: ToastT) => void 通知自动关闭时调用。
+- Alt + T  展开并聚焦通知区。
+- Esc  焦点位于通知区时收起列表。
+在应用根组件中放一个 Toaster 就够了。如果页面里已经有了，复制示例时可以省略它。
+toast 的第二个参数可设置单条通知的选项，如 toast.success("已保存", { id: "save" })。
+
+### TopNav · 站点导航栏
+顶栏里可以放站点名称、导航链接和常用按钮。空间不够时，导航链接会移到左侧抽屉，站点名称和按钮仍然可见。 见 dist/lessons/top-nav/basic.tsx
+按需导入 import { TopNav } from 'zoxui/ui/top-nav'
+示例 basic（点击或拖动切换页面）、current（按导演选片）、actions（把操作放在右侧）、mobile（窄屏菜单）、dropdown（在导航栏里放下拉菜单）
+- brand (必填) ReactNode 左侧的站点名称或标志，也可以放回到首页的链接。
+- draggable boolean (默认 true) 按住当前栏目左右拖动，松手后切换页面。抽屉内不启用。
+- items readonly LayoutNavItem[] (默认 []) 按显示顺序排列的菜单项。留空时不显示菜单按钮。
+- actions ReactNode 右侧操作，例如登录按钮或账户菜单。
+- sticky boolean (默认 true) 滚动时让导航停在滚动容器顶部。
+- collapseAt "sm" | "md" | "lg" (默认 md) 容器宽度小于 32rem、48rem 或 64rem 时折叠菜单，分别对应 sm、md 和 lg。
+- navigationLabel string (默认 主导航) 导航的无障碍名称，也用作菜单按钮的名称和抽屉标题。
+- LayoutNavItem.label (必填) string 菜单项名称。
+- LayoutNavItem.icon ReactNode 名称前的图标。
+- LayoutNavItem.href string 链接地址。省略时必须提供 onClick。
+- LayoutNavItem.onClick () => void 点击时调用。只传 onClick 时渲染为按钮，同时传入 href 时仍会跳转。
+- LayoutNavItem.active boolean (默认 false) 标出当前页并设置 aria-current="page"。打开抽屉时优先聚焦这一项。
+- LayoutNavItem.group string 抽屉中的分组标题。连续同组的菜单项共用一个标题，横排时隐藏。
+- Tab / Shift + Tab  在链接和按钮之间移动焦点。
+- Enter  打开链接或按下按钮。
+- Space  按下聚焦的按钮。
+- Esc  取消拖动，保留当前页。抽屉打开时关闭抽屉，焦点回到菜单按钮。
+按当前路由给一个栏目设置 active。默认用字色和细线标出当前页，拖动时细线随栏目宽度变化。
+菜单项较多或名称较长时，可将 collapseAt 设为 lg，提前折叠。
+引入 zoxui/liquid.css 后，在 html 上添加 data-liquid 可开启液态玻璃。当前页的细线会换成圆角底板，按住时浮起。
